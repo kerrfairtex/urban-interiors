@@ -20,3 +20,9 @@ Pexels (https://www.pexels.com/license/): free for commercial use, no attributio
 - dining-room-set-10.jpg: https://www.pexels.com/photo/3935311/
 - dining-room-set-11.jpg: https://www.pexels.com/photo/269262/
 - dining-room-set-12.jpg: https://www.pexels.com/photo/3288102/
+- doors-01.jpg: https://www.pexels.com/photo/8134757/
+- doors-02.jpg: https://www.pexels.com/photo/13600510/
+- doors-03.jpg: https://www.pexels.com/photo/11886022/
+- doors-04.jpg: https://www.pexels.com/photo/8266718/
+- doors-05.jpg: https://www.pexels.com/photo/6015516/
+- doors-06.jpg: https://www.pexels.com/photo/7292746/
