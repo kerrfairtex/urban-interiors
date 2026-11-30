@@ -1,0 +1,96 @@
+import { Box, Circle, Flex, Text, VStack } from '@chakra-ui/react'
+import { Check, X } from 'phosphor-react'
+import { CANCELLED, ORDER_STEPS, formatDate } from '../../utils/orderTracking'
+
+// Progress steps (placed → being made → on the way → delivered) plus the notes the
+// shop added along the way. `events` is the order's status history, oldest first.
+const OrderTimeline = ({ status, events = [], compact = false }) => {
+    const cancelled = status === CANCELLED
+    const current = ORDER_STEPS.findIndex(s => s.status === status)
+    // The most recent time each status was set.
+    const reachedAt = {}
+    for (const e of events) reachedAt[e.status] = e.at
+    const notes = events.filter(e => e.note).slice().reverse()
+
+    return (
+        <VStack alignItems={'stretch'} spacing={4} width={'full'}>
+            {cancelled &&
+                <Flex
+                    alignItems={'center'}
+                    gap={3}
+                    bgColor={'red.50'}
+                    borderWidth={1}
+                    borderColor={'red.200'}
+                    rounded={'md'}
+                    padding={3}>
+                    <Circle size={'28px'} bgColor={'red.500'} color={'white'} flexShrink={0}>
+                        <X size={16} weight={'bold'} />
+                    </Circle>
+                    <Box>
+                        <Text fontWeight={'semibold'} fontSize={'sm'}>This order was cancelled</Text>
+                        {reachedAt[CANCELLED] &&
+                            <Text fontSize={'xs'} color={'gray.600'}>{formatDate(reachedAt[CANCELLED], true)}</Text>}
+                    </Box>
+                </Flex>}
+
+            <Box as={'ol'} listStyleType={'none'} aria-label={'Order progress'}>
+                {ORDER_STEPS.map((step, i) => {
+                    const done = !cancelled && i <= current
+                    const isCurrent = !cancelled && i === current
+                    const last = i === ORDER_STEPS.length - 1
+                    return (
+                        <Flex as={'li'} key={step.status} gap={3} aria-current={isCurrent ? 'step' : undefined}>
+                            <Flex flexDirection={'column'} alignItems={'center'}>
+                                <Circle
+                                    size={'26px'}
+                                    bgColor={done ? 'gold.500' : 'white'}
+                                    borderWidth={2}
+                                    borderColor={done ? 'gold.500' : 'gray.300'}
+                                    color={'white'}>
+                                    {done && <Check size={14} weight={'bold'} />}
+                                </Circle>
+                                {!last &&
+                                    <Box
+                                        width={'2px'}
+                                        flex={1}
+                                        minHeight={compact ? '18px' : '28px'}
+                                        bgColor={!cancelled && i < current ? 'gold.500' : 'gray.200'} />}
+                            </Flex>
+                            <Box paddingBottom={last ? 0 : 3} marginTop={'2px'}>
+                                <Text
+                                    fontSize={'sm'}
+                                    fontWeight={isCurrent ? 'bold' : 'medium'}
+                                    color={done ? 'black' : 'gray.500'}>
+                                    {step.label}
+                                    {done && reachedAt[step.status] &&
+                                        <Text as={'span'} fontWeight={'normal'} color={'gray.500'} fontSize={'xs'} marginStart={2}>
+                                            {formatDate(reachedAt[step.status], !compact)}
+                                        </Text>}
+                                </Text>
+                                {isCurrent && !compact &&
+                                    <Text fontSize={'xs'} color={'gray.600'}>{step.hint}</Text>}
+                            </Box>
+                        </Flex>
+                    )
+                })}
+            </Box>
+
+            {notes.length > 0 &&
+                <Box>
+                    <Text fontSize={'xs'} fontWeight={'semibold'} color={'gray.500'} marginBottom={1}>
+                        Updates from Ka Elton
+                    </Text>
+                    <VStack alignItems={'stretch'} spacing={2}>
+                        {notes.map((e, i) => (
+                            <Box key={i} borderStartWidth={3} borderColor={'gold.500'} paddingStart={3}>
+                                <Text fontSize={'sm'} whiteSpace={'pre-wrap'}>{e.note}</Text>
+                                <Text fontSize={'xs'} color={'gray.500'}>{formatDate(e.at, true)} · {e.status}</Text>
+                            </Box>
+                        ))}
+                    </VStack>
+                </Box>}
+        </VStack>
+    )
+}
+
+export default OrderTimeline

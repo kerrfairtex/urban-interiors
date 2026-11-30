@@ -9,6 +9,7 @@ import emptyOrder from '../public/package.png'
 import { useRouter } from 'next/router'
 import Meta from '../components/meta/Meta'
 import { describeSelection } from '../utils/productOptions'
+import OrderTimeline from '../components/order/OrderTimeline'
 
 const InfoText = ({ subtitle, info, color }) => {
     return (
@@ -170,8 +171,8 @@ const OrderLayout = ({ order }) => {
                 bgColor={'gray.50'}
                 padding={{base: 6, lg: 8}}>
                 <InfoText
-                    subtitle={'Order ID'}
-                    info={`#${order.pid}`}
+                    subtitle={'Order reference'}
+                    info={order.ref || `#${order.pid}`}
                     color={'black'}
                 />
                 <InfoText
@@ -184,11 +185,9 @@ const OrderLayout = ({ order }) => {
                     info={`₱${new Intl.NumberFormat().format(order.totalPrice)}`}
                     color={'black'}
                 />
-                <InfoText
-                    subtitle={'Status'}
-                    info={`${order.status}`}
-                    color={'gold.500'}
-                />
+                <Box minWidth={{ lg: '260px' }}>
+                    <OrderTimeline status={order.status} events={order.events} compact />
+                </Box>
             </Stack>
             <Stack
                 width={'full'}

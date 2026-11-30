@@ -172,6 +172,20 @@ const Footer = () => {
                             Orders
                         </Text>
                     </Link>
+                    <Link href={'/track-order'}>
+                        <Text
+                            color={'white'}
+                            fontWeight={'normal'}
+                            fontSize={'sm'}
+                            transition={'all 0.4s ease 0s'}
+                            _hover={{
+                                color: 'gold.500',
+                                transition: 'all .4s',
+                                transform: 'translateX(6px)'
+                            }}>
+                            Track order
+                        </Text>
+                    </Link>
                 </VStack>
 
                 <VStack

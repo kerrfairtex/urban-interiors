@@ -130,7 +130,7 @@ const Checkout = () => {
         setPlacing(true)
         const order = await dispatch(addOrder(userData))
         setPlacing(false)
-        if (order) router.push('/success')
+        if (order) router.push(`/success?ref=${encodeURIComponent(order.ref)}`)
     }
 
     if (hasNotAuth) return null // don't render any UI since auth state has not been verified

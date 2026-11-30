@@ -22,10 +22,10 @@ const orderSlice = createSlice({
             return action.payload
         },
         updateStatus(state, action) {
-            const { orderId, status } = action.payload
+            const updated = action.payload
             if (Array.isArray(state.data)) {
-                const order = state.data.find(o => o.orderId === orderId)
-                if (order) order.status = status
+                const i = state.data.findIndex(o => o.orderId === updated.orderId)
+                if (i !== -1) state.data[i] = updated
             }
         }
     }
@@ -97,14 +97,18 @@ export const addOrder = (userInfo) => {
     }
 }
 
-export const updateOrderStatus = (uid, orderId, status) => {
+// Sets an order's status and adds an optional note the customer sees when tracking.
+// Resolves to true on success.
+export const updateOrderStatus = (orderId, status, note = '') => {
     return async (dispatch) => {
         try {
-            await api('/api/admin/orders', { method: 'PATCH', body: { orderId, status } })
-            dispatch(updateStatus({ orderId, status }))
-            toast.info('Order status has been updated')
+            const { order } = await api('/api/admin/orders', { method: 'PATCH', body: { orderId, status, note } })
+            dispatch(updateStatus(order))
+            toast.info('Order has been updated')
+            return true
         } catch (e) {
-            toast.error('Order status failed to update')
+            toast.error('Order failed to update')
+            return false
         }
     }
 }

@@ -1,14 +1,84 @@
-import { Flex, IconButton, Menu, MenuButton, MenuItem, MenuList, Table, TableContainer, Tbody, Td, Th, Thead, Tr } from "@chakra-ui/react";
-import { DotsThreeOutlineVertical } from "phosphor-react";
+import {
+    Box, Button, Flex, FormControl, FormHelperText, FormLabel, Modal, ModalBody, ModalCloseButton, ModalContent,
+    ModalFooter, ModalHeader, ModalOverlay, Select, Table, TableContainer, Tbody, Td, Text, Textarea, Th, Thead, Tr
+} from "@chakra-ui/react";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { connect, useSelector } from "react-redux"
 import { retrieveAllOrders, updateOrderStatus } from "../../store/orderReducer"
+import { CANCELLED, ORDER_STATUSES, ORDER_STEPS } from "../../utils/orderTracking"
+import OrderTimeline from "../order/OrderTimeline"
+
+const statusLabel = (status) => {
+    const step = ORDER_STEPS.find(s => s.status === status)
+    return step && step.label !== status ? `${status} (${step.label})` : status
+}
+
+const UpdateOrderModal = ({ order, onClose, updateOrder }) => {
+    const [status, setStatus] = useState(order.status)
+    const [note, setNote] = useState('')
+    const [saving, setSaving] = useState(false)
+
+    const save = async () => {
+        setSaving(true)
+        const ok = await updateOrder(order.orderId, status, note.trim())
+        setSaving(false)
+        if (ok) onClose()
+    }
+
+    return (
+        <Modal isOpen onClose={onClose} size={'xl'} scrollBehavior={'inside'}>
+            <ModalOverlay />
+            <ModalContent>
+                <ModalHeader fontSize={'md'}>
+                    Update order {order.ref}
+                    <Text fontSize={'sm'} fontWeight={'normal'} color={'gray.600'}>
+                        {order.fullname} · {order.phone} · {order.city}
+                    </Text>
+                </ModalHeader>
+                <ModalCloseButton />
+                <ModalBody>
+                    <FormControl marginBottom={4}>
+                        <FormLabel fontSize={'sm'}>Status</FormLabel>
+                        <Select value={status} onChange={e => setStatus(e.target.value)}>
+                            {ORDER_STATUSES.map(s => <option key={s} value={s}>{statusLabel(s)}</option>)}
+                        </Select>
+                    </FormControl>
+                    <FormControl marginBottom={6}>
+                        <FormLabel fontSize={'sm'}>Note for the customer (optional)</FormLabel>
+                        <Textarea
+                            value={note}
+                            onChange={e => setNote(e.target.value)}
+                            maxLength={500}
+                            rows={3}
+                            placeholder={'e.g. Finishing coat drying, delivery on Thursday morning.'} />
+                        <FormHelperText fontSize={'xs'}>
+                            The customer sees this note on their order tracking page.
+                        </FormHelperText>
+                    </FormControl>
+                    <Text fontSize={'sm'} fontWeight={'semibold'} marginBottom={2}>History</Text>
+                    <OrderTimeline status={order.status} events={order.events} compact />
+                </ModalBody>
+                <ModalFooter gap={2}>
+                    <Button variant={'ghost'} onClick={onClose} textTransform={'none'}>Cancel</Button>
+                    <Button
+                        onClick={save}
+                        isLoading={saving}
+                        isDisabled={status === order.status && !note.trim()}
+                        textTransform={'none'}>
+                        Save update
+                    </Button>
+                </ModalFooter>
+            </ModalContent>
+        </Modal>
+    )
+}
 
 const ViewOrders = ({ getAllOrders, updateOrder }) => {
 
-    const { isLoading, isFetching, isLoaded, error, data } =
-        useSelector((state) => state.order)
+    const { isLoaded, data } = useSelector((state) => state.order)
+    const [editingId, setEditingId] = useState(null)
+    const editing = Array.isArray(data) ? data.find(o => o.orderId === editingId) : null
 
     useEffect(() => {
         getAllOrders()
@@ -25,6 +95,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
                 <Table variant={'striped'} colorScheme={'gray'}>
                     <Thead>
                         <Tr>
+                            <Th>Reference</Th>
                             <Th>Customer</Th>
                             <Th>Email</Th>
                             <Th>Phone number</Th>
@@ -37,54 +108,48 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
 
                     <Tbody>
                         {
-                            isLoaded && Array.isArray(data) && data.map((item) => (
-                                <Tr key={item.orderId}>
-                                    <Td>{item.fullname}</Td>
-                                    <Td>{item.email}</Td>
-                                    <Td>{item.phone}</Td>
-                                    <Td>{new Date(item.date).toDateString().replace(' ', ', ')}</Td>
-                                    <Td>{`₱${new Intl.NumberFormat().format(item.totalPrice)}`}</Td>
-                                    <Td color={'gold.500'}>{item.status}</Td>
-                                    <Td>
-                                        <Menu>
-                                            <MenuButton
-                                                as={IconButton}
-                                                aria-label='Options'
-                                                icon={<DotsThreeOutlineVertical size={24} />}
-                                                variant='outline'
-                                            />
-                                            <MenuList>
-                                                <MenuItem onClick={() => {
-                                                    updateOrder(item.uid, item.orderId, 'Pending')
-                                                }}>
-                                                    Pending
-                                                </MenuItem>
-                                                <MenuItem onClick={() => {
-                                                    updateOrder(item.uid, item.orderId, 'In progress')
-                                                }}>
-                                                    In progress
-                                                </MenuItem>
-                                                <MenuItem
-                                                    onClick={() => {
-                                                        updateOrder(item.uid, item.orderId, 'In transit')
-                                                    }}>
-                                                    In transit
-                                                </MenuItem>
-                                                <MenuItem
-                                                    onClick={() => {
-                                                        updateOrder(item.uid, item.orderId, 'Delivered')
-                                                    }}>
-                                                    Delivered
-                                                </MenuItem>
-                                            </MenuList>
-                                        </Menu>
-                                    </Td>
-                                </Tr>
-                            ))
+                            isLoaded && Array.isArray(data) && data.map((item) => {
+                                const lastNote = [...(item.events || [])].reverse().find(e => e.note)
+                                return (
+                                    <Tr key={item.orderId}>
+                                        <Td fontWeight={'semibold'} letterSpacing={'wide'}>{item.ref}</Td>
+                                        <Td>{item.fullname}</Td>
+                                        <Td>{item.email}</Td>
+                                        <Td>{item.phone}</Td>
+                                        <Td>{new Date(item.date).toDateString().replace(' ', ', ')}</Td>
+                                        <Td>{`₱${new Intl.NumberFormat().format(item.totalPrice)}`}</Td>
+                                        <Td>
+                                            <Text color={item.status === CANCELLED ? 'red.500' : 'gold.500'} fontWeight={'medium'}>
+                                                {item.status}
+                                            </Text>
+                                            {lastNote &&
+                                                <Box maxWidth={'220px'} whiteSpace={'normal'} fontSize={'xs'} color={'gray.600'} noOfLines={2}>
+                                                    {lastNote.note}
+                                                </Box>}
+                                        </Td>
+                                        <Td>
+                                            <Button
+                                                size={'sm'}
+                                                variant={'outline'}
+                                                textTransform={'none'}
+                                                onClick={() => setEditingId(item.orderId)}>
+                                                Update
+                                            </Button>
+                                        </Td>
+                                    </Tr>
+                                )
+                            })
                         }
                     </Tbody>
                 </Table>
             </TableContainer>
+
+            {editing &&
+                <UpdateOrderModal
+                    key={editing.orderId}
+                    order={editing}
+                    onClose={() => setEditingId(null)}
+                    updateOrder={updateOrder} />}
 
         </Flex>
     )
@@ -93,7 +158,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
 export const matchDispatchToProps = dispatch => {
     return {
         getAllOrders: () => dispatch(retrieveAllOrders()),
-        updateOrder: (uid, oid, status) => dispatch(updateOrderStatus(uid, oid, status))
+        updateOrder: (orderId, status, note) => dispatch(updateOrderStatus(orderId, status, note))
     }
 }
 

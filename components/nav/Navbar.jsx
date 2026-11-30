@@ -407,6 +407,12 @@ const Navbar = ({ search }) => {
                                                             href={'/orders'}>
                                                             Orders
                                                         </Link>
+
+                                                        <Link
+                                                            as={NextLink}
+                                                            href={'/track-order'}>
+                                                            Track order
+                                                        </Link>
                                                     </VStack>
 
                                                     <Button
