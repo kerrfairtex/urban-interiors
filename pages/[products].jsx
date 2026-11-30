@@ -265,7 +265,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
             alignItems={'center'}>
 
             <ToastContainer />
-            <Meta title={`${categoryTitle(path)} | Fobath Woodwork`} />
+            <Meta title={`${categoryTitle(path)} | Ka Elton Furniture`} />
 
             <Flex
                 alignItems={'center'}

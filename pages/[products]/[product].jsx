@@ -378,6 +378,10 @@ const ProductDetail =
                                 <TabPanels>
                                     <TabPanel p={0}>
                                         <PhotoGallery product={product} photos={photos} />
+                                        {details.imageNote &&
+                                            <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
+                                                {details.imageNote}
+                                            </Text>}
                                         {model3d && missingViews &&
                                             <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
                                                 See this piece from the front, back, side and top in the <b>3D model</b> tab.
