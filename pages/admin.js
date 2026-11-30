@@ -29,7 +29,7 @@ const Admin = () => {
 			paddingX={{ base: 4, lg: 12 }}
 			paddingY={8}
 			flexDirection={'column'}>
-			<Meta title={'Admin | Cebu Urban Interiors'}/>
+			<Meta title={'Admin | Ka Elton Furniture'}/>
 			<ToastContainer />
 
 			<Text
