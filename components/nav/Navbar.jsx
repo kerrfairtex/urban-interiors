@@ -8,9 +8,10 @@ import { connect, useDispatch, useSelector } from 'react-redux'
 import { signOut } from '../../store/logoutReducer'
 
 import { searchProducts } from '../../store/searchReducer'
-import { CATEGORIES } from '../../utils/categories'
+import { useCategories } from '../../utils/categories'
 
 const Navbar = ({ search }) => {
+    const CATEGORIES = useCategories()
     const router = useRouter()
     const auth = useSelector(state => state.session.profile)
     const cart = useSelector((state) => state.session.profile.cart)

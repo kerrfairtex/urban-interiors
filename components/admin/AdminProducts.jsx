@@ -10,11 +10,14 @@ import { toast } from 'react-toastify'
 
 import ProductForm from './ProductForm'
 import { api } from '../../utils/api'
-import { CATEGORIES, categoryTitle } from '../../utils/categories'
+import { titleFor } from '../../utils/categories'
+import { useAdminCategories } from './useAdminCategories'
 import { formatDate } from '../../utils/orderTracking'
 import { priceLabel } from '../../utils/productOptions'
 
 const AdminProducts = () => {
+    const CATEGORIES = useAdminCategories()
+    const categoryTitle = (slug) => titleFor(CATEGORIES, slug)
     const [products, setProducts] = useState(null)
     const [loadError, setLoadError] = useState('')
     const [query, setQuery] = useState('')
@@ -94,7 +97,7 @@ const AdminProducts = () => {
                 </InputGroup>
                 <Select flex={1} value={category} onChange={e => setCategory(e.target.value)} aria-label={'Category'}>
                     <option value={''}>All categories</option>
-                    {CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+                    {CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.title}{c.hidden ? ' (hidden)' : ''}</option>)}
                 </Select>
                 <Select flex={1} value={visibility} onChange={e => setVisibility(e.target.value)} aria-label={'Visibility'}>
                     <option value={''}>Shown and hidden</option>

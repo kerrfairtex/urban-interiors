@@ -1,4 +1,4 @@
-import { Box, Circle, Flex, Grid, Stack, keyframes, Text } from '@chakra-ui/react'
+import { Box, Circle, Flex, Grid, Image as ChakraImage, Stack, keyframes, Text } from '@chakra-ui/react'
 
 import couch from '../../public/couch.png'
 import console from '../../public/console.png'
@@ -16,7 +16,7 @@ import coffeeTable from '../../public/coffee_table.png'
 import bench from '../../public/bench.png'
 import diningSet from '../../public/dining_set.png'
 import Link from 'next/link'
-import { CATEGORIES } from '../../utils/categories'
+import { useCategories } from '../../utils/categories'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 
@@ -37,7 +37,7 @@ const icons = {
     'desk': desk, 'bench': bench, 'doors': door
 }
 
-const CategoryItem = ({ catImg, catTitle, slug }) => {
+const CategoryItem = ({ catImg, cover, catTitle, slug }) => {
     return (
         <Link
             href={`/${slug}`}>
@@ -67,11 +67,10 @@ const CategoryItem = ({ catImg, catTitle, slug }) => {
                         shadow: 'inner'
                     }}>
 
-                    <Image
-                        src={catImg}
-                        alt={catTitle}
-                        width={60}
-                    />
+                    {/* A cover photo set in admin, else the built-in icon for the category */}
+                    {cover
+                        ? <ChakraImage src={cover} alt={''} boxSize={'64px'} rounded={'full'} objectFit={'cover'} />
+                        : catImg && <Image src={catImg} alt={''} width={60} />}
 
                     <Text
                         fontWeight={'semibold'}
@@ -92,6 +91,7 @@ const CategoryItem = ({ catImg, catTitle, slug }) => {
 }
 
 const Category = () => {
+    const CATEGORIES = useCategories()
     return (
         <Flex
             id={'products'}
@@ -130,7 +130,7 @@ const Category = () => {
                 flexWrap={'wrap'}
                 justifyContent={'center'}>
                 {CATEGORIES.map(c => (
-                    <CategoryItem key={c.slug} catImg={icons[c.slug]} catTitle={c.title} slug={c.slug} />
+                    <CategoryItem key={c.slug} catImg={icons[c.slug]} cover={c.image} catTitle={c.title} slug={c.slug} />
                 ))}
             </Stack>
 
@@ -143,7 +143,7 @@ const Category = () => {
                     md: 'repeat(3, 1fr)'
                 }}>
                 {CATEGORIES.map(c => (
-                    <CategoryItem key={c.slug} catImg={icons[c.slug]} catTitle={c.title} slug={c.slug} />
+                    <CategoryItem key={c.slug} catImg={icons[c.slug]} cover={c.image} catTitle={c.title} slug={c.slug} />
                 ))}
             </Grid>
 

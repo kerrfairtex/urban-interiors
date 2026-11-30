@@ -43,7 +43,7 @@ import noProduct from '../public/no_product.png'
 import ProductItem from '../components/product/ProductItem'
 import { getProducts, getProductsByColor, getProductsByPrice } from '../store/productsReducer'
 import Image from 'next/image'
-import { categoryTitle } from '../utils/categories'
+import { titleFor, useCategories } from '../utils/categories'
 import Meta from '../components/meta/Meta';
 import { priceLabel } from '../utils/productOptions'
 
@@ -236,6 +236,8 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
 
 const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const router = useRouter()
+    const categories = useCategories()
+    const categoryTitle = (slug) => titleFor(categories, slug)
     const path = router.asPath.replace('/', '')
 
     const { isOpen, onOpen, onClose } = useDisclosure()

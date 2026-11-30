@@ -10,7 +10,7 @@ import { toast } from 'react-toastify'
 
 import ProductDetailsForm, { detailsForSave, detailsFromProduct, emptyDetails } from './ProductDetailsForm'
 import { api } from '../../utils/api'
-import { CATEGORIES } from '../../utils/categories'
+import { useAdminCategories } from './useAdminCategories'
 import { priceLabel } from '../../utils/productOptions'
 import { uploadImage } from '../../utils/uploadImage'
 
@@ -30,10 +30,10 @@ const DIMS = [
 // Products store overall size in feet; the form shows centimetres like the rest of the shop.
 const toCm = (ft) => (ft === null || ft === undefined || ft === '' ? '' : String(Math.round(Number(ft) * FT_TO_CM * 10) / 10))
 
-const initialForm = (p) => ({
+const initialForm = (p, firstCategory) => ({
     productName: p?.productName || '',
     productPrice: p ? String(p.productPrice) : '',
-    category: p?.category || CATEGORIES[0].slug,
+    category: p?.category || firstCategory || '',
     subcategory: p?.subcategory?.length ? p.subcategory : ['none'],
     colors: p?.color?.length
         ? p.color.map((name, i) => ({ name, value: p.colorValue?.[i] || '#C8955C' }))
@@ -56,7 +56,8 @@ const Field = ({ label, hint, error, children, ...rest }) => (
 
 const ProductForm = ({ product, onSaved, onCancel }) => {
     const editing = !!product
-    const [form, setForm] = useState(() => initialForm(product))
+    const CATEGORIES = useAdminCategories()
+    const [form, setForm] = useState(() => initialForm(product, CATEGORIES[0]?.slug))
     // Each photo is either saved ({ url }) or newly chosen ({ file, preview }).
     const [photos, setPhotos] = useState(() => (product?.images || []).map(url => ({ url })))
     const [details, setDetails] = useState(() => (product ? detailsFromProduct(product.details) : emptyDetails()))
@@ -64,7 +65,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
     const [viewFiles, setViewFiles] = useState({})
     const [saving, setSaving] = useState('')
     const [error, setError] = useState('')
-    const original = useMemo(() => initialForm(product), [product])
+    const original = useMemo(() => initialForm(product, CATEGORIES[0]?.slug), [product])
 
     // Free the in-browser previews of newly chosen photos when the form closes.
     const previews = useRef([])
@@ -177,7 +178,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                         </Field>
                         <Field label={'Category'}>
                             <Select value={form.category} onChange={e => set('category', e.target.value)}>
-                                {CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+                                {CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.title}{c.hidden ? ' (hidden in menus)' : ''}</option>)}
                             </Select>
                         </Field>
                     </Stack>

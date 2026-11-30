@@ -5,10 +5,11 @@ import { Box, Button, Flex, Grid, Select, Skeleton, Text, VStack } from '@chakra
 import Meta from '../components/meta/Meta'
 import ProductItem from '../components/product/ProductItem'
 import { getProducts } from '../store/productsReducer'
-import { CATEGORIES } from '../utils/categories'
+import { useCategories } from '../utils/categories'
 import { priceLabel } from '../utils/productOptions'
 
 const ProductsPage = ({ getProducts }) => {
+    const CATEGORIES = useCategories()
     const [category, setCategory] = useState('')
     const { isFetching, isLoaded, error, data, lastVisible, endOfData } = useSelector((state) => state.products)
     const products = Object.values(data || {})

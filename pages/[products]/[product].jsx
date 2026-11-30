@@ -20,7 +20,7 @@ import { getProduct } from '../../store/productReducer'
 import ShareProduct from '../../components/product/ShareProduct'
 import Meta from '../../components/meta/Meta'
 import { api } from '../../utils/api'
-import { categoryTitle } from '../../utils/categories'
+import { titleFor, useCategories } from '../../utils/categories'
 import { encodeMessengerRef } from '../../utils/messengerRef'
 import {
     chosen, describeSelection, getDimensions, getGroups, normalizeSelection, peso, priceLabel, unitPrice, VIEW_SLOTS
@@ -262,6 +262,8 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
 const ProductDetail =
     ({ getProduct, addToCart, increaseItemQuantity, decreaseItemQuantity, addToWishlist }) => {
         const router = useRouter()
+        const categories = useCategories()
+        const categoryTitle = (slug) => titleFor(categories, slug)
         // The product id is in the URL; fall back to the last clicked product for older links.
         const pid = router.query.product ||
             (typeof window !== 'undefined' ? localStorage.getItem('PRODUCT_REF') : null)

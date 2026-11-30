@@ -2,7 +2,6 @@ import { db, isUuid, toProduct } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
 import { AddProductValidation } from '../../../utils/validate'
 import { sanitizeDetails } from '../../../utils/productOptions'
-import { CATEGORIES } from '../../../utils/categories'
 
 const isBlobImage = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u)
 const SUBCATEGORIES = ['trending', 'featured', 'on sale', 'new arrival', 'none']
@@ -14,7 +13,7 @@ const strings = (v, max = 40) => (Array.isArray(v) ? v : []).slice(0, max).map(s
 const imagesOf = (row) => new Set([...(row?.images || []), ...Object.values(row?.details?.views || {})])
 
 // Reads and checks a product from the request body. Returns { product } or { error }.
-const readProduct = (p, existingRow) => {
+const readProduct = (p, existingRow, categorySlugs) => {
     const existing = imagesOf(existingRow)
     const allowImage = (u) => typeof u === 'string' && (isBlobImage(u) || existing.has(u))
     const colorNames = strings(p.color, 12).map(s => s.slice(0, 40))
@@ -39,7 +38,7 @@ const readProduct = (p, existingRow) => {
     const errors = AddProductValidation(product.productName, product.productPrice, product.category,
         product.subcategory, product.color, product.width, product.length, product.height,
         product.images, product.desc)
-    if (!CATEGORIES.some(c => c.slug === product.category)) errors.category = 'Choose a category'
+    if (!categorySlugs.includes(product.category)) errors.category = 'Choose a category'
     if (!Number.isFinite(product.productPrice)) errors.productPrice = 'Enter a price'
     if (!product.images.length) errors.image = 'Please add at least one photo'
     const first = Object.values(errors)[0]
@@ -56,7 +55,7 @@ export default withUser(async (req, res) => {
     }
 
     if (req.method === 'POST') {
-        const { product, error } = readProduct(req.body || {})
+        const { product, error } = readProduct(req.body || {}, null, (await sql`SELECT slug FROM categories`).map(c => c.slug))
         if (error) return res.status(400).json({ error })
         const rows = await sql`
             INSERT INTO products (product_name, product_price, category, subcategory, color, color_value,
@@ -69,6 +68,7 @@ export default withUser(async (req, res) => {
         return res.status(201).json({ product: toProduct(rows[0]) })
     }
 
+    const categorySlugs = (await sql`SELECT slug FROM categories`).map(c => c.slug)
     const id = req.body?.id
     if (!isUuid(id)) return res.status(400).json({ error: 'Invalid product' })
 
@@ -83,7 +83,7 @@ export default withUser(async (req, res) => {
         // A full edit. Existing orders keep the price they were placed at; carts reprice automatically.
         const current = await sql`SELECT * FROM products WHERE id = ${id}`
         if (!current.length) return res.status(404).json({ error: 'Product not found' })
-        const { product, error } = readProduct(req.body, current[0])
+        const { product, error } = readProduct(req.body, current[0], categorySlugs)
         if (error) return res.status(400).json({ error })
         const rows = await sql`
             UPDATE products SET
