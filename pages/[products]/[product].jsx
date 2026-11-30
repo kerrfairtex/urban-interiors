@@ -23,7 +23,7 @@ import { api } from '../../utils/api'
 import { titleFor, useCategories } from '../../utils/categories'
 import { encodeMessengerRef } from '../../utils/messengerRef'
 import {
-    chosen, describeSelection, getDimensions, getGroups, normalizeSelection, peso, priceLabel, unitPrice, VIEW_SLOTS
+    chosen, describeSelection, getDimensions, getGroups, normalizeSelection, peso, priceLabel, startingPrice, unitPrice, VIEW_SLOTS
 } from '../../utils/productOptions'
 
 const Product3D = dynamic(() => import('../../components/product/Product3D'), {
@@ -535,6 +535,48 @@ export const matchDispatchToProps = dispatch => ({
     addToWishlist: (productId, prevWishlist) => dispatch(addToWishlist(productId, prevWishlist))
 })
 
+// Google product data (schema.org JSON-LD): name, photos, price in pesos, availability,
+// brand and size, so search results can show the product with its price.
+const productJsonLd = (product, { site, url, categoryTitle }) => {
+    const abs = (src) => (/^https?:\/\//.test(src) ? src : `${site}${src.startsWith('/') ? '' : '/'}${src}`)
+    const photos = [...new Set([...(product.images || []), ...Object.values(product.details?.views || {})])].filter(Boolean)
+    const low = startingPrice(product)
+    const high = getGroups(product).reduce((sum, g) => sum + Math.max(...g.choices.map(c => Number(c.price) || 0)), Number(product.productPrice) || 0)
+    const seller = { '@type': 'Organization', name: 'Ka Elton Furniture' }
+    const offer = { priceCurrency: 'PHP', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url, seller }
+    const dims = getDimensions(product)
+    const cm = (v) => (v > 0 ? { '@type': 'QuantitativeValue', value: v, unitCode: 'CMT' } : undefined)
+    const product_ = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.productName,
+        description: (product.desc || '').slice(0, 5000) || undefined,
+        image: photos.slice(0, 10).map(abs),
+        sku: product.pid,
+        brand: { '@type': 'Brand', name: 'Ka Elton Furniture' },
+        category: categoryTitle || undefined,
+        color: (product.color || []).join(', ') || undefined,
+        material: product.details?.wood?.species || undefined,
+        width: cm(dims.width), depth: cm(dims.depth), height: cm(dims.height),
+        weight: dims.weight ? { '@type': 'QuantitativeValue', value: dims.weight, unitCode: 'KGM' } : undefined,
+        offers: high > low
+            ? { '@type': 'AggregateOffer', lowPrice: low, highPrice: Math.round(high), offerCount: 1, ...offer }
+            : { '@type': 'Offer', price: low, ...offer }
+    }
+    const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { name: 'Home', item: `${site}/` },
+            { name: 'Shop', item: `${site}/products` },
+            categoryTitle && { name: categoryTitle, item: `${site}/${product.category}` },
+            { name: product.productName, item: url }
+        ].filter(Boolean).map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c }))
+    }
+    // JSON drops the undefined fields; "<" is escaped so text can't close the script tag.
+    return JSON.stringify([product_, crumbs]).replace(/</g, '\\u003c')
+}
+
 // Link-preview tags for Messenger/Facebook. The page itself renders in the browser,
 // so the product is loaded here too and _app writes the og: tags into the HTML.
 export const getServerSideProps = async ({ params, req }) => {
@@ -548,13 +590,17 @@ export const getServerSideProps = async ({ params, req }) => {
         const host = req.headers['x-forwarded-host'] || req.headers.host
         const site = `https://${host}`
         const image = (product.images || [])[0] || ''
+        const url = `${site}/${params.products}/${params.product}`
         return {
             props: {
+                jsonLd: productJsonLd(product, {
+                    site, url, categoryTitle: (await sql`SELECT title FROM categories WHERE slug = ${product.category}`)[0]?.title
+                }),
                 og: {
                     title: `${product.productName} - ${priceLabel(product)}`,
                     description: (product.desc || '').slice(0, 200),
                     image: !image ? '' : /^https?:\/\//.test(image) ? image : `${site}${image}`,
-                    url: `${site}/${params.products}/${params.product}`
+                    url
                 }
             }
         }

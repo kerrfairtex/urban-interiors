@@ -42,6 +42,7 @@ function MyApp({ Component, pageProps }) {
           {pageProps.og.image && <meta property='og:image' content={pageProps.og.image} />}
           <meta name='twitter:card' content='summary_large_image' />
         </>}
+        {pageProps.jsonLd && <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: pageProps.jsonLd }} />}
       </Head>
       <Provider store={store}>
         <ChakraProvider theme={theme}>
