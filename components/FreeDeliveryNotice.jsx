@@ -46,7 +46,7 @@ const FreeDeliveryNotice = () => {
                 </Flex>
                 <Box flex={1} pr={5}>
                     <Text fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.12em'} textTransform={'uppercase'} color={'gold.300'}>
-                        Complimentary delivery
+                        KA ELTON FURNITURE
                     </Text>
                     <Text as={'h2'} fontSize={'lg'} fontWeight={'bold'} lineHeight={'short'} mt={1}>
                         Free Delivery
