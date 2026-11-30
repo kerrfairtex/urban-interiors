@@ -17,6 +17,7 @@ import 'react-toastify/dist/ReactToastify.min.css'
 import { addToCart, decreaseQuantity, increaseQuantity } from '../../store/cartReducer'
 import { addToWishlist } from '../../store/wishlistReducer'
 import { getProduct } from '../../store/productReducer'
+import ShareProduct from '../../components/product/ShareProduct'
 import Meta from '../../components/meta/Meta'
 import { api } from '../../utils/api'
 import { categoryTitle } from '../../utils/categories'
@@ -466,6 +467,7 @@ const ProductDetail =
                                     </Button>}
 
                                 <HStack w={'full'}>
+                                    <ShareProduct title={product.productName} />
                                     <Button flex={1} variant={'ghost'} borderWidth={1} borderColor={'gray.300'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>
