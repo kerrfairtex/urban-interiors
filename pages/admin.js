@@ -1,12 +1,13 @@
 import { Flex, Tab, TabList, TabPanel, TabPanels, Tabs, Text } from "@chakra-ui/react";
 import AdminProducts from "../components/admin/AdminProducts"
+import Dashboard from "../components/admin/Dashboard"
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
 import Meta from "../components/meta/Meta";
 import ViewOrders from "../components/admin/ViewOrders";
 import ViewInquiries from "../components/admin/ViewInquiries";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
@@ -14,6 +15,8 @@ const Admin = () => {
 	const router = useRouter()
 	const profile = useSelector((state) => state.session.profile)
 	const isAdmin = !profile.isEmpty && profile.isAdmin
+	const TABS = ['dashboard', 'products', 'orders', 'inquiries']
+	const [tab, setTab] = useState(0)
 
 	useEffect(() => {
 		if (profile.isLoaded && !isAdmin) router.replace(profile.isEmpty ? '/login' : '/')
@@ -40,13 +43,17 @@ const Admin = () => {
 				Admin
 			</Text>
 
-			<Tabs variant='enclosed' isFitted>
+			<Tabs variant='enclosed' isFitted index={tab} onChange={setTab} isLazy lazyBehavior='keepMounted'>
 				<TabList>
+					<Tab>Dashboard</Tab>
 					<Tab>Products</Tab>
 					<Tab>Orders</Tab>
 					<Tab>Inquiries</Tab>
 				</TabList>
 				<TabPanels>
+					<TabPanel>
+						<Dashboard onOpenTab={(name) => setTab(TABS.indexOf(name))} />
+					</TabPanel>
 					<TabPanel>
 						<AdminProducts />
 					</TabPanel>
