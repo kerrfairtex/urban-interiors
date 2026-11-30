@@ -27,7 +27,7 @@ const handleEvent = async (sql, event, siteUrl) => {
     const ref = event.referral?.ref || event.postback?.referral?.ref || event.message?.referral?.ref
     const decoded = ref ? decodeMessengerRef(ref) : null
     if (decoded) {
-        const rows = await sql`SELECT * FROM products WHERE id = ${decoded.pid}`
+        const rows = await sql`SELECT * FROM products WHERE id = ${decoded.pid} AND NOT hidden`
         if (rows.length) {
             const product = toProduct(rows[0])
             const selection = normalizeSelection(product, decoded.selection)

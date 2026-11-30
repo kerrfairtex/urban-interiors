@@ -1,11 +1,12 @@
 // Admin form section for the richer product details: view photos, 3D model,
 // weight, wood and construction, and the priced option lists.
-import { Box, Button, Grid, HStack, IconButton, Input, Select, Text, Textarea, VStack } from '@chakra-ui/react'
-import { Plus, Trash } from 'phosphor-react'
+import { Box, Button, Grid, HStack, IconButton, Image, Input, Select, Text, Textarea, VStack } from '@chakra-ui/react'
+import { Plus, Trash, X } from 'phosphor-react'
 import { MODEL_TYPES, VIEW_SLOTS } from '../../utils/productOptions'
 
 export const emptyDetails = () => ({
     model: '',
+    imageNote: '',
     weight: '',
     wood: { species: '', construction: '' },
     size: [],
@@ -19,6 +20,30 @@ export const emptyDetails = () => ({
         { name: 'Matte lacquer', price: 1500, note: '' }
     ]
 })
+
+// The reverse of detailsForSave: a saved product's details as form values, for editing.
+export const detailsFromProduct = (saved) => {
+    const d = saved || {}
+    const blank = (v) => (v === undefined || v === null ? '' : v)
+    const rows = (list) => (Array.isArray(list) ? list : []).map(r => {
+        const out = {}
+        for (const [k, v] of Object.entries(r)) out[k] = blank(v)
+        return out
+    })
+    return {
+        model: d.model || '',
+        imageNote: d.imageNote || '',
+        weight: blank(d.weight),
+        wood: {
+            species: d.wood?.species || '',
+            construction: (d.wood?.construction || []).join('\n')
+        },
+        size: rows(d.size),
+        variant: rows(d.variant),
+        stain: rows(d.stain),
+        finish: rows(d.finish)
+    }
+}
 
 // Turns the form's strings into the shape stored in the database.
 export const detailsForSave = (d) => {
@@ -34,6 +59,7 @@ export const detailsForSave = (d) => {
         })
     return {
         model: d.model,
+        imageNote: (d.imageNote || '').trim(),
         weight: n(d.weight),
         wood: {
             species: d.wood.species.trim(),
@@ -79,7 +105,9 @@ const ChoiceRows = ({ title, hint, rows, fields, onChange, template }) => {
     )
 }
 
-const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles }) => {
+// `views` holds the view photos already saved ({ front: url, ... }); `viewFiles` the new
+// files chosen in this form, which replace a saved photo in the same slot.
+const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles, views = {}, setViews }) => {
     const set = (key, value) => setDetails(d => ({ ...d, [key]: value }))
     const setWood = (key, value) => setDetails(d => ({ ...d, wood: { ...d.wood, [key]: value } }))
 
@@ -90,16 +118,32 @@ const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles }) =>
             <VStack alignItems={'start'} w={'full'} spacing={2}>
                 <Label hint={'Optional. Each photo is labelled on the product page.'}>View photos</Label>
                 <Grid templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }} gap={3} w={'full'}>
-                    {VIEW_SLOTS.map(v => (
-                        <HStack key={v.key}>
-                            <Text fontSize={'sm'} w={'60px'}>{v.label}</Text>
-                            <Input size={'sm'} type={'file'} accept={'image/png, image/jpeg, image/webp'}
-                                onChange={e => setViewFiles(f => ({ ...f, [v.key]: e.target.files[0] }))} />
-                        </HStack>
-                    ))}
+                    {VIEW_SLOTS.map(v => {
+                        const file = viewFiles[v.key]
+                        const current = views[v.key]
+                        return (
+                            <HStack key={v.key} alignItems={'center'}>
+                                <Text fontSize={'sm'} w={'60px'} flexShrink={0}>{v.label}</Text>
+                                {current && !file &&
+                                    <Box position={'relative'} flexShrink={0}>
+                                        <Image src={current} alt={`${v.label} view`} boxSize={'48px'} objectFit={'cover'} rounded={'md'} />
+                                        {setViews &&
+                                            <IconButton
+                                                size={'xs'} position={'absolute'} top={'-8px'} right={'-8px'} rounded={'full'}
+                                                colorScheme={'red'} aria-label={`Remove ${v.label} photo`} icon={<X size={10} weight={'bold'} />}
+                                                onClick={() => setViews(cur => { const next = { ...cur }; delete next[v.key]; return next })} />}
+                                    </Box>}
+                                <Input size={'sm'} type={'file'} accept={'image/png, image/jpeg, image/webp'}
+                                    title={current ? `Replace the ${v.label} photo` : `Add a ${v.label} photo`}
+                                    onChange={e => setViewFiles(f => ({ ...f, [v.key]: e.target.files[0] }))} />
+                            </HStack>
+                        )
+                    })}
                 </Grid>
                 {Object.values(viewFiles).filter(Boolean).length > 0 &&
-                    <Text fontSize={'xs'} textColor={'gray.600'}>{Object.values(viewFiles).filter(Boolean).length} view photo(s) selected</Text>}
+                    <Text fontSize={'xs'} textColor={'gray.600'}>{Object.values(viewFiles).filter(Boolean).length} new view photo(s) will be uploaded when you save</Text>}
+                <Input size={'sm'} placeholder={'Note under the photos (optional), e.g. "Wood grain varies from piece to piece."'}
+                    value={details.imageNote || ''} onChange={e => set('imageNote', e.target.value)} />
             </VStack>
 
             <Grid templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }} gap={4} w={'full'}>

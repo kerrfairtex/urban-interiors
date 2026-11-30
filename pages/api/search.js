@@ -14,7 +14,7 @@ export default withErrors(async (req, res) => {
     const sql = await db()
     const rows = await sql`
         SELECT * FROM products
-        WHERE EXISTS (
+        WHERE NOT hidden AND EXISTS (
             SELECT 1 FROM unnest(${patterns}::text[]) AS p(pattern)
             WHERE product_name ILIKE p.pattern
                OR description ILIKE p.pattern

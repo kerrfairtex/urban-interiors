@@ -540,7 +540,7 @@ export const getServerSideProps = async ({ params, req }) => {
         const { db, isUuid, toProduct } = await import('../../lib/db')
         if (!isUuid(params.product)) return { props: {} }
         const sql = await db()
-        const rows = await sql`SELECT * FROM products WHERE id = ${params.product}`
+        const rows = await sql`SELECT * FROM products WHERE id = ${params.product} AND NOT hidden`
         if (!rows.length) return { props: {} }
         const product = toProduct(rows[0])
         const host = req.headers['x-forwarded-host'] || req.headers.host

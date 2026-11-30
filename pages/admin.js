@@ -1,5 +1,5 @@
 import { Flex, Tab, TabList, TabPanel, TabPanels, Tabs, Text } from "@chakra-ui/react";
-import UploadProduct from "../components/admin/UploadProduct"
+import AdminProducts from "../components/admin/AdminProducts"
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
@@ -42,13 +42,13 @@ const Admin = () => {
 
 			<Tabs variant='enclosed' isFitted>
 				<TabList>
-					<Tab>Upload Product</Tab>
+					<Tab>Products</Tab>
 					<Tab>Orders</Tab>
 					<Tab>Inquiries</Tab>
 				</TabList>
 				<TabPanels>
 					<TabPanel>
-						<UploadProduct />
+						<AdminProducts />
 					</TabPanel>
 					<TabPanel>
 						<ViewOrders />

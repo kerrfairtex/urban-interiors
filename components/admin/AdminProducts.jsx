@@ -1,0 +1,177 @@
+// Admin "Products" tab: every product (hidden ones too) with search and filters,
+// and actions to add, edit, show/hide and delete.
+import {
+    AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
+    Badge, Box, Button, Flex, HStack, Image, Input, InputGroup, InputLeftElement, Select, Spinner, Stack, Text, VStack
+} from '@chakra-ui/react'
+import { MagnifyingGlass, Plus } from 'phosphor-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { toast } from 'react-toastify'
+
+import ProductForm from './ProductForm'
+import { api } from '../../utils/api'
+import { CATEGORIES, categoryTitle } from '../../utils/categories'
+import { formatDate } from '../../utils/orderTracking'
+import { priceLabel } from '../../utils/productOptions'
+
+const AdminProducts = () => {
+    const [products, setProducts] = useState(null)
+    const [loadError, setLoadError] = useState('')
+    const [query, setQuery] = useState('')
+    const [category, setCategory] = useState('')
+    const [visibility, setVisibility] = useState('')
+    // null = list, 'new' = adding, a product = editing it.
+    const [editing, setEditing] = useState(null)
+    const [busyId, setBusyId] = useState(null)
+    const [deleting, setDeleting] = useState(null)
+    const cancelRef = useRef()
+
+    const load = () => {
+        setLoadError('')
+        api('/api/admin/products')
+            .then(({ products }) => setProducts(products))
+            .catch(e => setLoadError(e.message))
+    }
+    useEffect(load, [])
+
+    const shown = useMemo(() => {
+        const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+        return (products || []).filter(p =>
+            (!category || p.category === category) &&
+            (!visibility || (visibility === 'hidden') === p.hidden) &&
+            words.every(w => `${p.productName} ${p.desc} ${(p.color || []).join(' ')}`.toLowerCase().includes(w)))
+    }, [products, query, category, visibility])
+
+    const replace = (saved) => setProducts(list => {
+        const rest = (list || []).filter(p => p.pid !== saved.pid)
+        return [saved, ...rest]
+    })
+
+    const toggleHidden = async (p) => {
+        setBusyId(p.pid)
+        try {
+            const { product } = await api('/api/admin/products', { method: 'PATCH', body: { id: p.pid, hidden: !p.hidden } })
+            replace(product)
+            toast.info(product.hidden ? 'Hidden from the shop' : 'Shown in the shop')
+        } catch (e) {
+            toast.error(e.message)
+        } finally {
+            setBusyId(null)
+        }
+    }
+
+    const confirmDelete = async () => {
+        const p = deleting
+        setBusyId(p.pid)
+        try {
+            await api('/api/admin/products', { method: 'DELETE', body: { id: p.pid } })
+            setProducts(list => list.filter(x => x.pid !== p.pid))
+            toast.info('Product deleted')
+        } catch (e) {
+            toast.error(e.message)
+        } finally {
+            setBusyId(null)
+            setDeleting(null)
+        }
+    }
+
+    if (editing) {
+        return (
+            <ProductForm
+                key={editing === 'new' ? 'new' : editing.pid}
+                product={editing === 'new' ? null : editing}
+                onCancel={() => setEditing(null)}
+                onSaved={(saved) => { replace(saved); setEditing(null) }} />
+        )
+    }
+
+    return (
+        <VStack alignItems={'stretch'} spacing={4} paddingY={2}>
+            <Stack direction={{ base: 'column', md: 'row' }} spacing={3}>
+                <InputGroup flex={2}>
+                    <InputLeftElement pointerEvents={'none'}><MagnifyingGlass size={18} color={'#718096'} /></InputLeftElement>
+                    <Input placeholder={'Search products'} value={query} onChange={e => setQuery(e.target.value)} aria-label={'Search products'} />
+                </InputGroup>
+                <Select flex={1} value={category} onChange={e => setCategory(e.target.value)} aria-label={'Category'}>
+                    <option value={''}>All categories</option>
+                    {CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+                </Select>
+                <Select flex={1} value={visibility} onChange={e => setVisibility(e.target.value)} aria-label={'Visibility'}>
+                    <option value={''}>Shown and hidden</option>
+                    <option value={'shown'}>Shown in shop</option>
+                    <option value={'hidden'}>Hidden</option>
+                </Select>
+                <Button leftIcon={<Plus size={16} />} onClick={() => setEditing('new')} textTransform={'none'} flexShrink={0}>
+                    Add product
+                </Button>
+            </Stack>
+
+            {loadError && <Text color={'red.600'} fontSize={'sm'}>{loadError} <Button size={'xs'} onClick={load}>Retry</Button></Text>}
+            {!products && !loadError && <Flex justifyContent={'center'} paddingY={10}><Spinner /></Flex>}
+
+            {products &&
+                <Text fontSize={'sm'} color={'gray.600'}>
+                    {shown.length} of {products.length} products · {products.filter(p => p.hidden).length} hidden
+                </Text>}
+
+            <VStack alignItems={'stretch'} spacing={0} borderWidth={products?.length ? 1 : 0} rounded={'md'} divider={<Box borderBottomWidth={1} />}>
+                {shown.map(p => (
+                    <Flex key={p.pid} gap={4} padding={3} alignItems={'center'} flexWrap={{ base: 'wrap', md: 'nowrap' }}
+                        bg={p.hidden ? 'gray.50' : 'white'}>
+                        <Image src={p.images?.[0]} alt={''} boxSize={'64px'} objectFit={'cover'} rounded={'md'} flexShrink={0}
+                            opacity={p.hidden ? 0.5 : 1} fallback={<Box boxSize={'64px'} bg={'gray.100'} rounded={'md'} flexShrink={0} />} />
+                        <Box flex={1} minWidth={'180px'}>
+                            <HStack spacing={2}>
+                                <Text fontWeight={'semibold'} fontSize={'sm'} noOfLines={1}>{p.productName}</Text>
+                                {p.hidden && <Badge colorScheme={'gray'}>Hidden</Badge>}
+                            </HStack>
+                            <Text fontSize={'xs'} color={'gray.600'}>
+                                {categoryTitle(p.category)} · {priceLabel(p)}
+                                {p.updatedAt ? ` · Edited ${formatDate(p.updatedAt)}` : ''}
+                            </Text>
+                        </Box>
+                        <HStack spacing={2} flexShrink={0}>
+                            <Button size={'sm'} textTransform={'none'} onClick={() => setEditing(p)}>Edit</Button>
+                            <Button size={'sm'} variant={'outline'} textTransform={'none'} isLoading={busyId === p.pid}
+                                onClick={() => toggleHidden(p)}>
+                                {p.hidden ? 'Show' : 'Hide'}
+                            </Button>
+                            {!p.hidden &&
+                                <Button as={'a'} href={`/${p.category}/${p.pid}`} target={'_blank'} rel={'noopener'}
+                                    size={'sm'} variant={'ghost'} textTransform={'none'}>
+                                    View
+                                </Button>}
+                            <Button size={'sm'} variant={'ghost'} colorScheme={'red'} textTransform={'none'}
+                                onClick={() => setDeleting(p)}>
+                                Delete
+                            </Button>
+                        </HStack>
+                    </Flex>
+                ))}
+                {products && !shown.length &&
+                    <Text padding={6} textAlign={'center'} color={'gray.600'} fontSize={'sm'}>No products match.</Text>}
+            </VStack>
+
+            <AlertDialog isOpen={!!deleting} leastDestructiveRef={cancelRef} onClose={() => setDeleting(null)}>
+                <AlertDialogOverlay>
+                    <AlertDialogContent>
+                        <AlertDialogHeader fontSize={'md'}>Delete “{deleting?.productName}”?</AlertDialogHeader>
+                        <AlertDialogBody fontSize={'sm'}>
+                            This removes the product for good and takes it out of customers’ carts and wishlists.
+                            Past orders and inquiries keep their details. If you may sell it again, choose
+                            <b> Hide</b> instead.
+                        </AlertDialogBody>
+                        <AlertDialogFooter gap={2}>
+                            <Button ref={cancelRef} variant={'ghost'} textTransform={'none'} onClick={() => setDeleting(null)}>Keep it</Button>
+                            <Button colorScheme={'red'} textTransform={'none'} isLoading={busyId === deleting?.pid} onClick={confirmDelete}>
+                                Delete product
+                            </Button>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialogOverlay>
+            </AlertDialog>
+        </VStack>
+    )
+}
+
+export default AdminProducts

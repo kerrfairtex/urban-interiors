@@ -9,7 +9,6 @@ import productReducer from './productReducer';
 import cartReducer from './cartReducer';
 import wishlistReducer from './wishlistReducer';
 import orderReducer from './orderReducer';
-import addProductReducer from './addProductReducer';
 import searchReducer from './searchReducer';
 
 const persistSessionConfig = {
@@ -23,7 +22,6 @@ const combinedReducers = combineReducers({
     product: productReducer,
     cart: cartReducer,
     order: orderReducer,
-    addProduct: addProductReducer,
     wishlist: wishlistReducer,
     search: searchReducer
 })

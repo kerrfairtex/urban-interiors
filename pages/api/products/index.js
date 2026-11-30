@@ -13,7 +13,7 @@ export default withErrors(async (req, res) => {
     if (q.ids !== undefined) {
         const ids = String(q.ids).split(',').filter(isUuid)
         if (!ids.length) return res.status(200).json({ products: [] })
-        const rows = await sql`SELECT * FROM products WHERE id = ANY(${ids}::uuid[])`
+        const rows = await sql`SELECT * FROM products WHERE id = ANY(${ids}::uuid[]) AND NOT hidden`
         return res.status(200).json({ products: rows.map(toProduct) })
     }
 
@@ -27,7 +27,8 @@ export default withErrors(async (req, res) => {
 
     const rows = await sql`
         SELECT * FROM products
-        WHERE (${category}::text IS NULL OR category = ${category})
+        WHERE NOT hidden
+          AND (${category}::text IS NULL OR category = ${category})
           AND (${subcategory}::text IS NULL OR ${subcategory} = ANY(subcategory))
           AND (${color}::text IS NULL OR ${color} = ANY(color))
           AND (${minPrice}::numeric IS NULL OR product_price >= ${minPrice})

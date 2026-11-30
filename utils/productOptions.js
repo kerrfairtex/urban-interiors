@@ -146,6 +146,7 @@ export const sanitizeDetails = (raw, isAllowedImage) => {
         views,
         weight: num(d.weight) > 0 ? num(d.weight) : undefined,
         model: MODEL_TYPES.some(m => m.key === d.model) ? d.model : '',
+        imageNote: text(d.imageNote, 300) || undefined,
         wood: {
             species: text(d.wood?.species, 80),
             construction: (Array.isArray(d.wood?.construction) ? d.wood.construction : [])

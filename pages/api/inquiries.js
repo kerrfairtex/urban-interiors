@@ -21,7 +21,7 @@ export default withErrors(async (req, res) => {
     if (!isUuid(b.productId)) return res.status(400).json({ error: 'Invalid product' })
 
     const sql = await db()
-    const rows = await sql`SELECT * FROM products WHERE id = ${b.productId}`
+    const rows = await sql`SELECT * FROM products WHERE id = ${b.productId} AND NOT hidden`
     if (!rows.length) return res.status(404).json({ error: 'Product not found' })
     const product = toProduct(rows[0])
     const selection = normalizeSelection(product, b.selection)
