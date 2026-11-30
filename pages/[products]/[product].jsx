@@ -17,6 +17,7 @@ import 'react-toastify/dist/ReactToastify.min.css'
 import { addToCart, decreaseQuantity, increaseQuantity } from '../../store/cartReducer'
 import { addToWishlist } from '../../store/wishlistReducer'
 import { getProduct } from '../../store/productReducer'
+import ShareProduct from '../../components/product/ShareProduct'
 import Meta from '../../components/meta/Meta'
 import { api } from '../../utils/api'
 import { categoryTitle } from '../../utils/categories'
@@ -338,7 +339,7 @@ const ProductDetail =
                 flexDirection={'column'}
                 alignItems={'start'}>
 
-                <Meta title={product ? `${product.productName} | Cebu Urban Interiors` : 'Please wait... | Cebu Urban Interiors'} />
+                <Meta title={product ? `${product.productName} | Ka Elton Furniture` : 'Please wait... | Ka Elton Furniture'} />
                 <ToastContainer />
 
                 <Breadcrumb
@@ -378,6 +379,10 @@ const ProductDetail =
                                 <TabPanels>
                                     <TabPanel p={0}>
                                         <PhotoGallery product={product} photos={photos} />
+                                        {details.imageNote &&
+                                            <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
+                                                {details.imageNote}
+                                            </Text>}
                                         {model3d && missingViews &&
                                             <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
                                                 See this piece from the front, back, side and top in the <b>3D model</b> tab.
@@ -462,6 +467,7 @@ const ProductDetail =
                                     </Button>}
 
                                 <HStack w={'full'}>
+                                    <ShareProduct title={product.productName} />
                                     <Button flex={1} variant={'ghost'} borderWidth={1} borderColor={'gray.300'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { Heart, Trash } from 'phosphor-react'
 import { connect, useSelector } from 'react-redux'
+import ShareProduct from './ShareProduct'
 import { addToWishlist, deleteFromWishlist } from '../../store/wishlistReducer'
 
 const ProductItem = ({ productId, productTitle, productImg, productPrice, productCategory, addToWishlist, deleteFromWishlist }) => {
@@ -27,6 +28,13 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                 localStorage.setItem('PRODUCT_REF', productId)
                 router.push(`${catPath}/${productId}`)
             }}>
+
+            <ShareProduct
+                title={productTitle}
+                url={`/${catPath}/${productId}`}
+                floating
+                onClick={(event) => event.stopPropagation()}
+            />
 
             <Box
                 boxSize={{ base: '150px', md: '200px' }}
