@@ -15,11 +15,12 @@ export default withErrors(async (req, res) => {
     const existing = await sql`SELECT 1 FROM users WHERE email = ${email}`
     if (existing.length) return res.status(409).json({ error: 'An account with this email already exists.' })
 
-    // The very first account becomes the store admin.
+    // Sign-ups are always customer accounts. Admin access is never handed out by the
+    // website (not even to the first account, so an empty database can't be claimed);
+    // it is granted directly in the database: UPDATE users SET is_admin = TRUE WHERE email = '...'
     const rows = await sql`
         INSERT INTO users (fullname, email, password_hash, is_admin)
-        VALUES (${fullname}, ${email}, ${await hashPassword(password)},
-                NOT EXISTS (SELECT 1 FROM users))
+        VALUES (${fullname}, ${email}, ${await hashPassword(password)}, FALSE)
         RETURNING *`
     await setSession(res, rows[0].id)
     return res.status(201).json({ profile: toProfile(rows[0]) })
