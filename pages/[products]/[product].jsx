@@ -311,7 +311,7 @@ const ProductDetail =
                 flexDirection={'column'}
                 alignItems={'start'}>
 
-                <Meta title={product ? `${product.productName} | Cebu Urban Interiors` : 'Please wait... | Cebu Urban Interiors'} />
+                <Meta title={product ? `${product.productName} | Ka Elton Furniture` : 'Please wait... | Ka Elton Furniture'} />
                 <ToastContainer />
 
                 <Breadcrumb

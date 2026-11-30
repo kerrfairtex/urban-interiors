@@ -49,17 +49,6 @@ const Navbar = ({ search }) => {
                         textTransform={'uppercase'}
                         transition={'all .4s'}
                         _groupHover={{ color: 'gold.500' }}>
-                        cebu urban interiors
-                    </Text>
-                    {/* Readable signature-style script */}
-                    <Text
-                        as={'span'}
-                        fontFamily={"'Great Vibes', cursive"}
-                        fontWeight={'normal'}
-                        fontSize={{ base: 'xl', md: '3xl' }}
-                        lineHeight={1}
-                        textColor={'black'}
-                        whiteSpace={'nowrap'}>
                         Ka Elton Furniture
                     </Text>
                 </HStack>
@@ -299,7 +288,7 @@ const Navbar = ({ search }) => {
                     <DrawerOverlay />
                     <DrawerContent>
                         <DrawerCloseButton />
-                        <DrawerHeader>Cebu Urban Interiors</DrawerHeader>
+                        <DrawerHeader>Ka Elton Furniture</DrawerHeader>
 
                         <DrawerBody>
                             {

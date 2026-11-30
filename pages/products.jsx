@@ -20,7 +20,7 @@ const ProductsPage = ({ getProducts }) => {
     return (
         <Box as="section" bg="gray.50" minH="70vh" px={{ base: 5, md: 10, lg: 16 }} py={{ base: 10, md: 14 }}>
             <Meta
-                title="Shop Furniture | Cebu Urban Interiors"
+                title="Shop Furniture | Ka Elton Furniture"
                 description="Explore handcrafted furniture for every room, made for the way you live."
             />
 
