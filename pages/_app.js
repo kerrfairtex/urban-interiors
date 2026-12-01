@@ -15,6 +15,7 @@ import { persistor, store } from '../store/store'
 import { Provider } from 'react-redux'
 import { Router } from 'next/router'
 import Head from 'next/head'
+import { ContentContext } from '../utils/content'
 import NProgress from 'nprogress'
 
 function MyApp({ Component, pageProps }) {
@@ -43,6 +44,7 @@ function MyApp({ Component, pageProps }) {
         </>}
         {pageProps.jsonLd && <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: pageProps.jsonLd }} />}
       </Head>
+      <ContentContext.Provider value={pageProps.content || null}>
       <Provider store={store}>
         <ChakraProvider theme={theme}>
           <Layout>
@@ -50,6 +52,7 @@ function MyApp({ Component, pageProps }) {
           </Layout>
         </ChakraProvider>
       </Provider>
+      </ContentContext.Provider>
     </>
   )
 }

@@ -139,14 +139,17 @@ const Gallery = ({ photos = [], categories = {} }) => {
 export const getServerSideProps = async ({ res }) => {
     try {
         const { db } = await import('../lib/db')
+        const { getContent } = await import('../lib/settings')
         const sql = await db()
-        const [photos, cats] = await Promise.all([
+        const [photos, cats, content] = await Promise.all([
             sql`SELECT id, url, caption, category FROM gallery_photos ORDER BY position, created_at`,
-            sql`SELECT slug, title, hidden FROM categories ORDER BY position, title`
+            sql`SELECT slug, title, hidden FROM categories ORDER BY position, title`,
+            getContent(sql)
         ])
         res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600')
         return {
             props: {
+                content,
                 photos,
                 categories: Object.fromEntries(cats.map(c => [c.slug, { title: c.title, hidden: c.hidden }]))
             }

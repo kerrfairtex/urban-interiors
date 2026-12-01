@@ -3,6 +3,7 @@
 //   fee      - flat fee in pesos per order; 0 means delivery is always free
 //   freeOver - optional: orders of at least this amount (items only) deliver free
 import { useEffect, useState } from 'react'
+import { fetchSiteSettings, refreshSiteSettings } from './content'
 
 export const DEFAULT_DELIVERY = { fee: 500, freeOver: null }
 
@@ -41,32 +42,16 @@ export const deliveryPromo = (delivery) => {
 // "Free" or the fee, for the cart and checkout summary.
 export const feeLabel = (fee) => (fee === 0 ? 'Free' : peso(fee))
 
-let cached = null
-let pending = null
-const fetchDelivery = () => {
-    if (!pending) {
-        pending = fetch('/api/settings')
-            .then(r => (r.ok ? r.json() : Promise.reject(new Error('settings'))))
-            .then(s => (cached = cleanDelivery(s.delivery)))
-            .catch(() => { pending = null; return null })
-    }
-    return pending
-}
-
 // The current delivery settings in the browser; null until loaded.
 export const useDelivery = () => {
-    const [delivery, setDelivery] = useState(cached)
+    const [delivery, setDelivery] = useState(null)
     useEffect(() => {
         let alive = true
-        if (!cached) fetchDelivery().then(d => { if (alive && d) setDelivery(d) })
+        fetchSiteSettings().then(s => { if (alive && s) setDelivery(cleanDelivery(s.delivery)) })
         return () => { alive = false }
     }, [])
     return delivery
 }
 
 // After the admin saves new settings.
-export const refreshDelivery = () => {
-    cached = null
-    pending = null
-    return fetchDelivery()
-}
+export const refreshDelivery = () => refreshSiteSettings()

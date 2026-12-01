@@ -1,12 +1,19 @@
-import { Divider, Flex, HStack, Icon, Text, VStack } from '@chakra-ui/react';
+import { Divider, Flex, HStack, Icon, IconButton, Text, VStack } from '@chakra-ui/react';
 import Link from 'next/link'
-import { MapPinLine, Phone } from 'phosphor-react';
+import { At, Clock, FacebookLogo, InstagramLogo, MapPinLine, Phone, TiktokLogo } from 'phosphor-react';
 
 import { useSelector } from 'react-redux';
-import { BUSINESS } from '../../utils/business';
+import { contactLinks, useContent } from '../../utils/content';
 
 const Footer = () => {
     const auth = useSelector(state => state.session.profile)
+    const content = useContent()
+    const biz = contactLinks(content)
+    const socials = [
+        [biz.facebookUrl, FacebookLogo, 'Facebook'],
+        [biz.instagramUrl, InstagramLogo, 'Instagram'],
+        [biz.tiktokUrl, TiktokLogo, 'TikTok']
+    ].filter(([url]) => url)
 
     return (
         <Flex
@@ -40,8 +47,7 @@ const Footer = () => {
                         maxWidth={'md'}
                         mt={5}
                         textAlign={{base: 'center', lg: 'start'}}>
-                        Ka Elton Furniture specializes in creating high-quality, handcrafted household furniture.
-                        We also offer assembly services for IKEA products, ensuring that customers can enjoy their new furniture quickly and easily.
+                        {content.footer.blurb}
                     </Text>
 
                 </Flex>
@@ -254,7 +260,7 @@ const Footer = () => {
                             color={'white'}
                             fontWeight={'normal'}
                             fontSize={'sm'}>
-                            {BUSINESS.address.line}
+                            {biz.address}
                         </Text>
                     </HStack>
                     <HStack>
@@ -266,14 +272,34 @@ const Footer = () => {
                         />
                         <Text
                             as={'a'}
-                            href={`tel:${BUSINESS.phone}`}
+                            href={biz.tel}
                             color={'white'}
                             fontWeight={'normal'}
                             fontSize={'sm'}
                             _hover={{ color: 'gold.500' }}>
-                            {BUSINESS.phoneDisplay}
+                            {biz.phone}
                         </Text>
                     </HStack>
+                    {biz.email &&
+                        <HStack>
+                            <Icon as={At} color={'white'} boxSize={5} weight={'duotone'} />
+                            <Text as={'a'} href={`mailto:${biz.email}`} color={'white'} fontSize={'sm'} _hover={{ color: 'gold.500' }}>
+                                {biz.email}
+                            </Text>
+                        </HStack>}
+                    {biz.hours &&
+                        <HStack alignItems={'start'}>
+                            <Icon as={Clock} color={'white'} boxSize={5} weight={'duotone'} />
+                            <Text color={'white'} fontSize={'sm'} whiteSpace={'pre-line'}>{biz.hours}</Text>
+                        </HStack>}
+                    {socials.length > 0 &&
+                        <HStack spacing={3} paddingTop={1}>
+                            {socials.map(([url, icon, name]) => (
+                                <IconButton key={name} as={'a'} href={url} target={'_blank'} rel={'noreferrer'} aria-label={`Ka Elton Furniture on ${name}`}
+                                    icon={<Icon as={icon} boxSize={6} weight={'fill'} />} color={'white'} bgColor={'whiteAlpha.200'}
+                                    variant={'ghost'} _hover={{ color: 'gold.500' }} />
+                            ))}
+                        </HStack>}
                 </VStack>
             </Flex>
 

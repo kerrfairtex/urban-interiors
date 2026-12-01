@@ -13,3 +13,9 @@ export default function Home() {
     </Box>
   )
 }
+
+// Built ahead of time and refreshed at most every minute (and right after admin edits).
+export const getStaticProps = async () => {
+  const { loadContent } = await import('../lib/settings')
+  return { props: { content: await loadContent() }, revalidate: 60 }
+}

@@ -4,11 +4,13 @@ import Footer from './footer/Footer'
 import Meta from './meta/Meta'
 import Navbar from './nav/Navbar'
 import FreeDeliveryNotice from './FreeDeliveryNotice'
+import AnnouncementBar from './AnnouncementBar'
 
 const Layout = ({ children }) => {
     const router = useRouter()
     return (
         <>
+            <AnnouncementBar />
             {(router.route !== '/login' && router.route !== '/signup') &&
                 <Box
                     as={'header'}

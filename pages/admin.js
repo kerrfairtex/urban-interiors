@@ -4,6 +4,7 @@ import Dashboard from "../components/admin/Dashboard"
 import AdminCategories from "../components/admin/AdminCategories"
 import AdminGallery from "../components/admin/AdminGallery"
 import AdminSettings from "../components/admin/AdminSettings"
+import AdminContent from "../components/admin/AdminContent"
 import AdminBulk from "../components/admin/AdminBulk"
 
 import { ToastContainer } from 'react-toastify'
@@ -82,6 +83,7 @@ const Admin = () => {
 					</TabPanel>
 					<TabPanel>
 						<AdminSettings />
+						<AdminContent />
 					</TabPanel>
 				</TabPanels>
 			</Tabs>

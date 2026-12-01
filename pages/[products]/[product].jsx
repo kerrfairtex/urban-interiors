@@ -601,8 +601,10 @@ export const getServerSideProps = async ({ params, req }) => {
         const site = `https://${host}`
         const image = (product.images || [])[0] || ''
         const url = `${site}/${params.products}/${params.product}`
+        const { getContent } = await import('../../lib/settings')
         return {
             props: {
+                content: await getContent(sql),
                 initialProduct: JSON.parse(JSON.stringify(product)),
                 jsonLd: productJsonLd(product, {
                     site, url, categoryTitle: (await sql`SELECT title FROM categories WHERE slug = ${product.category}`)[0]?.title

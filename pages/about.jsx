@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { PaintBrush, MapPinLine, Phone, Ruler, Truck, Tree, Wrench } from 'phosphor-react'
 
 import Meta from '../components/meta/Meta'
-import { BUSINESS } from '../utils/business'
+import { contactLinks, useContent } from '../utils/content'
 import { ORDER_STEPS } from '../utils/orderTracking'
 
 import bedOutside from '../public/ka-elton/ka-elton-24.jpg'
@@ -45,10 +45,14 @@ const Photo = ({ src, alt, ratio = '4 / 5', sizes = '(min-width: 62em) 33vw, 100
     </Box>
 )
 
-const About = () => (
+const About = () => {
+    const content = useContent()
+    const biz = contactLinks(content)
+    const about = content.about
+    return (
     <Box as={'section'}>
         <Meta title={'About us | Ka Elton Furniture'}
-            description={`Ka Elton Furniture makes handcrafted solid wood furniture in its own workshop in ${BUSINESS.address.line}, and assembles IKEA furniture.`} />
+            description={`Ka Elton Furniture makes handcrafted solid wood furniture in its own workshop in ${biz.address}, and assembles IKEA furniture.`} />
 
         <Grid templateColumns={{ base: '1fr', lg: '1.1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
             paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 16 }}>
@@ -56,16 +60,15 @@ const About = () => (
                 <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>About us</Text>
                 <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'}
                     lineHeight={1.1} marginTop={2}>
-                    Handcrafted furniture from Ronda, Cebu
+                    {about.title}
                 </Text>
-                <Text color={'gray.700'} fontSize={{ base: 'md', md: 'lg' }} marginTop={5} maxWidth={'xl'}>
-                    Ka Elton Furniture makes high-quality household furniture by hand in our own workshop in
-                    Brgy. Santa Cruz, Ronda. Every bed, door, cabinet and shoe rack is built and finished by our craftsmen,
-                    then delivered to your home.
+                <Text color={'gray.700'} fontSize={{ base: 'md', md: 'lg' }} marginTop={5} maxWidth={'xl'} whiteSpace={'pre-line'}>
+                    {about.intro}
                 </Text>
-                <Text color={'gray.600'} marginTop={3} maxWidth={'xl'}>
-                    We also assemble IKEA furniture, so you can enjoy your new pieces quickly and easily.
-                </Text>
+                {about.intro2 &&
+                    <Text color={'gray.600'} marginTop={3} maxWidth={'xl'} whiteSpace={'pre-line'}>
+                        {about.intro2}
+                    </Text>}
                 <Flex gap={3} marginTop={8} flexWrap={'wrap'}>
                     <Link href={'/products'}><Button size={'lg'}>Shop furniture</Button></Link>
                     <Link href={'/gallery'}><Button size={'lg'} variant={'outline'} textTransform={'none'}>See our work</Button></Link>
@@ -163,13 +166,20 @@ const About = () => (
                     <Icon as={MapPinLine} boxSize={8} color={'gold.600'} weight={'duotone'} />
                     <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>Visit the workshop</Text>
                     <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
-                        {BUSINESS.address.line}. Call {BUSINESS.phoneDisplay} or message us before you come.
+                        {biz.address}. Call {biz.phone} or message us before you come.
                     </Text>
                     <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'} leftIcon={<Phone size={16} />}>Contact us</Button></Link>
                 </Box>
             </Stack>
         </Box>
     </Box>
-)
+    )
+}
+
+// Built ahead of time and refreshed at most every minute (and right after admin edits).
+export const getStaticProps = async () => {
+    const { loadContent } = await import('../lib/settings')
+    return { props: { content: await loadContent() }, revalidate: 60 }
+}
 
 export default About

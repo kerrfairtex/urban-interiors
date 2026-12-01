@@ -4,12 +4,12 @@ import {
     Box, Button, Flex, FormControl, FormHelperText, FormLabel, Grid, HStack, Icon, Input, Select, Stack, Text, Textarea, VStack
 } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
-import { ChatCircleText, CheckCircle, MapPinLine, MessengerLogo, NavigationArrow, Phone, WhatsappLogo } from 'phosphor-react'
+import { At, ChatCircleText, CheckCircle, Clock, MapPinLine, MessengerLogo, NavigationArrow, Phone, WhatsappLogo } from 'phosphor-react'
 import { useEffect, useState } from 'react'
 
 import Meta from '../components/meta/Meta'
 import { api } from '../utils/api'
-import { BUSINESS, mapsEmbed, mapsLink, messengerLink, whatsappLink } from '../utils/business'
+import { contactLinks, useContent } from '../utils/content'
 
 export const SUBJECTS = ['General question', 'Custom furniture', 'IKEA assembly', 'Delivery', 'An order I placed', 'Gallery photo']
 
@@ -29,6 +29,7 @@ const Channel = ({ icon, title, detail, href, external }) => (
 
 const Contact = () => {
     const router = useRouter()
+    const biz = contactLinks(useContent())
     const empty = { name: '', phone: '', email: '', subject: SUBJECTS[0], message: '', website: '' }
     const [form, setForm] = useState(empty)
     const [sending, setSending] = useState(false)
@@ -61,7 +62,7 @@ const Contact = () => {
     return (
         <Box as={'section'} bg={'gray.50'} minHeight={'70vh'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 14 }}>
             <Meta title={'Contact us | Ka Elton Furniture'}
-                description={`Call, text or message Ka Elton Furniture, or visit the workshop in ${BUSINESS.address.line}.`} />
+                description={`Call, text or message Ka Elton Furniture, or visit the workshop in ${biz.address}.`} />
 
             <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
                 We’re happy to help
@@ -76,11 +77,23 @@ const Contact = () => {
 
             <Grid templateColumns={{ base: '1fr', lg: '1fr 1.1fr' }} gap={{ base: 8, lg: 12 }} marginTop={10} alignItems={'start'}>
                 <VStack alignItems={'stretch'} spacing={3}>
-                    <Channel icon={Phone} title={'Call us'} detail={BUSINESS.phoneDisplay} href={`tel:${BUSINESS.phone}`} />
-                    <Channel icon={ChatCircleText} title={'Send a text'} detail={BUSINESS.phoneDisplay} href={`sms:${BUSINESS.phone}`} />
-                    <Channel icon={MessengerLogo} title={'Message us on Messenger'} detail={'Best for sending photos'} href={messengerLink} external />
-                    {whatsappLink &&
-                        <Channel icon={WhatsappLogo} title={'Chat on WhatsApp'} detail={BUSINESS.phoneDisplay} href={whatsappLink} external />}
+                    <Channel icon={Phone} title={'Call us'} detail={biz.phone} href={biz.tel} />
+                    <Channel icon={ChatCircleText} title={'Send a text'} detail={biz.phone} href={biz.sms} />
+                    <Channel icon={MessengerLogo} title={'Message us on Messenger'} detail={'Best for sending photos'} href={biz.messengerLink} external />
+                    {biz.whatsappLink &&
+                        <Channel icon={WhatsappLogo} title={'Chat on WhatsApp'} detail={biz.whatsapp} href={biz.whatsappLink} external />}
+                    {biz.email &&
+                        <Channel icon={At} title={'Email us'} detail={biz.email} href={`mailto:${biz.email}`} />}
+                    {biz.hours &&
+                        <Flex gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'white'}>
+                            <Flex boxSize={11} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                                <Icon as={Clock} boxSize={6} weight={'duotone'} />
+                            </Flex>
+                            <Box>
+                                <Text fontWeight={'semibold'} fontSize={'sm'}>Opening hours</Text>
+                                <Text fontSize={'sm'} color={'gray.600'} whiteSpace={'pre-line'}>{biz.hours}</Text>
+                            </Box>
+                        </Flex>}
 
                     <Box borderWidth={1} rounded={'lg'} bg={'white'} overflow={'hidden'} marginTop={3}>
                         <HStack padding={4} spacing={4} alignItems={'start'}>
@@ -89,15 +102,15 @@ const Contact = () => {
                             </Flex>
                             <Box flex={1}>
                                 <Text fontWeight={'semibold'} fontSize={'sm'}>Our workshop</Text>
-                                <Text as={'address'} fontStyle={'normal'} fontSize={'sm'} color={'gray.600'}>{BUSINESS.address.line}</Text>
+                                <Text as={'address'} fontStyle={'normal'} fontSize={'sm'} color={'gray.600'}>{biz.address}</Text>
                                 <Text fontSize={'xs'} color={'gray.500'} marginTop={1}>Please call or message before visiting so we can meet you.</Text>
                             </Box>
-                            <Button as={'a'} href={mapsLink} target={'_blank'} rel={'noopener'} size={'sm'} variant={'outline'}
+                            <Button as={'a'} href={biz.mapsLink} target={'_blank'} rel={'noopener'} size={'sm'} variant={'outline'}
                                 leftIcon={<NavigationArrow size={16} />} textTransform={'none'} flexShrink={0}>
                                 Directions
                             </Button>
                         </HStack>
-                        <Box as={'iframe'} title={'Map of the workshop location'} src={mapsEmbed} width={'100%'} height={'260px'}
+                        <Box as={'iframe'} title={'Map of the workshop location'} src={biz.mapsEmbed} width={'100%'} height={'260px'}
                             border={0} loading={'lazy'} referrerPolicy={'no-referrer-when-downgrade'} display={'block'} />
                     </Box>
                 </VStack>
@@ -159,26 +172,30 @@ const Contact = () => {
     )
 }
 
-// Google business details (schema.org), shown with search results for the shop.
-export const getStaticProps = async () => ({
-    props: {
-        jsonLd: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FurnitureStore',
-            name: BUSINESS.name,
-            description: 'Handcrafted solid wood household furniture made in our own workshop, plus IKEA furniture assembly.',
-            telephone: BUSINESS.phoneIntl,
-            address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'Brgy. Santa Cruz',
-                addressLocality: BUSINESS.address.locality,
-                addressRegion: BUSINESS.address.region,
-                addressCountry: BUSINESS.address.country
-            },
-            hasMap: mapsLink,
-            currenciesAccepted: 'PHP'
-        }).replace(/</g, '\\u003c')
+// Built ahead of time and refreshed at most every minute (and right after admin edits).
+// Also carries Google business details (schema.org), shown with search results for the shop.
+export const getStaticProps = async () => {
+    const { loadContent } = await import('../lib/settings')
+    const content = await loadContent()
+    const biz = contactLinks(content)
+    return {
+        props: {
+            content,
+            jsonLd: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FurnitureStore',
+                name: 'Ka Elton Furniture',
+                description: 'Handcrafted solid wood household furniture made in our own workshop, plus IKEA furniture assembly.',
+                telephone: biz.phoneIntl,
+                email: biz.email || undefined,
+                address: { '@type': 'PostalAddress', streetAddress: biz.address, addressCountry: 'PH' },
+                hasMap: biz.mapsLink,
+                currenciesAccepted: 'PHP',
+                sameAs: [biz.facebookUrl, biz.instagramUrl, biz.tiktokUrl].filter(Boolean)
+            }).replace(/</g, '\\u003c')
+        },
+        revalidate: 60
     }
-})
+}
 
 export default Contact

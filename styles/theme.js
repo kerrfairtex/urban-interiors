@@ -11,8 +11,19 @@ export const theme = extendTheme({
         body: `'Plus Jakarta Sans', sans-serif`,
     },
     colors: {
+        // Brand gold. 500 is the original; the other steps were missing, so gold.100/600 etc.
+        // used around the site rendered without colour. 600+ pass contrast for text on white.
         gold: {
-            500: 'hsl(38, 58%, 47%)'
+            50: 'hsl(38, 60%, 96%)',
+            100: 'hsl(38, 60%, 90%)',
+            200: 'hsl(38, 58%, 80%)',
+            300: 'hsl(38, 58%, 68%)',
+            400: 'hsl(38, 58%, 57%)',
+            500: 'hsl(38, 58%, 47%)',
+            600: 'hsl(38, 62%, 36%)',
+            700: 'hsl(38, 62%, 30%)',
+            800: 'hsl(38, 64%, 24%)',
+            900: 'hsl(38, 66%, 18%)'
         },
         accent: {
             500: '#3265BD'

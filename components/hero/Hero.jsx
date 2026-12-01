@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { CaretLeft, CaretRight } from "phosphor-react";
 import { useEffect, useRef, useState } from "react";
+import { useContent } from "../../utils/content";
 
 import kaElton01 from "../../public/ka-elton/ka-elton-01.jpg";
 import kaElton02 from "../../public/ka-elton/ka-elton-02.jpg";
@@ -242,6 +243,7 @@ const fadeInVariant = {
 };
 
 const Hero = () => {
+    const { home } = useContent();
     return (
         <Flex
             as="section"
@@ -270,12 +272,11 @@ const Hero = () => {
                     textColor="black"
                     lineHeight="shorter"
                 >
-                    Discover innovative ways to <Text as="span" color="accent.500" fontStyle="italic">decorate</Text>
+                    {home.heroTitle}{home.heroHighlight && <> <Text as="span" color="accent.500" fontStyle="italic">{home.heroHighlight}</Text></>}
                 </Text>
 
                 <Text textColor="gray.700" maxWidth="md" fontWeight="medium">
-                    We are passionate about creating beautiful spaces that inspire and delight.
-                    Shop with us to get amazing offers.
+                    {home.heroText}
                 </Text>
 
                 <Button

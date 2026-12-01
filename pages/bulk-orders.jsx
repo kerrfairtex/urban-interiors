@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Meta from '../components/meta/Meta'
 import { api } from '../utils/api'
 import { BUSINESS_TYPES, MAX_BULK_ITEMS } from '../utils/bulk'
-import { BUSINESS, messengerLink } from '../utils/business'
+import { contactLinks, useContent } from '../utils/content'
 
 const CUSTOM = 'custom'
 const peso = (n) => `₱${new Intl.NumberFormat('en-PH').format(n || 0)}`
@@ -27,6 +27,7 @@ const POINTS = [
 
 const BulkOrders = ({ catalog = [] }) => {
     const router = useRouter()
+    const biz = contactLinks(useContent())
     const [items, setItems] = useState([newItem()])
     const [form, setForm] = useState({ name: '', company: '', businessType: '', phone: '', email: '', city: '', neededBy: '', budget: '', notes: '', website: '' })
     const [sending, setSending] = useState(false)
@@ -113,7 +114,7 @@ const BulkOrders = ({ catalog = [] }) => {
                     {sentRef !== 'sent' && <Text fontSize={'sm'}>Your request number: <b>{sentRef}</b></Text>}
                     <Text fontSize={'sm'} color={'gray.600'} maxWidth={'md'}>
                         We’ll review it and send your quote by phone or email. If you have plans, photos or a floor layout,
-                        send them through <a href={messengerLink} target={'_blank'} rel={'noreferrer'}><u>Messenger</u></a> with your request number.
+                        send them through <a href={biz.messengerLink} target={'_blank'} rel={'noreferrer'}><u>Messenger</u></a> with your request number.
                     </Text>
                     <HStack paddingTop={2}>
                         <Link href={'/products'}><Button variant={'outline'} textTransform={'none'}>Browse the shop</Button></Link>
@@ -243,7 +244,7 @@ const BulkOrders = ({ catalog = [] }) => {
                             Request a quote
                         </Button>
                         <Text fontSize={'xs'} color={'gray.500'} textAlign={'center'}>
-                            Prefer to talk? Call {BUSINESS.phoneDisplay}.
+                            Prefer to talk? Call {biz.phone}.
                         </Text>
                     </Stack>
                 </Grid>}
@@ -256,13 +257,16 @@ export const getServerSideProps = async ({ res }) => {
     try {
         const { db, toProduct } = await import('../lib/db')
         const { startingPrice } = await import('../utils/productOptions')
+        const { getContent } = await import('../lib/settings')
         const sql = await db()
+        const content = await getContent(sql)
         const rows = await sql`SELECT p.*, c.title AS category_title FROM products p
             JOIN categories c ON c.slug = p.category
             WHERE NOT p.hidden ORDER BY c.position, p.product_name`
         res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600')
         return {
             props: {
+                content,
                 catalog: rows.map(r => {
                     const p = toProduct(r)
                     return { id: p.pid, name: p.productName, category: p.category, categoryTitle: r.category_title, price: startingPrice(p) }
