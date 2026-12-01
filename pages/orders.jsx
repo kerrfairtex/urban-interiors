@@ -273,7 +273,7 @@ const Orders = ({ getOrders }) => {
                 justifyContent={'center'}
                 alignItems={'center'}
                 flexDirection={'column'}>
-                <Meta title={'Orders | Fobath Woodwork'} />
+                <Meta title={'Orders | Ka Elton Furniture'} />
                 <Circle
                     bgColor={'gray.200'}
                     size={'140px'}>
@@ -315,7 +315,7 @@ const Orders = ({ getOrders }) => {
                     justifyContent={'center'}
                     alignItems={'start'}
                     width={'full'}>
-                    <Meta title={'Orders | Fobath Woodwork'} />
+                    <Meta title={'Orders | Ka Elton Furniture'} />
                     <Text
                         fontWeight={'bold'}
                         fontSize={{base: 'xl', lg: '2xl'}}

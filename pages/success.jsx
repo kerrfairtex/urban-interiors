@@ -27,7 +27,7 @@ const SuccessPage = () => {
             paddingY={8}
             flexDirection={'column'}>
 
-            <Meta title={'Thank you | Fobath Woodwork'} />
+            <Meta title={'Thank you | Ka Elton Furniture'} />
 
             <Confetti />
 

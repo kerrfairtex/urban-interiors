@@ -1,6 +1,6 @@
-import { Divider, Flex, Grid, HStack, Icon, IconButton, Stack, Text, VStack } from '@chakra-ui/react';
+import { Divider, Flex, HStack, Icon, Text, VStack } from '@chakra-ui/react';
 import Link from 'next/link'
-import { At, InstagramLogo, MapPinLine, Phone, TwitterLogo } from 'phosphor-react';
+import { MapPinLine, Phone } from 'phosphor-react';
 
 import { useSelector } from 'react-redux';
 import { BUSINESS } from '../../utils/business';
@@ -260,56 +260,6 @@ const Footer = () => {
                             {BUSINESS.phoneDisplay}
                         </Text>
                     </HStack>
-                    <HStack>
-                        <Icon
-                            as={At}
-                            color={'white'}
-                            boxSize={5}
-                            weight={'duotone'}
-                        />
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}>
-                            urbaninteriors@mail.com
-                        </Text>
-                    </HStack>
-
-                    <Stack
-                        direction={'row'}
-                        spacing={4}>
-
-                        <Link
-                            href={'https://twitter.com/Fobath_woodwork'} target={'_blank'}>
-                            <IconButton
-                                aria-label={'twitter social button'}
-                                color={'white'}
-                                bgColor={'whiteAlpha.200'}
-                                variant={'ghost'}
-                                icon={
-                                    <TwitterLogo size={24} weight={'fill'} alt={'Twitter'} />
-                                }
-                                _hover={{
-                                    color: 'gold.500'
-                                }}
-                            />
-                        </Link>
-                        <Link href={'https://www.instagram.com/fobath_woodwork/'} target={'_blank'}>
-                            <IconButton
-                                aria-label={'instagram social button'}
-                                color={'white'}
-                                bgColor={'whiteAlpha.200'}
-                                variant={'ghost'}
-                                icon={
-                                    <InstagramLogo size={24} weight={'fill'} alt={'Instagram'} />
-                                }
-                                _hover={{
-                                    color: 'gold.500'
-                                }}
-                            />
-
-                        </Link>
-                    </Stack>
                 </VStack>
             </Flex>
 

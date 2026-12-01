@@ -168,7 +168,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                     justifyContent={'center'}
                     alignItems={'center'}
                     flexDirection={'column'}>
-                    <Meta title={'Wishlist | Fobath Woodwork'} />
+                    <Meta title={'Wishlist | Ka Elton Furniture'} />
                     <Circle
                         bgColor={'gray.200'}
                         size={'140px'}>
@@ -209,7 +209,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                     paddingY={{ base: 4, md: 8 }}
                     backgroundColor={'gray.50'}
                     flexDirection={{ base: 'column', lg: 'row' }}>
-                    <Meta title={'Wishlist | Fobath Woodwork'} />
+                    <Meta title={'Wishlist | Ka Elton Furniture'} />
                     <ToastContainer />
 
                     <VStack

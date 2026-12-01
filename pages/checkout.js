@@ -143,7 +143,7 @@ const Checkout = () => {
             paddingX={{ base: 6, lg: 12 }}
             paddingY={{ base: 6, lg: 8 }}
             flexDirection={'column'}>
-            <Meta title={'Checkout | Fobath Woodwork'} />
+            <Meta title={'Checkout | Ka Elton Furniture'} />
             <ToastContainer />
 
             <Text

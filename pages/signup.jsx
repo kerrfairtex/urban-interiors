@@ -126,7 +126,7 @@ const Login = () => {
                     variants={formPaneVariant}
                     initial={'fromRight'}
                     animate={'toLeft'}>
-                    <Meta title={'Signup | Fobath Woodwork'} />
+                    <Meta title={'Signup | Ka Elton Furniture'} />
 
                     <Text
                         fontSize={{base: '3xl', lg: '4xl'}}

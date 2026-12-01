@@ -75,7 +75,7 @@ const Login = () => {
                 h={'100vh'}
                 bgColor={'gold.500'}
                 display={{base: 'none', lg: 'flex'}}>
-                <Meta title={'Login | Fobath Woodwork'} />
+                <Meta title={'Login | Ka Elton Furniture'} />
 
                 <Flex
                     as={motion.div}

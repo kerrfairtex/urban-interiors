@@ -228,7 +228,7 @@ const Cart = () => {
                         justifyContent={'center'}
                         alignItems={'center'}
                         flexDirection={'column'}>
-                        <Meta title={'Cart | Fobath Woodwork'} />
+                        <Meta title={'Cart | Ka Elton Furniture'} />
                         <ToastContainer />
 
                         <Circle
@@ -271,7 +271,7 @@ const Cart = () => {
                         paddingY={{ base: 4, lg: 8 }}
                         backgroundColor={'gray.50'}
                         flexDirection={{ base: 'column', lg: 'row' }}>
-                        <Meta title={'Cart | Fobath Woodwork'} />
+                        <Meta title={'Cart | Ka Elton Furniture'} />
 
                         <VStack
                             flexDirection={'column'}
