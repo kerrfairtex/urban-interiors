@@ -400,12 +400,6 @@ const Navbar = ({ search }) => {
                                                             href={'/orders'}>
                                                             Orders
                                                         </Link>
-
-                                                        <Link
-                                                            as={NextLink}
-                                                            href={'/track-order'}>
-                                                            Track order
-                                                        </Link>
                                                     </VStack>
 
                                                     <Button
@@ -501,7 +495,7 @@ const Navbar = ({ search }) => {
             {/* Main pages: a row under the logo; scrolls sideways on small screens. */}
             <HStack as={'ul'} listStyleType={'none'} spacing={{ base: 5, md: 7 }} mt={{ base: 3, lg: 4 }} overflowX={'auto'}
                 fontSize={'sm'} fontWeight={'medium'} whiteSpace={'nowrap'} aria-label={'Main pages'}>
-                {[['/products', 'Shop'], ['/gallery', 'Gallery'], ['/about', 'About'], ['/contact', 'Contact'], ['/track-order', 'Track order']].map(([href, label]) => (
+                {[['/products', 'Shop'], ['/gallery', 'Gallery'], ['/about', 'About'], ['/contact', 'Contact']].map(([href, label]) => (
                     <Box as={'li'} key={href}>
                         <Link as={NextLink} href={href} paddingY={1} display={'inline-block'}
                             color={router.pathname === href ? 'gold.600' : 'gray.700'}

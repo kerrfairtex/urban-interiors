@@ -132,8 +132,8 @@ const About = () => {
                     ))}
                 </VStack>
                 <Text fontSize={'sm'} color={'whiteAlpha.800'} marginTop={6}>
-                    Each order gets a reference number, so you can{' '}
-                    <Link href={'/track-order'}><Text as={'span'} color={'gold.300'} textDecoration={'underline'}>track it online</Text></Link>.
+                    Each order gets a reference number, and you can follow its progress in{' '}
+                    <Link href={'/orders'}><Text as={'span'} color={'gold.300'} textDecoration={'underline'}>My Orders</Text></Link>.
                 </Text>
             </Box>
             <Photo src={bedOutside} alt={'Finished wooden bed frames lined up outside the workshop'} ratio={'4 / 3'} sizes={'(min-width: 62em) 45vw, 100vw'} />

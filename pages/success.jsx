@@ -64,7 +64,7 @@ const SuccessPage = () => {
                     <Text fontSize={'xs'} color={'text.muted'} fontWeight={'medium'}>Your order reference</Text>
                     <Text fontSize={'2xl'} fontWeight={'bold'} letterSpacing={'wider'}>{ref}</Text>
                     <Text fontSize={'xs'} color={'text.secondary'} maxW={'xs'} textAlign={'center'}>
-                        Keep this to track your order anytime, with the email or phone number you used.
+                        Quote it if you contact us. You can follow your order’s progress in My Orders.
                     </Text>
                     <Text fontSize={'xs'} color={'text.secondary'} maxW={'xs'} textAlign={'center'}>
                         Changed your mind? You can cancel it in My Orders until we start making it.
@@ -85,17 +85,6 @@ const SuccessPage = () => {
                     onClick={() => router.replace('/orders')}>
                     My Orders
                 </Button>
-                {ref &&
-                    <Button
-                        variant={'ghost'}
-                        borderWidth={1}
-                        borderColor={'border.strong'}
-                        paddingY={6}
-                        textTransform={'none'}
-                        fontSize={'sm'}
-                        onClick={() => router.push(`/track-order?ref=${encodeURIComponent(ref)}`)}>
-                        Track order
-                    </Button>}
                 <Button
                     variant={'solid'}
                     paddingY={6}
