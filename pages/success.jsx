@@ -66,6 +66,9 @@ const SuccessPage = () => {
                     <Text fontSize={'xs'} color={'gray.600'} maxW={'xs'} textAlign={'center'}>
                         Keep this to track your order anytime, with the email or phone number you used.
                     </Text>
+                    <Text fontSize={'xs'} color={'gray.600'} maxW={'xs'} textAlign={'center'}>
+                        Changed your mind? You can cancel it in My Orders until we start making it.
+                    </Text>
                 </VStack>}
 
             <Stack

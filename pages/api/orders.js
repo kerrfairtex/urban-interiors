@@ -1,11 +1,12 @@
 import crypto from 'crypto'
-import { db, toOrder, withEvents } from '../../lib/db'
+import { db, isUuid, toOrder, withEvents } from '../../lib/db'
 import { withUser } from '../../lib/auth'
 import { priceCart } from '../../lib/cart'
 import { CheckoutValidation } from '../../utils/validate'
 
 import { SHIPPING_FEE } from '../../utils/constants'
-import { makeOrderRef } from '../../utils/orderTracking'
+import { CANCEL_REASONS, CUSTOMER_CANCELLABLE, makeOrderRef } from '../../utils/orderTracking'
+import { notifyOrderCancelled } from '../../lib/notify'
 
 export default withUser(async (req, res, user) => {
     const sql = await db()
@@ -68,6 +69,42 @@ export default withUser(async (req, res, user) => {
         }
         const [order] = await withEvents(sql, orderRows)
         return res.status(201).json({ order: toOrder(order), cart: emptyCart })
+    }
+
+    // The customer cancels their own order. Only while it is still Pending (not yet being
+    // made); the check and the change happen in one statement, so a shop update at the same
+    // moment can't be overwritten.
+    if (req.method === 'PATCH') {
+        const { orderId } = req.body || {}
+        if (!isUuid(orderId) || req.body?.action !== 'cancel') return res.status(400).json({ error: 'Invalid request' })
+        const reason = CANCEL_REASONS.includes(req.body.reason) ? req.body.reason : CANCEL_REASONS[CANCEL_REASONS.length - 1]
+        const details = String(req.body.details ?? '').trim().slice(0, 500)
+        const note = details ? `${reason}: ${details}` : reason
+
+        const rows = await sql`
+            WITH o AS (
+                UPDATE orders SET status = 'Cancelled'
+                WHERE id = ${orderId} AND user_id = ${user.id} AND status = ANY(${CUSTOMER_CANCELLABLE})
+                RETURNING *
+            ), e AS (
+                INSERT INTO order_events (order_id, status, note, by_customer) SELECT id, 'Cancelled', ${note}, TRUE FROM o
+            )
+            SELECT * FROM o`
+        if (!rows.length) {
+            const [existing] = await sql`SELECT status FROM orders WHERE id = ${orderId} AND user_id = ${user.id}`
+            if (!existing) return res.status(404).json({ error: 'Order not found' })
+            if (existing.status === 'Cancelled') return res.status(409).json({ error: 'This order is already cancelled.' })
+            return res.status(409).json({ error: 'We have already started on this order, so it can no longer be cancelled online. Please call or message us.' })
+        }
+        const [order] = await withEvents(sql, rows)
+
+        const host = req.headers['x-forwarded-host'] || req.headers.host
+        try {
+            await notifyOrderCancelled({ order: toOrder(order), reason: note, siteUrl: host ? `https://${host}` : '' })
+        } catch (e) {
+            console.error('Cancel email failed:', e.message)
+        }
+        return res.status(200).json({ order: toOrder(order) })
     }
 
     return res.status(405).end()

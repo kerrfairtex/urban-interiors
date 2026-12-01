@@ -11,6 +11,17 @@ export const ORDER_STEPS = [
 export const CANCELLED = 'Cancelled'
 export const ORDER_STATUSES = [...ORDER_STEPS.map(s => s.status), CANCELLED]
 
+// Customers can cancel on their own only before the shop starts making the order.
+export const CUSTOMER_CANCELLABLE = ['Pending']
+export const CANCEL_REASONS = [
+    'I changed my mind',
+    'I ordered by mistake',
+    'I want to change the size, finish or items',
+    'It takes too long',
+    'I found it elsewhere',
+    'Other reason'
+]
+
 // No 0/O, 1/I/L so the code is easy to read aloud and type.
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
 

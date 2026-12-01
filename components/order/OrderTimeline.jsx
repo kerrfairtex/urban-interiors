@@ -4,13 +4,16 @@ import { CANCELLED, ORDER_STEPS, formatDate } from '../../utils/orderTracking'
 
 // Progress steps (placed → being made → on the way → delivered) plus the notes the
 // shop added along the way. `events` is the order's status history, oldest first.
-const OrderTimeline = ({ status, events = [], compact = false }) => {
+const OrderTimeline = ({ status, events = [], compact = false, customerView = true }) => {
     const cancelled = status === CANCELLED
     const current = ORDER_STEPS.findIndex(s => s.status === status)
     // The most recent time each status was set.
     const reachedAt = {}
     for (const e of events) reachedAt[e.status] = e.at
-    const notes = events.filter(e => e.note).slice().reverse()
+    // Notes from the shop; a customer's own cancel reason is shown in the cancelled banner.
+    const notes = events.filter(e => e.note && !e.byCustomer).slice().reverse()
+    const cancelEvent = cancelled ? [...events].reverse().find(e => e.status === CANCELLED) : null
+    const byCustomer = !!cancelEvent?.byCustomer
 
     return (
         <VStack alignItems={'stretch'} spacing={4} width={'full'}>
@@ -27,7 +30,11 @@ const OrderTimeline = ({ status, events = [], compact = false }) => {
                         <X size={16} weight={'bold'} />
                     </Circle>
                     <Box>
-                        <Text fontWeight={'semibold'} fontSize={'sm'}>This order was cancelled</Text>
+                        <Text fontWeight={'semibold'} fontSize={'sm'}>
+                            {byCustomer ? (customerView ? 'You cancelled this order' : 'Cancelled by the customer') : 'This order was cancelled'}
+                        </Text>
+                        {byCustomer && cancelEvent.note &&
+                            <Text fontSize={'xs'} color={'gray.700'}>Reason: {cancelEvent.note}</Text>}
                         {reachedAt[CANCELLED] &&
                             <Text fontSize={'xs'} color={'gray.600'}>{formatDate(reachedAt[CANCELLED], true)}</Text>}
                     </Box>

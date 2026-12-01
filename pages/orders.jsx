@@ -1,15 +1,21 @@
-import { Box, Button, Circle, color, Divider, Flex, Skeleton, Stack, Text, VStack } from '@chakra-ui/react'
+import {
+    AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
+    Box, Button, Circle, Divider, Flex, FormControl, FormLabel, Radio, RadioGroup, Skeleton, Stack, Text, Textarea, VStack
+} from '@chakra-ui/react'
 import Image from 'next/image'
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { connect, useSelector } from 'react-redux'
 import { Circle as CircleIcon } from 'phosphor-react'
-import { retrieveOrders } from '../store/orderReducer'
+import { cancelOrder, retrieveOrders } from '../store/orderReducer'
 
 import emptyOrder from '../public/package.png'
 import { useRouter } from 'next/router'
 import Meta from '../components/meta/Meta'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.min.css'
 import { describeSelection } from '../utils/productOptions'
 import OrderTimeline from '../components/order/OrderTimeline'
+import { CANCEL_REASONS, CUSTOMER_CANCELLABLE } from '../utils/orderTracking'
 import { useRequireLogin } from '../utils/useRequireLogin'
 
 const InfoText = ({ subtitle, info, color }) => {
@@ -156,7 +162,67 @@ const OrderItem = ({ order }) => {
     )
 }
 
-const OrderLayout = ({ order }) => {
+// "Cancel order" with a short confirmation: allowed only before we start making it.
+const CancelOrder = ({ order, onCancel }) => {
+    const [open, setOpen] = useState(false)
+    const [reason, setReason] = useState(CANCEL_REASONS[0])
+    const [details, setDetails] = useState('')
+    const [busy, setBusy] = useState(false)
+    const keepRef = useRef()
+
+    const confirm = async () => {
+        setBusy(true)
+        const ok = await onCancel(order.orderId, reason, details.trim())
+        setBusy(false)
+        if (ok) setOpen(false)
+    }
+
+    return (
+        <>
+            <Button size={'sm'} variant={'outline'} colorScheme={'red'} textTransform={'none'} onClick={() => setOpen(true)}>
+                Cancel order
+            </Button>
+            <Text fontSize={'xs'} color={'gray.500'} maxWidth={'240px'}>
+                You can cancel until we start making your order.
+            </Text>
+            <AlertDialog isOpen={open} leastDestructiveRef={keepRef} onClose={() => !busy && setOpen(false)}>
+                <AlertDialogOverlay>
+                    <AlertDialogContent marginX={4}>
+                        <AlertDialogHeader fontSize={'md'}>Cancel order {order.ref}?</AlertDialogHeader>
+                        <AlertDialogBody>
+                            <Text fontSize={'sm'} color={'gray.600'} marginBottom={4}>
+                                We won’t make or deliver this order. This can’t be undone; to order again, add the items to your cart.
+                            </Text>
+                            <FormControl as={'fieldset'}>
+                                <FormLabel as={'legend'} fontSize={'sm'}>Why are you cancelling?</FormLabel>
+                                <RadioGroup value={reason} onChange={setReason}>
+                                    <Stack spacing={2}>
+                                        {CANCEL_REASONS.map(r => <Radio key={r} value={r} size={'sm'}>{r}</Radio>)}
+                                    </Stack>
+                                </RadioGroup>
+                            </FormControl>
+                            <FormControl marginTop={4}>
+                                <FormLabel fontSize={'sm'}>Anything else? (optional)</FormLabel>
+                                <Textarea size={'sm'} rows={2} maxLength={500} value={details} onChange={e => setDetails(e.target.value)}
+                                    placeholder={reason === CANCEL_REASONS[2] ? 'Tell us what you’d like instead and we’ll help you reorder.' : ''} />
+                            </FormControl>
+                        </AlertDialogBody>
+                        <AlertDialogFooter gap={2}>
+                            <Button ref={keepRef} variant={'ghost'} textTransform={'none'} isDisabled={busy} onClick={() => setOpen(false)}>
+                                Keep my order
+                            </Button>
+                            <Button colorScheme={'red'} textTransform={'none'} isLoading={busy} onClick={confirm}>
+                                Cancel order
+                            </Button>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialogOverlay>
+            </AlertDialog>
+        </>
+    )
+}
+
+const OrderLayout = ({ order, onCancel }) => {
     return (
         <Stack
             direction={{ base: 'column-reverse', lg: 'row' }}
@@ -189,6 +255,10 @@ const OrderLayout = ({ order }) => {
                 <Box minWidth={{ lg: '260px' }}>
                     <OrderTimeline status={order.status} events={order.events} compact />
                 </Box>
+                {CUSTOMER_CANCELLABLE.includes(order.status) &&
+                    <VStack alignItems={'start'} spacing={1}>
+                        <CancelOrder order={order} onCancel={onCancel} />
+                    </VStack>}
             </Stack>
             <Stack
                 width={'full'}
@@ -252,7 +322,7 @@ const LoadingSkeleton = () => {
     )
 }
 
-const Orders = ({ getOrders }) => {
+const Orders = ({ getOrders, cancel }) => {
 
     const router = useRouter()
     const { isLoading, isFetching, isLoaded, error, data }
@@ -316,6 +386,7 @@ const Orders = ({ getOrders }) => {
                     alignItems={'start'}
                     width={'full'}>
                     <Meta title={'Orders | Ka Elton Furniture'} />
+                    <ToastContainer />
                     <Text
                         fontWeight={'bold'}
                         fontSize={{base: 'xl', lg: '2xl'}}
@@ -338,6 +409,7 @@ const Orders = ({ getOrders }) => {
                                     <OrderLayout
                                         key={order.pid}
                                         order={order}
+                                        onCancel={cancel}
                                     />
                                 )
                         }
@@ -350,7 +422,8 @@ const Orders = ({ getOrders }) => {
 
 export const matchDispatchToProps = dispatch => {
     return {
-        getOrders: () => dispatch(retrieveOrders())
+        getOrders: () => dispatch(retrieveOrders()),
+        cancel: (orderId, reason, details) => dispatch(cancelOrder(orderId, reason, details))
     }
 }
 export default connect(null, matchDispatchToProps)(Orders)

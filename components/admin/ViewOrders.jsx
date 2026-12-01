@@ -57,7 +57,7 @@ const UpdateOrderModal = ({ order, onClose, updateOrder }) => {
                         </FormHelperText>
                     </FormControl>
                     <Text fontSize={'sm'} fontWeight={'semibold'} marginBottom={2}>History</Text>
-                    <OrderTimeline status={order.status} events={order.events} compact />
+                    <OrderTimeline status={order.status} events={order.events} compact customerView={false} />
                 </ModalBody>
                 <ModalFooter gap={2}>
                     <Button variant={'ghost'} onClick={onClose} textTransform={'none'}>Cancel</Button>
@@ -124,7 +124,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
                                             </Text>
                                             {lastNote &&
                                                 <Box maxWidth={'220px'} whiteSpace={'normal'} fontSize={'xs'} color={'gray.600'} noOfLines={2}>
-                                                    {lastNote.note}
+                                                    {lastNote.byCustomer ? `Customer: ${lastNote.note}` : lastNote.note}
                                                 </Box>}
                                         </Td>
                                         <Td>

@@ -112,3 +112,21 @@ export const updateOrderStatus = (orderId, status, note = '') => {
         }
     }
 }
+
+// The customer cancels their own order (only while it is still "Order placed").
+// Resolves to true on success; shows the reason on failure.
+export const cancelOrder = (orderId, reason, details = '') => {
+    return async (dispatch) => {
+        try {
+            const { order } = await api('/api/orders', { method: 'PATCH', body: { orderId, action: 'cancel', reason, details } })
+            dispatch(updateStatus(order))
+            toast.info(`Order ${order.ref} has been cancelled`)
+            return true
+        } catch (e) {
+            toast.error(e.message)
+            // The order may have moved on in the meantime; show its current state.
+            dispatch(retrieveOrders())
+            return false
+        }
+    }
+}
