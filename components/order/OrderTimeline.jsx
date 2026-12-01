@@ -21,9 +21,9 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                 <Flex
                     alignItems={'center'}
                     gap={3}
-                    bgColor={'red.50'}
+                    bgColor={'danger.subtle'}
                     borderWidth={1}
-                    borderColor={'red.200'}
+                    borderColor={'danger.border'}
                     rounded={'md'}
                     padding={3}>
                     <Circle size={'28px'} bgColor={'red.500'} color={'white'} flexShrink={0}>
@@ -34,9 +34,9 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                             {byCustomer ? (customerView ? 'You cancelled this order' : 'Cancelled by the customer') : 'This order was cancelled'}
                         </Text>
                         {byCustomer && cancelEvent.note &&
-                            <Text fontSize={'xs'} color={'gray.700'}>Reason: {cancelEvent.note}</Text>}
+                            <Text fontSize={'xs'} color={'text.body'}>Reason: {cancelEvent.note}</Text>}
                         {reachedAt[CANCELLED] &&
-                            <Text fontSize={'xs'} color={'gray.600'}>{formatDate(reachedAt[CANCELLED], true)}</Text>}
+                            <Text fontSize={'xs'} color={'text.secondary'}>{formatDate(reachedAt[CANCELLED], true)}</Text>}
                     </Box>
                 </Flex>}
 
@@ -70,12 +70,12 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                                     color={done ? 'black' : 'gray.500'}>
                                     {step.label}
                                     {done && reachedAt[step.status] &&
-                                        <Text as={'span'} fontWeight={'normal'} color={'gray.500'} fontSize={'xs'} marginStart={2}>
+                                        <Text as={'span'} fontWeight={'normal'} color={'text.muted'} fontSize={'xs'} marginStart={2}>
                                             {formatDate(reachedAt[step.status], !compact)}
                                         </Text>}
                                 </Text>
                                 {isCurrent && !compact &&
-                                    <Text fontSize={'xs'} color={'gray.600'}>{step.hint}</Text>}
+                                    <Text fontSize={'xs'} color={'text.secondary'}>{step.hint}</Text>}
                             </Box>
                         </Flex>
                     )
@@ -84,14 +84,14 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
 
             {notes.length > 0 &&
                 <Box>
-                    <Text fontSize={'xs'} fontWeight={'semibold'} color={'gray.500'} marginBottom={1}>
+                    <Text fontSize={'xs'} fontWeight={'semibold'} color={'text.muted'} marginBottom={1}>
                         Updates from Ka Elton
                     </Text>
                     <VStack alignItems={'stretch'} spacing={2}>
                         {notes.map((e, i) => (
                             <Box key={i} borderStartWidth={3} borderColor={'gold.500'} paddingStart={3}>
                                 <Text fontSize={'sm'} whiteSpace={'pre-wrap'}>{e.note}</Text>
-                                <Text fontSize={'xs'} color={'gray.500'}>{formatDate(e.at, true)} · {e.status}</Text>
+                                <Text fontSize={'xs'} color={'text.muted'}>{formatDate(e.at, true)} · {e.status}</Text>
                             </Box>
                         ))}
                     </VStack>

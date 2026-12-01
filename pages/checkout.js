@@ -43,7 +43,7 @@ const CartItem = ({ item }) => {
                     <Text
                         fontWeight={'normal'}
                         fontSize={'sm'}
-                        textColor={'gray.800'}
+                        textColor={'text.primary'}
                         textAlign={'start'}
                         overflow={'hidden'}
                         noOfLines={2}
@@ -52,7 +52,7 @@ const CartItem = ({ item }) => {
                         {item.productName}
                     </Text>
                     {item.options &&
-                        <Text fontSize={'xs'} textColor={'gray.600'} maxWidth={'xs'}>
+                        <Text fontSize={'xs'} textColor={'text.secondary'} maxWidth={'xs'}>
                             {describeSelection(item.options)}
                         </Text>}
 
@@ -60,7 +60,7 @@ const CartItem = ({ item }) => {
                         fontWeight={'medium'}
                         fontSize={'sm'}
                         textAlign={'start'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         {`₱${new Intl.NumberFormat().format(item.productPrice)}`}
                     </Text>
 
@@ -162,12 +162,12 @@ const Checkout = () => {
                     flexDirection={'column'}>
                     <Text
                         marginTop={8}
-                        color={'black'}
+                        color={'text.primary'}
                         fontWeight={'normal'}>
                         Shipping Information
                     </Text>
 
-                    <Divider mt={2} orientation='horizontal' h={'.1px'} bgColor={'gray.200'} />
+                    <Divider mt={2} orientation='horizontal' h={'.1px'} bgColor={'bg.emphasis'} />
 
                     <VStack
                         width={'full'}
@@ -175,7 +175,7 @@ const Checkout = () => {
                         marginTop={6}
                         spacing={'2px'}>
                         <Text
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontWeight={'medium'}
                             fontSize={'sm'}>
                             Full name
@@ -194,7 +194,7 @@ const Checkout = () => {
 
                         {errors.fullname &&
                             <Text
-                                textColor={'red.500'}
+                                textColor={'danger.text'}
                                 fontWeight={'light'}
                                 fontSize={'xs'}>
                                 {errors.fullname}
@@ -208,7 +208,7 @@ const Checkout = () => {
                         marginTop={6}
                         spacing={'2px'}>
                         <Text
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontWeight={'medium'}
                             fontSize={'sm'}>
                             Phone
@@ -227,7 +227,7 @@ const Checkout = () => {
 
                         {errors.phone &&
                             <Text
-                                textColor={'red.500'}
+                                textColor={'danger.text'}
                                 fontWeight={'light'}
                                 fontSize={'xs'}>
                                 {errors.phone}
@@ -244,7 +244,7 @@ const Checkout = () => {
                             alignItems={'start'}
                             spacing={'2px'}>
                             <Text
-                                textColor={'black'}
+                                textColor={'text.primary'}
                                 fontWeight={'medium'}
                                 fontSize={'sm'}>
                                 State
@@ -263,7 +263,7 @@ const Checkout = () => {
 
                             {errors.state &&
                                 <Text
-                                    textColor={'red.500'}
+                                    textColor={'danger.text'}
                                     fontWeight={'light'}
                                     fontSize={'xs'}>
                                     {errors.state}
@@ -276,7 +276,7 @@ const Checkout = () => {
                             alignItems={'start'}
                             spacing={'2px'}>
                             <Text
-                                textColor={'black'}
+                                textColor={'text.primary'}
                                 fontWeight={'medium'}
                                 fontSize={'sm'}>
                                 City
@@ -295,7 +295,7 @@ const Checkout = () => {
 
                             {errors.city &&
                                 <Text
-                                    textColor={'red.500'}
+                                    textColor={'danger.text'}
                                     fontWeight={'light'}
                                     fontSize={'xs'}>
                                     {errors.city}
@@ -310,7 +310,7 @@ const Checkout = () => {
                         marginTop={6}
                         spacing={'2px'}>
                         <Text
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontWeight={'medium'}
                             fontSize={'sm'}>
                             Address
@@ -329,7 +329,7 @@ const Checkout = () => {
 
                         {errors.address &&
                             <Text
-                                textColor={'red.500'}
+                                textColor={'danger.text'}
                                 fontWeight={'light'}
                                 fontSize={'xs'}>
                                 {errors.address}
@@ -366,7 +366,7 @@ const Checkout = () => {
                 </Flex>
 
                 <Box>
-                    <Divider orientation={'vertical'} mx={8} width={'.3px'} height={'full'} bgColor={'gray.200'} />
+                    <Divider orientation={'vertical'} mx={8} width={'.3px'} height={'full'} bgColor={'bg.emphasis'} />
                 </Box>
 
                 <Flex
@@ -374,12 +374,12 @@ const Checkout = () => {
                     flexDirection={'column'}>
                     <Text
                         fontWeight={'normal'}
-                        textColor={'black'}
+                        textColor={'text.primary'}
                         marginTop={8}
                         textAlign={'start'}>
                         Summary
                     </Text>
-                    <Divider mt={2} orientation={'horizontal'} bgColor={'gray.200'} height={'.1px'} />
+                    <Divider mt={2} orientation={'horizontal'} bgColor={'bg.emphasis'} height={'.1px'} />
 
                     {
                         product.map((item, i) => (
@@ -389,7 +389,7 @@ const Checkout = () => {
                                 />
                                 {i !== product.length - 1 &&
                                     <Divider orientation={'horizontal'}
-                                        bgColor={'gray.200'} h={'.1px'} />
+                                        bgColor={'bg.emphasis'} h={'.1px'} />
                                 }
                             </Box>
                         ))
@@ -402,18 +402,18 @@ const Checkout = () => {
                         alignItems={'center'}>
                         <Text
                             fontWeight={'normal'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontSize={'sm'}>
                             Subtotal
                         </Text>
                         <Text
                             fontWeight={'normal'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontSize={'sm'}>
                             {`₱${new Intl.NumberFormat().format(cart?.totalPrice)}`}
                         </Text>
                     </Flex>
-                    <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'.1px'} />
+                    <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'.1px'} />
                     <Flex
                         justifyContent={'space-between'}
                         width={'full'}
@@ -421,18 +421,18 @@ const Checkout = () => {
                         alignItems={'center'}>
                         <Text
                             fontWeight={'normal'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontSize={'sm'}>
                             Delivery
                         </Text>
                         <Text
                             fontWeight={'normal'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontSize={'sm'}>
                             {delivery ? feeLabel(fee) : '…'}
                         </Text>
                     </Flex>
-                    <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'.1px'} />
+                    <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'.1px'} />
                     <Flex
                         justifyContent={'space-between'}
                         width={'full'}
@@ -440,13 +440,13 @@ const Checkout = () => {
                         alignItems={'center'}>
                         <Text
                             fontWeight={'normal'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontSize={'sm'}>
                             Total
                         </Text>
                         <Text
                             fontWeight={'medium'}
-                            textColor={'black'}>
+                            textColor={'text.primary'}>
                             {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
                         </Text>
                     </Flex>

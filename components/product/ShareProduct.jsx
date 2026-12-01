@@ -60,7 +60,7 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
                 size={'sm'}
                 variant={'ghost'}
                 borderWidth={1}
-                borderColor={'gray.300'}
+                borderColor={'border.strong'}
                 leftIcon={<ShareNetwork size={17} />}
                 aria-label={`Share ${title}`}
                 onClick={onClick}
@@ -69,7 +69,7 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
                 top={floating ? 2 : undefined}
                 left={floating ? 2 : undefined}
                 zIndex={floating ? 2 : undefined}
-                bgColor={'white'}
+                bgColor={'bg.surface'}
                 shadow={'sm'}
             >
                 Share

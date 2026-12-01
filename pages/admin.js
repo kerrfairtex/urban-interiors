@@ -43,7 +43,7 @@ const Admin = () => {
 			<Text
 				fontWeight={'bold'}
 				fontSize={'xl'}
-				textColor={'black'}
+				textColor={'text.primary'}
 				mb={3}>
 				Admin
 			</Text>

@@ -32,15 +32,15 @@ const POINTS = [
 
 const SectionTitle = ({ eyebrow, children }) => (
     <Box>
-        <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>{eyebrow}</Text>
-        <Text as={'h2'} color={'gray.900'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
+        <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>{eyebrow}</Text>
+        <Text as={'h2'} color={'text.primary'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
             {children}
         </Text>
     </Box>
 )
 
 const Photo = ({ src, alt, ratio = '4 / 5', sizes = '(min-width: 62em) 33vw, 100vw', priority }) => (
-    <Box position={'relative'} rounded={'xl'} overflow={'hidden'} bg={'gray.100'} style={{ aspectRatio: ratio }}>
+    <Box position={'relative'} rounded={'xl'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: ratio }}>
         <Image src={src} alt={alt} fill sizes={sizes} placeholder={'blur'} priority={priority} style={{ objectFit: 'cover' }} />
     </Box>
 )
@@ -57,16 +57,16 @@ const About = () => {
         <Grid templateColumns={{ base: '1fr', lg: '1.1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
             paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 16 }}>
             <Box>
-                <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>About us</Text>
-                <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'}
+                <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>About us</Text>
+                <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'}
                     lineHeight={1.1} marginTop={2}>
                     {about.title}
                 </Text>
-                <Text color={'gray.700'} fontSize={{ base: 'md', md: 'lg' }} marginTop={5} maxWidth={'xl'} whiteSpace={'pre-line'}>
+                <Text color={'text.body'} fontSize={{ base: 'md', md: 'lg' }} marginTop={5} maxWidth={'xl'} whiteSpace={'pre-line'}>
                     {about.intro}
                 </Text>
                 {about.intro2 &&
-                    <Text color={'gray.600'} marginTop={3} maxWidth={'xl'} whiteSpace={'pre-line'}>
+                    <Text color={'text.secondary'} marginTop={3} maxWidth={'xl'} whiteSpace={'pre-line'}>
                         {about.intro2}
                     </Text>}
                 <Flex gap={3} marginTop={8} flexWrap={'wrap'}>
@@ -82,15 +82,15 @@ const About = () => {
             </Grid>
         </Grid>
 
-        <Box bg={'gray.50'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+        <Box bg={'bg.subtle'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
             <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 6, md: 10 }}>
                 {POINTS.map(p => (
                     <Box key={p.title}>
-                        <Flex boxSize={12} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'}>
+                        <Flex boxSize={12} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'}>
                             <Icon as={p.icon} boxSize={6} weight={'duotone'} />
                         </Flex>
                         <Text fontWeight={'semibold'} fontSize={'lg'} marginTop={4}>{p.title}</Text>
-                        <Text color={'gray.600'} fontSize={'sm'} marginTop={1}>{p.text}</Text>
+                        <Text color={'text.secondary'} fontSize={'sm'} marginTop={1}>{p.text}</Text>
                     </Box>
                 ))}
             </SimpleGrid>
@@ -102,16 +102,16 @@ const About = () => {
                 {STEPS.map((s, i) => (
                     <Box key={s.title}>
                         <Photo src={s.photo} alt={s.alt} ratio={'4 / 3'} sizes={'(min-width: 62em) 25vw, (min-width: 30em) 50vw, 100vw'} />
-                        <Text fontSize={'xs'} color={'gold.600'} fontWeight={'bold'} marginTop={4}>STEP {i + 1}</Text>
+                        <Text fontSize={'xs'} color={'accent.text'} fontWeight={'bold'} marginTop={4}>STEP {i + 1}</Text>
                         <Text fontWeight={'semibold'} marginTop={1}>{s.title}</Text>
-                        <Text color={'gray.600'} fontSize={'sm'} marginTop={1}>{s.text}</Text>
+                        <Text color={'text.secondary'} fontSize={'sm'} marginTop={1}>{s.text}</Text>
                     </Box>
                 ))}
             </SimpleGrid>
         </Box>
 
         <Grid templateColumns={{ base: '1fr', lg: '1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
-            bg={'gray.900'} color={'white'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+            bg={'bg.inverse'} color={'white'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
             <Box>
                 <Text color={'gold.300'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>Ordering</Text>
                 <Text as={'h2'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
@@ -142,30 +142,30 @@ const About = () => {
         <Box paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
             <Stack direction={{ base: 'column', md: 'row' }} spacing={{ base: 8, md: 12 }}>
                 <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
-                    <Icon as={Wrench} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Icon as={Wrench} boxSize={8} color={'accent.text'} weight={'duotone'} />
                     <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>IKEA assembly</Text>
-                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                    <Text color={'text.secondary'} fontSize={'sm'} marginTop={2}>
                         Bought flat-pack furniture? We put it together for you. Send us the item names or a photo of
                         the boxes and we’ll give you a price.
                     </Text>
                     <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'}>Ask about assembly</Button></Link>
                 </Box>
                 <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
-                    <Icon as={PaintBrush} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Icon as={PaintBrush} boxSize={8} color={'accent.text'} weight={'duotone'} />
                     <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>Something custom</Text>
-                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                    <Text color={'text.secondary'} fontSize={'sm'} marginTop={2}>
                         Need a different size, wood or finish, or a piece you don’t see in the shop? Tell us what you have in
                         mind. A photo or sketch helps.
                     </Text>
                     <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'}>Tell us your idea</Button></Link>
-                    <Text fontSize={'sm'} color={'gray.600'} marginTop={3}>
+                    <Text fontSize={'sm'} color={'text.secondary'} marginTop={3}>
                         Furnishing a resort, office or building? <Link href={'/bulk-orders'}><u>Get a bulk quote</u></Link>.
                     </Text>
                 </Box>
                 <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
-                    <Icon as={MapPinLine} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Icon as={MapPinLine} boxSize={8} color={'accent.text'} weight={'duotone'} />
                     <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>Visit the workshop</Text>
-                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                    <Text color={'text.secondary'} fontSize={'sm'} marginTop={2}>
                         {biz.address}. Call {biz.phone} or message us before you come.
                     </Text>
                     <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'} leftIcon={<Phone size={16} />}>Contact us</Button></Link>

@@ -78,41 +78,41 @@ const BulkOrders = ({ catalog = [] }) => {
     }
 
     return (
-        <Box as={'section'} bg={'gray.50'} minHeight={'70vh'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 14 }}>
+        <Box as={'section'} bg={'bg.subtle'} minHeight={'70vh'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 14 }}>
             <Meta title={'Bulk & business orders | Ka Elton Furniture'}
                 description={'Get a quote for furniture in quantity: beds, tables, chairs, cabinets and doors for resorts, offices, schools and developers, made in Ronda, Cebu.'} />
 
-            <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
+            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
                 Bulk & business orders
             </Text>
-            <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
                 Furnish a whole place
             </Text>
-            <Text color={'gray.600'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
+            <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
                 Need ten beds for a resort, tables and chairs for a restaurant, or doors for a building? Tell us what
                 you need and we’ll send you a quote for the whole order.
             </Text>
 
             <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={4} marginTop={8}>
                 {POINTS.map(p => (
-                    <HStack key={p.title} alignItems={'start'} spacing={3} bg={'white'} borderWidth={1} rounded={'lg'} padding={4}>
-                        <Flex boxSize={10} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                    <HStack key={p.title} alignItems={'start'} spacing={3} bg={'bg.surface'} borderWidth={1} rounded={'lg'} padding={4}>
+                        <Flex boxSize={10} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
                             <Icon as={p.icon} boxSize={5} weight={'duotone'} />
                         </Flex>
                         <Box>
                             <Text fontWeight={'semibold'} fontSize={'sm'}>{p.title}</Text>
-                            <Text fontSize={'xs'} color={'gray.600'}>{p.text}</Text>
+                            <Text fontSize={'xs'} color={'text.secondary'}>{p.text}</Text>
                         </Box>
                     </HStack>
                 ))}
             </SimpleGrid>
 
             {sentRef
-                ? <VStack spacing={3} marginTop={10} bg={'white'} borderWidth={1} rounded={'lg'} paddingY={12} paddingX={6} textAlign={'center'}>
+                ? <VStack spacing={3} marginTop={10} bg={'bg.surface'} borderWidth={1} rounded={'lg'} paddingY={12} paddingX={6} textAlign={'center'}>
                     <Icon as={CheckCircle} boxSize={12} color={'green.500'} weight={'fill'} />
                     <Text fontWeight={'semibold'} fontSize={'lg'}>Request sent. Salamat!</Text>
                     {sentRef !== 'sent' && <Text fontSize={'sm'}>Your request number: <b>{sentRef}</b></Text>}
-                    <Text fontSize={'sm'} color={'gray.600'} maxWidth={'md'}>
+                    <Text fontSize={'sm'} color={'text.secondary'} maxWidth={'md'}>
                         We’ll review it and send your quote by phone or email. If you have plans, photos or a floor layout,
                         send them through <a href={biz.messengerLink} target={'_blank'} rel={'noreferrer'}><u>Messenger</u></a> with your request number.
                     </Text>
@@ -123,20 +123,20 @@ const BulkOrders = ({ catalog = [] }) => {
                 </VStack>
 
                 : <Grid as={'form'} onSubmit={submit} templateColumns={{ base: '1fr', lg: '1.4fr 1fr' }} gap={{ base: 6, lg: 10 }} marginTop={10} alignItems={'start'}>
-                    <Box bg={'white'} borderWidth={1} rounded={'lg'} padding={{ base: 4, md: 6 }}>
+                    <Box bg={'bg.surface'} borderWidth={1} rounded={'lg'} padding={{ base: 4, md: 6 }}>
                         <Text fontWeight={'semibold'} fontSize={'lg'}>What do you need?</Text>
-                        <Text fontSize={'sm'} color={'gray.600'} marginBottom={4}>
+                        <Text fontSize={'sm'} color={'text.secondary'} marginBottom={4}>
                             Pick from our designs or describe your own piece. Add size, wood or finish in the notes.
                         </Text>
                         <VStack alignItems={'stretch'} spacing={4}>
                             {items.map((item, n) => {
                                 const p = byId[item.productId]
                                 return (
-                                    <Box key={item.key} borderWidth={1} rounded={'md'} padding={3} bg={'gray.50'}>
+                                    <Box key={item.key} borderWidth={1} rounded={'md'} padding={3} bg={'bg.subtle'}>
                                         <HStack alignItems={'end'} spacing={3}>
                                             <FormControl isRequired flex={1}>
                                                 <FormLabel fontSize={'xs'}>Item {n + 1}</FormLabel>
-                                                <Select size={'sm'} bg={'white'} value={item.productId} placeholder={'Choose a piece'}
+                                                <Select size={'sm'} bg={'bg.surface'} value={item.productId} placeholder={'Choose a piece'}
                                                     onChange={e => setItem(item.key, { productId: e.target.value })}>
                                                     {groups.map(g => (
                                                         <optgroup key={g.title} label={g.title}>
@@ -148,7 +148,7 @@ const BulkOrders = ({ catalog = [] }) => {
                                             </FormControl>
                                             <FormControl isRequired width={'90px'} flexShrink={0}>
                                                 <FormLabel fontSize={'xs'}>Quantity</FormLabel>
-                                                <Input size={'sm'} bg={'white'} type={'number'} inputMode={'numeric'} min={1} max={10000} value={item.quantity}
+                                                <Input size={'sm'} bg={'bg.surface'} type={'number'} inputMode={'numeric'} min={1} max={10000} value={item.quantity}
                                                     onChange={e => setItem(item.key, { quantity: e.target.value })} />
                                             </FormControl>
                                             <IconButton size={'sm'} variant={'ghost'} aria-label={`Remove item ${n + 1}`} icon={<Trash size={16} />}
@@ -156,14 +156,14 @@ const BulkOrders = ({ catalog = [] }) => {
                                         </HStack>
                                         {item.productId === CUSTOM &&
                                             <FormControl isRequired marginTop={2}>
-                                                <Input size={'sm'} bg={'white'} placeholder={'e.g. Bunk bed, solid wood, single size'} maxLength={150}
+                                                <Input size={'sm'} bg={'bg.surface'} placeholder={'e.g. Bunk bed, solid wood, single size'} maxLength={150}
                                                     aria-label={'Describe the piece'} value={item.name} onChange={e => setItem(item.key, { name: e.target.value })} />
                                             </FormControl>}
-                                        <Input size={'sm'} bg={'white'} marginTop={2} maxLength={300} aria-label={'Notes for this item'}
+                                        <Input size={'sm'} bg={'bg.surface'} marginTop={2} maxLength={300} aria-label={'Notes for this item'}
                                             placeholder={'Notes: size, wood, stain, finish… (optional)'}
                                             value={item.notes} onChange={e => setItem(item.key, { notes: e.target.value })} />
                                         {p &&
-                                            <Text fontSize={'xs'} color={'gray.600'} marginTop={2}>
+                                            <Text fontSize={'xs'} color={'text.secondary'} marginTop={2}>
                                                 Shop price from {peso(p.price)} each ·{' '}
                                                 <a href={`/${p.category}/${p.id}`} target={'_blank'} rel={'noreferrer'}><u>view piece</u></a>
                                             </Text>}
@@ -181,13 +181,13 @@ const BulkOrders = ({ catalog = [] }) => {
                                 <Flex justifyContent={'space-between'}>
                                     <Text>At shop prices</Text><Text fontWeight={'semibold'}>{peso(estimate)}</Text>
                                 </Flex>}
-                            <Text fontSize={'xs'} color={'gray.500'} marginTop={1}>
+                            <Text fontSize={'xs'} color={'text.muted'} marginTop={1}>
                                 Your quote is priced for the quantity and may differ from shop prices. Delivery is included in the quote.
                             </Text>
                         </Box>
                     </Box>
 
-                    <Stack bg={'white'} borderWidth={1} rounded={'lg'} padding={{ base: 4, md: 6 }} spacing={4}>
+                    <Stack bg={'bg.surface'} borderWidth={1} rounded={'lg'} padding={{ base: 4, md: 6 }} spacing={4}>
                         <Text fontWeight={'semibold'} fontSize={'lg'}>Your details</Text>
                         <FormControl isRequired>
                             <FormLabel fontSize={'sm'}>Your name</FormLabel>
@@ -213,7 +213,7 @@ const BulkOrders = ({ catalog = [] }) => {
                                 <Input name={'email'} type={'email'} value={form.email} onChange={set} maxLength={200} autoComplete={'email'} />
                             </FormControl>
                         </Stack>
-                        <Text fontSize={'xs'} color={'gray.500'} marginTop={-2}>A phone number or email, so we can send your quote.</Text>
+                        <Text fontSize={'xs'} color={'text.muted'} marginTop={-2}>A phone number or email, so we can send your quote.</Text>
                         <FormControl>
                             <FormLabel fontSize={'sm'}>Delivery city or town</FormLabel>
                             <Input name={'city'} value={form.city} onChange={set} maxLength={120} placeholder={'e.g. Moalboal, Cebu'} />
@@ -238,12 +238,12 @@ const BulkOrders = ({ catalog = [] }) => {
                         <Box position={'absolute'} left={'-10000px'} aria-hidden={'true'}>
                             <input name={'website'} tabIndex={-1} autoComplete={'off'} value={form.website} onChange={set} />
                         </Box>
-                        {error && <Text color={'red.600'} fontSize={'sm'} role={'alert'}>{error}</Text>}
+                        {error && <Text color={'danger.text'} fontSize={'sm'} role={'alert'}>{error}</Text>}
                         <Button type={'submit'} size={'lg'} isLoading={sending} loadingText={'Sending'}
                             isDisabled={!form.phone.trim() && !form.email.trim()}>
                             Request a quote
                         </Button>
-                        <Text fontSize={'xs'} color={'gray.500'} textAlign={'center'}>
+                        <Text fontSize={'xs'} color={'text.muted'} textAlign={'center'}>
                             Prefer to talk? Call {biz.phone}.
                         </Text>
                     </Stack>

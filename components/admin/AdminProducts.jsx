@@ -109,11 +109,11 @@ const AdminProducts = () => {
                 </Button>
             </Stack>
 
-            {loadError && <Text color={'red.600'} fontSize={'sm'}>{loadError} <Button size={'xs'} onClick={load}>Retry</Button></Text>}
+            {loadError && <Text color={'danger.text'} fontSize={'sm'}>{loadError} <Button size={'xs'} onClick={load}>Retry</Button></Text>}
             {!products && !loadError && <Flex justifyContent={'center'} paddingY={10}><Spinner /></Flex>}
 
             {products &&
-                <Text fontSize={'sm'} color={'gray.600'}>
+                <Text fontSize={'sm'} color={'text.secondary'}>
                     {shown.length} of {products.length} products · {products.filter(p => p.hidden).length} hidden
                 </Text>}
 
@@ -122,13 +122,13 @@ const AdminProducts = () => {
                     <Flex key={p.pid} gap={4} padding={3} alignItems={'center'} flexWrap={{ base: 'wrap', md: 'nowrap' }}
                         bg={p.hidden ? 'gray.50' : 'white'}>
                         <Image src={p.images?.[0]} alt={''} boxSize={'64px'} objectFit={'cover'} rounded={'md'} flexShrink={0}
-                            opacity={p.hidden ? 0.5 : 1} fallback={<Box boxSize={'64px'} bg={'gray.100'} rounded={'md'} flexShrink={0} />} />
+                            opacity={p.hidden ? 0.5 : 1} fallback={<Box boxSize={'64px'} bg={'bg.muted'} rounded={'md'} flexShrink={0} />} />
                         <Box flex={1} minWidth={'180px'}>
                             <HStack spacing={2}>
                                 <Text fontWeight={'semibold'} fontSize={'sm'} noOfLines={1}>{p.productName}</Text>
                                 {p.hidden && <Badge colorScheme={'gray'}>Hidden</Badge>}
                             </HStack>
-                            <Text fontSize={'xs'} color={'gray.600'}>
+                            <Text fontSize={'xs'} color={'text.secondary'}>
                                 {categoryTitle(p.category)} · {priceLabel(p)}
                                 {p.updatedAt ? ` · Edited ${formatDate(p.updatedAt)}` : ''}
                             </Text>
@@ -152,7 +152,7 @@ const AdminProducts = () => {
                     </Flex>
                 ))}
                 {products && !shown.length &&
-                    <Text padding={6} textAlign={'center'} color={'gray.600'} fontSize={'sm'}>No products match.</Text>}
+                    <Text padding={6} textAlign={'center'} color={'text.secondary'} fontSize={'sm'}>No products match.</Text>}
             </VStack>
 
             <AlertDialog isOpen={!!deleting} leastDestructiveRef={cancelRef} onClose={() => setDeleting(null)}>

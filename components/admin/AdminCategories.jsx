@@ -83,7 +83,7 @@ const AdminCategories = () => {
     if (!categories) {
         return (
             <Flex justifyContent={'center'} paddingY={12}>
-                {error ? <Text color={'red.600'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
+                {error ? <Text color={'danger.text'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
             </Flex>
         )
     }
@@ -110,7 +110,7 @@ const AdminCategories = () => {
                 </FormControl>
             </Box>
 
-            <Text fontSize={'sm'} color={'gray.600'}>
+            <Text fontSize={'sm'} color={'text.secondary'}>
                 The order below is the order in the menu, on the homepage and in the shop filter.
                 Hidden categories are left out of those, but their products stay in the shop and search.
             </Text>
@@ -128,11 +128,11 @@ const AdminCategories = () => {
 
                         <Tooltip label={c.image ? 'Change cover photo' : 'Add a cover photo'}>
                             <Box as={'button'} position={'relative'} boxSize={'56px'} rounded={'full'} overflow={'hidden'} flexShrink={0}
-                                borderWidth={1} bg={'gray.100'} onClick={() => fileInputs.current[c.slug]?.click()}
+                                borderWidth={1} bg={'bg.muted'} onClick={() => fileInputs.current[c.slug]?.click()}
                                 aria-label={`${c.image ? 'Change' : 'Add'} cover photo for ${c.title}`}>
                                 {c.image
                                     ? <Image src={c.image} alt={''} boxSize={'56px'} objectFit={'cover'} opacity={c.hidden ? 0.5 : 1} />
-                                    : <Flex boxSize={'56px'} alignItems={'center'} justifyContent={'center'} color={'gray.500'}><ImageSquare size={22} /></Flex>}
+                                    : <Flex boxSize={'56px'} alignItems={'center'} justifyContent={'center'} color={'text.muted'}><ImageSquare size={22} /></Flex>}
                             </Box>
                         </Tooltip>
                         <Input type={'file'} accept={'image/png, image/jpeg, image/webp'} display={'none'}
@@ -156,7 +156,7 @@ const AdminCategories = () => {
                                     <IconButton size={'xs'} variant={'ghost'} aria-label={`Rename ${c.title}`} icon={<PencilSimple size={14} />}
                                         onClick={() => setRenaming({ slug: c.slug, title: c.title })} />
                                 </HStack>}
-                            <Text fontSize={'xs'} color={'gray.600'}>
+                            <Text fontSize={'xs'} color={'text.secondary'}>
                                 /{c.slug} · {c.products} product{c.products === 1 ? '' : 's'}
                                 {c.products !== c.shown ? ` (${c.products - c.shown} hidden)` : ''}
                             </Text>

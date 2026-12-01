@@ -130,7 +130,7 @@ const Login = () => {
                         fontSize={{base: '3xl', lg: '4xl'}}
                         fontWeight={'extrabold'}
                         textAlign={'center'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         Sign in
                     </Text>
 
@@ -140,7 +140,7 @@ const Login = () => {
                         marginTop={4}
                         spacing={'2px'}>
                         <Text
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontWeight={'medium'}
                             fontSize={'sm'}>
                             Email
@@ -157,7 +157,7 @@ const Login = () => {
                             onChange={handleFormChange} />
                         {errors.email &&
                             <Text
-                                textColor={'red.500'}
+                                textColor={'danger.text'}
                                 fontWeight={'light'}
                                 fontSize={'xs'}>
                                 {errors.email}
@@ -171,7 +171,7 @@ const Login = () => {
                         marginTop={4}
                         spacing={'2px'}>
                         <Text
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             fontWeight={'medium'}
                             fontSize={'sm'}>
                             Password
@@ -192,14 +192,14 @@ const Login = () => {
                             <InputRightElement>
                                 <IconButton variant={'ghost'} onClick={handleShowClick}
                                     icon={
-                                        show ? <EyeClosed color={'black'} size={20} weight={'regular'} /> : <Eye color={'black'} size={20} weight={'regular'} />
+                                        show ? <EyeClosed color={'text.primary'} size={20} weight={'regular'} /> : <Eye color={'text.primary'} size={20} weight={'regular'} />
                                     }>
                                 </IconButton>
                             </InputRightElement>
                         </InputGroup>
                         {errors.password &&
                             <Text
-                                textColor={'red.500'}
+                                textColor={'danger.text'}
                                 fontWeight={'light'}
                                 fontSize={'xs'}>
                                 {errors.password}
@@ -234,7 +234,7 @@ const Login = () => {
                         fontWeight={'normal'}
                         fontSize={'xs'}
                         marginY={2}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         {"Don't have an account? "}
                         <Text
                             as={'button'}

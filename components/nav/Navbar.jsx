@@ -8,6 +8,7 @@ import { connect, useDispatch, useSelector } from 'react-redux'
 import { signOut } from '../../store/logoutReducer'
 
 import { searchProducts } from '../../store/searchReducer'
+import ThemeToggle from './ThemeToggle'
 import { useCategories } from '../../utils/categories'
 
 const Navbar = ({ search }) => {
@@ -46,7 +47,7 @@ const Navbar = ({ search }) => {
                         fontWeight={'semibold'}
                         fontSize={{ base: 'sm', md: 'md' }}
                         letterSpacing={'widest'}
-                        textColor={'black'}
+                        textColor={'text.primary'}
                         textTransform={'uppercase'}
                         transition={'all .4s'}
                         _groupHover={{ color: 'gold.500' }}>
@@ -103,7 +104,7 @@ const Navbar = ({ search }) => {
                     {
                         showHint &&
                         <Box
-                            bg={'gray.200'}
+                            bg={'bg.emphasis'}
                             rounded={'md'}
                             maxH={'70vh'}>
                             {
@@ -172,7 +173,7 @@ const Navbar = ({ search }) => {
                                     fontWeight={'medium'}
                                     shadow={'sm'}
                                     borderWidth={1}
-                                    borderColor={'gray.300'}
+                                    borderColor={'border.strong'}
                                     transition={'all .5s'}
                                     _hover={{
                                         boxShadow: 'lg',
@@ -198,8 +199,8 @@ const Navbar = ({ search }) => {
                                 {auth.isAdmin &&
                                     <IconButton
                                         aria-label={'admin'}
-                                        bg={'gold.100'}
-                                        color={'black'}
+                                        bg={'accent.subtle'}
+                                        color={'text.primary'}
                                         variant={'ghost'}
                                         icon={
                                             <Tooltip
@@ -207,7 +208,7 @@ const Navbar = ({ search }) => {
                                                 label={'Admin'}
                                                 placement={'bottom'}
                                                 textColor={'white'}
-                                                bgColor={'gray.900'}>
+                                                bgColor={'bg.inverse'}>
                                                 <AngularLogo size={24} weight={'regular'} />
                                             </Tooltip>
                                         }
@@ -219,8 +220,8 @@ const Navbar = ({ search }) => {
 
                                 <IconButton
                                     aria-label={'account'}
-                                    bg={'gold.100'}
-                                    color={'black'}
+                                    bg={'accent.subtle'}
+                                    color={'text.primary'}
                                     variant={'ghost'}
                                     icon={
                                         <Tooltip
@@ -228,7 +229,7 @@ const Navbar = ({ search }) => {
                                             label={'Account'}
                                             placement={'bottom'}
                                             textColor={'white'}
-                                            bgColor={'gray.900'}>
+                                            bgColor={'bg.inverse'}>
                                             <User size={24} weight={'regular'} />
                                         </Tooltip>
                                     }
@@ -239,12 +240,14 @@ const Navbar = ({ search }) => {
                             </>
                     }
 
+                    <ThemeToggle />
+
                     <Box
                         position={'relative'}>
                         <IconButton
                             aria-label={'shopping cart'}
-                            bg={'gold.100'}
-                            color={'black'}
+                            bg={'accent.subtle'}
+                            color={'text.primary'}
                             variant={'ghost'}
                             icon={
                                 <Tooltip
@@ -252,7 +255,7 @@ const Navbar = ({ search }) => {
                                     label={'Cart'}
                                     placement={'bottom'}
                                     textColor={'white'}
-                                    bgColor={'gray.900'}>
+                                    bgColor={'bg.inverse'}>
                                     <ShoppingCart size={24} weight={'regular'} alt={''} />
                                 </Tooltip>
                             }
@@ -324,7 +327,7 @@ const Navbar = ({ search }) => {
                                         <Button
                                             variant={'ghost'}
                                             borderWidth={1}
-                                            borderColor={'gray.300'}
+                                            borderColor={'border.strong'}
                                             w={'100%'}
                                             transition={'all .5s'}
                                             fontWeight={'medium'}
@@ -429,9 +432,9 @@ const Navbar = ({ search }) => {
                                                         py={5}
                                                         fontWeight={'medium'}
                                                         shadow={'sm'}
-                                                        textColor={'red.500'}
+                                                        textColor={'danger.text'}
                                                         borderWidth={'1px'}
-                                                        borderColor={'gray.200'}
+                                                        borderColor={'border.default'}
                                                         transition={'all .5s'}
                                                         textTransform={'uppercase'}
                                                         leftIcon={<SignOut size={24} />}
@@ -451,13 +454,16 @@ const Navbar = ({ search }) => {
                     </DrawerContent>
                 </Drawer>
 
-                {/* Mobile hamburger icon button */}
+                {/* Mobile: light/dark switch and the menu button */}
                 <Box
                     position={'relative'}
+                    alignItems={'center'}
+                    gap={2}
                     display={{ base: 'flex', lg: 'none' }}>
+                    <ThemeToggle size={'sm'} />
                     <IconButton
                         aria-label={'mobile menu'}
-                        color={'black'}
+                        color={'text.primary'}
                         variant={'ghost'}
                         justifyContent={'end'}
                         icon={
@@ -466,7 +472,7 @@ const Navbar = ({ search }) => {
                                 label={'Cart'}
                                 placement={'bottom'}
                                 textColor={'white'}
-                                bgColor={'gray.900'}>
+                                bgColor={'bg.inverse'}>
                                 <List size={28} weight={'regular'} alt={''} />
                             </Tooltip>
                         }
@@ -501,7 +507,7 @@ const Navbar = ({ search }) => {
                             color={router.pathname === href ? 'gold.600' : 'gray.700'}
                             borderBottomWidth={2} borderColor={router.pathname === href ? 'gold.500' : 'transparent'}
                             aria-current={router.pathname === href ? 'page' : undefined}
-                            _hover={{ color: 'gold.600', textDecoration: 'none' }}>
+                            _hover={{ color: 'accent.text', textDecoration: 'none' }}>
                             {label}
                         </Link>
                     </Box>
@@ -553,7 +559,7 @@ const Navbar = ({ search }) => {
                 {
                     showHint &&
                     <Box
-                        bg={'gray.200'}
+                        bg={'bg.emphasis'}
                         rounded={'md'}
                         maxH={'70vh'}>
                         {

@@ -47,15 +47,15 @@ const Gallery = ({ photos = [], categories = {} }) => {
             <Meta title={'Gallery | Ka Elton Furniture'}
                 description={'Photos of solid wood beds, doors, cabinets and shoe racks made in the Ka Elton Furniture workshop in Ronda, Cebu.'} />
 
-            <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
+            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
                 Made in our workshop
             </Text>
-            <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
                 Gallery
             </Text>
-            <Text color={'gray.600'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
+            <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
                 Pieces we have built and how they are made, from rough timber to the last coat of varnish.
-                Like something you see? <Link href={'/contact'}><Text as={'span'} color={'gold.600'} textDecoration={'underline'}>Ask us about it</Text></Link>.
+                Like something you see? <Link href={'/contact'}><Text as={'span'} color={'accent.text'} textDecoration={'underline'}>Ask us about it</Text></Link>.
             </Text>
 
             {filters.length > 1 &&
@@ -76,18 +76,18 @@ const Gallery = ({ photos = [], categories = {} }) => {
                     {shown.map((p, i) => (
                         <Box key={p.id} as={'button'} type={'button'} textAlign={'left'} role={'group'} onClick={() => setOpen(i)}
                             aria-label={p.caption ? `View photo: ${p.caption}` : 'View photo'}>
-                            <Box position={'relative'} rounded={'lg'} overflow={'hidden'} bg={'gray.100'} style={{ aspectRatio: '4 / 5' }}>
+                            <Box position={'relative'} rounded={'lg'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: '4 / 5' }}>
                                 <Image src={p.url} alt={p.caption} fill sizes={'(min-width: 80em) 25vw, (min-width: 48em) 33vw, 50vw'}
                                     style={{ objectFit: 'cover', transition: 'transform .5s' }} className={'gallery-photo'} />
                             </Box>
                             {p.caption &&
-                                <Text fontSize={'xs'} color={'gray.600'} marginTop={2} noOfLines={2} _groupHover={{ color: 'gray.900' }}>
+                                <Text fontSize={'xs'} color={'text.secondary'} marginTop={2} noOfLines={2} _groupHover={{ color: 'text.primary' }}>
                                     {p.caption}
                                 </Text>}
                         </Box>
                     ))}
                 </SimpleGrid>
-                : <Text marginTop={10} color={'gray.600'}>New photos are on the way. Meanwhile, <Link href={'/products'}><u>browse the shop</u></Link>.</Text>}
+                : <Text marginTop={10} color={'text.secondary'}>New photos are on the way. Meanwhile, <Link href={'/products'}><u>browse the shop</u></Link>.</Text>}
 
             <style jsx global>{`
                 button:hover .gallery-photo { transform: scale(1.04); }
@@ -96,7 +96,7 @@ const Gallery = ({ photos = [], categories = {} }) => {
 
             <Modal isOpen={!!current} onClose={() => setOpen(null)} size={'5xl'} isCentered>
                 <ModalOverlay bg={'blackAlpha.800'} />
-                <ModalContent bg={'gray.900'} color={'white'} marginX={3}>
+                <ModalContent bg={'bg.inverse'} color={'white'} marginX={3}>
                     <ModalCloseButton zIndex={2} />
                     <ModalBody padding={0}>
                         {current && <>

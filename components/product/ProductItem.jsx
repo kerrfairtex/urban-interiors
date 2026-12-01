@@ -50,14 +50,14 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
 
             {
                 wishlist?.includes(productId) ?
-                    <Tooltip hasArrow label={'Delete from wishlist'} placement={'left'} textColor={'white'} bgColor={'gray.900'}>
+                    <Tooltip hasArrow label={'Delete from wishlist'} placement={'left'} textColor={'white'} bgColor={'bg.inverse'}>
                         <IconButton
                             variant={'ghost'}
                             position={'absolute'}
                             shadow={'md'}
                             top={2}
                             right={2}
-                            bgColor={'white'}
+                            bgColor={'bg.surface'}
                             rounded={'full'}
                             icon={
                                 <Trash size={22} />
@@ -73,14 +73,14 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                         />
                     </Tooltip>
                     :
-                    <Tooltip hasArrow label={'Add to wishlist'} placement={'left'} textColor={'white'} bgColor={'gray.900'}>
+                    <Tooltip hasArrow label={'Add to wishlist'} placement={'left'} textColor={'white'} bgColor={'bg.inverse'}>
                         <IconButton
                             variant={'ghost'}
                             position={'absolute'}
                             shadow={'md'}
                             top={2}
                             right={2}
-                            bgColor={'white'}
+                            bgColor={'bg.surface'}
                             rounded={'full'}
                             icon={
                                 <Heart size={22} />
@@ -102,7 +102,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
             <Text
                 fontWeight={'normal'}
                 fontSize={'sm'}
-                textColor={'gray.800'}
+                textColor={'text.primary'}
                 textAlign={'start'}
                 padding={2}
                 w={'full'}
@@ -116,7 +116,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                 fontWeight={'medium'}
                 fontSize={'md'}
                 textAlign={'start'}
-                textColor={'black'}
+                textColor={'text.primary'}
                 paddingStart={2}
                 paddingBottom={4}>
                 {productPrice}

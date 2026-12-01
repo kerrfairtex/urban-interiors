@@ -97,7 +97,7 @@ const PhotoGallery = ({ product, photos }) => {
     if (!current) return null
     return (
         <Box w={'full'}>
-            <Box position={'relative'} w={'full'} h={{ base: '320px', md: '440px' }} rounded={'lg'} overflow={'hidden'} bgColor={'gray.50'}>
+            <Box position={'relative'} w={'full'} h={{ base: '320px', md: '440px' }} rounded={'lg'} overflow={'hidden'} bgColor={'bg.subtle'}>
                 <Image
                     src={current.src}
                     alt={`${product.productName}: ${current.label}`}
@@ -123,7 +123,7 @@ const PhotoGallery = ({ product, photos }) => {
                                 borderColor={i === index ? 'gold.500' : 'gray.100'}>
                                 <Image src={p.src} alt={''} fill sizes={'72px'} style={{ objectFit: 'cover' }} />
                             </Box>
-                            <Text fontSize={'2xs'} textColor={'gray.600'}>{p.label}</Text>
+                            <Text fontSize={'2xs'} textColor={'text.secondary'}>{p.label}</Text>
                         </VStack>
                     </WrapItem>
                 ))}
@@ -134,7 +134,7 @@ const PhotoGallery = ({ product, photos }) => {
 
 const OptionGroup = ({ group, value, onChange }) => (
     <Box w={'full'}>
-        <Text fontWeight={'semibold'} fontSize={'sm'} textColor={'gray.900'} mb={2}>
+        <Text fontWeight={'semibold'} fontSize={'sm'} textColor={'text.primary'} mb={2}>
             {group.label}: <Text as={'span'} fontWeight={'normal'}>{value}</Text>
         </Text>
         <Wrap spacing={2}>
@@ -162,7 +162,7 @@ const OptionGroup = ({ group, value, onChange }) => (
                             ) : undefined}>
                             <Text as={'span'} textTransform={'capitalize'}>{choice.name}</Text>
                             {Number(choice.price) !== 0 &&
-                                <Text as={'span'} ml={1} fontSize={'xs'} textColor={'gray.600'}>
+                                <Text as={'span'} ml={1} fontSize={'xs'} textColor={'text.secondary'}>
                                     {choice.price > 0 ? `+${peso(choice.price)}` : `−${peso(-choice.price)}`}
                                 </Text>}
                         </Button>
@@ -171,7 +171,7 @@ const OptionGroup = ({ group, value, onChange }) => (
             })}
         </Wrap>
         {chosenNote(group, value) &&
-            <Text fontSize={'xs'} textColor={'gray.600'} mt={1}>{chosenNote(group, value)}</Text>}
+            <Text fontSize={'xs'} textColor={'text.secondary'} mt={1}>{chosenNote(group, value)}</Text>}
     </Box>
 )
 
@@ -179,10 +179,10 @@ const chosenNote = (group, value) => group.choices.find(c => c.name === value)?.
 
 const SpecRow = ({ label, children }) => (
     <Tr>
-        <Th px={0} py={2} fontSize={'xs'} textTransform={'none'} letterSpacing={'normal'} textColor={'gray.600'} w={'40%'} verticalAlign={'top'}>
+        <Th px={0} py={2} fontSize={'xs'} textTransform={'none'} letterSpacing={'normal'} textColor={'text.secondary'} w={'40%'} verticalAlign={'top'}>
             {label}
         </Th>
-        <Td px={0} py={2} fontSize={'sm'} textColor={'gray.900'}>{children}</Td>
+        <Td px={0} py={2} fontSize={'sm'} textColor={'text.primary'}>{children}</Td>
     </Tr>
 )
 
@@ -224,9 +224,9 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
                 <ModalHeader>Send an inquiry</ModalHeader>
                 <ModalCloseButton />
                 <ModalBody>
-                    <Box bgColor={'gray.50'} rounded={'md'} p={3} mb={4}>
+                    <Box bgColor={'bg.subtle'} rounded={'md'} p={3} mb={4}>
                         <Text fontWeight={'semibold'} fontSize={'sm'}>{product.productName}</Text>
-                        <Text fontSize={'xs'} textColor={'gray.700'}>{describeSelection(selection)}</Text>
+                        <Text fontSize={'xs'} textColor={'text.body'}>{describeSelection(selection)}</Text>
                         <Text fontSize={'sm'} mt={1}>Quoted price: <b>{peso(price)}</b></Text>
                     </Box>
                     <Stack spacing={3}>
@@ -349,16 +349,16 @@ const ProductDetail =
 
                 <Breadcrumb
                     spacing={2}
-                    separator={<CaretRight color={'#3e3e3e'} weight={'bold'} size={14} />}
+                    separator={<CaretRight color={'currentColor'} weight={'bold'} size={14} />}
                     fontWeight={'medium'}
                     fontSize={'sm'}>
-                    <BreadcrumbItem textColor={'gray.600'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} _hover={{ color: 'gold.500' }}>
                         <Link href='/'>Home</Link>
                     </BreadcrumbItem>
-                    <BreadcrumbItem textColor={'gray.600'} textTransform={'capitalize'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} textTransform={'capitalize'} _hover={{ color: 'gold.500' }}>
                         <Link href={`/${router.query.products || ''}`}>{categoryTitle(router.query.products || '')}</Link>
                     </BreadcrumbItem>
-                    <BreadcrumbItem textColor={'gray.900'} isCurrentPage>
+                    <BreadcrumbItem textColor={'text.primary'} isCurrentPage>
                         <Text noOfLines={1}>{product?.productName}</Text>
                     </BreadcrumbItem>
                 </Breadcrumb>
@@ -385,11 +385,11 @@ const ProductDetail =
                                     <TabPanel p={0}>
                                         <PhotoGallery product={product} photos={photos} />
                                         {details.imageNote &&
-                                            <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
+                                            <Text fontSize={'xs'} textColor={'text.secondary'} mt={2}>
                                                 {details.imageNote}
                                             </Text>}
                                         {model3d && missingViews &&
-                                            <Text fontSize={'xs'} textColor={'gray.600'} mt={2}>
+                                            <Text fontSize={'xs'} textColor={'text.secondary'} mt={2}>
                                                 See this piece from the front, back, side and top in the <b>3D model</b> tab.
                                             </Text>}
                                     </TabPanel>
@@ -407,24 +407,24 @@ const ProductDetail =
                                 <Badge colorScheme={'orange'} variant={'subtle'} mb={2} textTransform={'none'}>
                                     {categoryTitle(product.category)}
                                 </Badge>
-                                <Text as={'h1'} fontWeight={'bold'} fontSize={{ base: '2xl', lg: '3xl' }} textColor={'black'} lineHeight={'short'}>
+                                <Text as={'h1'} fontWeight={'bold'} fontSize={{ base: '2xl', lg: '3xl' }} textColor={'text.primary'} lineHeight={'short'}>
                                     {product.productName}
                                 </Text>
-                                <Text fontWeight={'bold'} fontSize={'2xl'} textColor={'gray.900'} mt={2} aria-live={'polite'}>
+                                <Text fontWeight={'bold'} fontSize={'2xl'} textColor={'text.primary'} mt={2} aria-live={'polite'}>
                                     {peso(price)}
                                 </Text>
                                 {groups.length > 0 &&
-                                    <Text fontSize={'xs'} textColor={'gray.600'}>Price updates with the options you choose</Text>}
+                                    <Text fontSize={'xs'} textColor={'text.secondary'}>Price updates with the options you choose</Text>}
                             </Box>
 
-                            <Text textColor={'gray.800'}>{product.desc}</Text>
+                            <Text textColor={'text.primary'}>{product.desc}</Text>
 
                             {groups.map(group => (
                                 <OptionGroup key={group.key} group={group} value={sel[group.key]} onChange={onPick} />
                             ))}
 
                             <Box w={'full'}>
-                                <Text fontWeight={'semibold'} fontSize={'md'} textColor={'gray.900'} mb={1}>Specifications</Text>
+                                <Text fontWeight={'semibold'} fontSize={'md'} textColor={'text.primary'} mb={1}>Specifications</Text>
                                 <Table size={'sm'} variant={'simple'}>
                                     <Tbody>
                                         <SpecRow label={'Width'}>{dims.width} cm ({(dims.width / 2.54).toFixed(0)} in)</SpecRow>
@@ -447,7 +447,7 @@ const ProductDetail =
 
                             <VStack w={'full'} spacing={3}>
                                 {cartProduct &&
-                                    <HStack w={'full'} justifyContent={'space-between'} bgColor={'gray.50'} rounded={'md'} px={3} py={2}>
+                                    <HStack w={'full'} justifyContent={'space-between'} bgColor={'bg.subtle'} rounded={'md'} px={3} py={2}>
                                         <Text fontSize={'sm'}>In your cart</Text>
                                         <HStack spacing={4}>
                                             <Button size={'sm'} variant={'ghost'} borderWidth={1} aria-label={'Decrease quantity'}
@@ -473,10 +473,10 @@ const ProductDetail =
 
                                 <HStack w={'full'}>
                                     <ShareProduct title={product.productName} />
-                                    <Button flex={1} variant={'ghost'} borderWidth={1} borderColor={'gray.300'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
+                                    <Button flex={1} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>
-                                    <Button as={'a'} href={`tel:${STORE_PHONE}`} flex={1} variant={'ghost'} borderWidth={1} borderColor={'gray.300'} leftIcon={<Phone size={18} />}>
+                                    <Button as={'a'} href={`tel:${STORE_PHONE}`} flex={1} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<Phone size={18} />}>
                                         Call us
                                     </Button>
                                 </HStack>
@@ -508,16 +508,16 @@ const ProductDetail =
                                     w={'full'}
                                     variant={'ghost'}
                                     borderWidth={1}
-                                    borderColor={'gray.300'}
+                                    borderColor={'border.strong'}
                                     leftIcon={<Heart size={16} color={wishlist?.includes(pid) ? '#E53E3E' : '#B4BABE'} weight={'fill'} />}
                                     onClick={() => (hasNotAuth ? router.push('/signup') : addToWishlist(pid, wishlist))}>
                                     {wishlist?.includes(pid) ? 'In your wishlist' : 'Add to wishlist'}
                                 </Button>
 
-                                <Text fontSize={'sm'} color={'gray.600'} textAlign={'center'}>
+                                <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'}>
                                     Need 10 or more for a business?{' '}
                                     <Link href={`/bulk-orders?product=${pid}`}>
-                                        <Text as={'span'} color={'gold.600'} textDecoration={'underline'}>Request a bulk quote</Text>
+                                        <Text as={'span'} color={'accent.text'} textDecoration={'underline'}>Request a bulk quote</Text>
                                     </Link>
                                 </Text>
                             </VStack>

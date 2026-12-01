@@ -25,7 +25,7 @@ const InfoText = ({ subtitle, info, color }) => {
             <Text
                 fontWeight={'medium'}
                 fontSize={'xs'}
-                textColor={'gray.500'}
+                textColor={'text.muted'}
                 textAlign={'start'}>
                 {subtitle}
             </Text>
@@ -72,7 +72,7 @@ const OrderItem = ({ order }) => {
                         <Text
                             fontWeight={'normal'}
                             fontSize={'sm'}
-                            textColor={'gray.800'}
+                            textColor={'text.primary'}
                             textAlign={'start'}
                             overflow={'hidden'}
                             noOfLines={2}
@@ -81,7 +81,7 @@ const OrderItem = ({ order }) => {
                             {order.title}
                         </Text>
                         {order.options &&
-                            <Text fontSize={'xs'} textColor={'gray.600'} maxWidth={'xs'}>
+                            <Text fontSize={'xs'} textColor={'text.secondary'} maxWidth={'xs'}>
                                 {describeSelection(order.options)}
                             </Text>}
 
@@ -89,7 +89,7 @@ const OrderItem = ({ order }) => {
                             fontWeight={'medium'}
                             fontSize={'sm'}
                             textAlign={'start'}
-                            textColor={'black'}>
+                            textColor={'text.primary'}>
                             {`₱${new Intl.NumberFormat().format(order.price)}`}
                         </Text>
                     </VStack>
@@ -99,7 +99,7 @@ const OrderItem = ({ order }) => {
                     justifyContent={'center'}
                     display={{base: 'none', lg: 'flex'}}>
 
-                    <Circle size={'32px'} borderWidth={1} borderColor={'blackAlpha.500'}>
+                    <Circle size={'32px'} borderWidth={1} borderColor={'border.strong'}>
                         <CircleIcon weight={'fill'} color={order.color?.value} size={32} />
                     </Circle>
 
@@ -128,7 +128,7 @@ const OrderItem = ({ order }) => {
                     justifyContent={'center'}
                     alignItems={'start'}>
 
-                    <Circle size={'28px'} borderWidth={1} borderColor={'blackAlpha.500'}>
+                    <Circle size={'28px'} borderWidth={1} borderColor={'border.strong'}>
                         <CircleIcon weight={'fill'} color={order.color?.value} size={24} />
                     </Circle>
 
@@ -182,7 +182,7 @@ const CancelOrder = ({ order, onCancel }) => {
             <Button size={'sm'} variant={'outline'} colorScheme={'red'} textTransform={'none'} onClick={() => setOpen(true)}>
                 Cancel order
             </Button>
-            <Text fontSize={'xs'} color={'gray.500'} maxWidth={'240px'}>
+            <Text fontSize={'xs'} color={'text.muted'} maxWidth={'240px'}>
                 You can cancel until we start making your order.
             </Text>
             <AlertDialog isOpen={open} leastDestructiveRef={keepRef} onClose={() => !busy && setOpen(false)}>
@@ -190,7 +190,7 @@ const CancelOrder = ({ order, onCancel }) => {
                     <AlertDialogContent marginX={4}>
                         <AlertDialogHeader fontSize={'md'}>Cancel order {order.ref}?</AlertDialogHeader>
                         <AlertDialogBody>
-                            <Text fontSize={'sm'} color={'gray.600'} marginBottom={4}>
+                            <Text fontSize={'sm'} color={'text.secondary'} marginBottom={4}>
                                 We won’t make or deliver this order. This can’t be undone; to order again, add the items to your cart.
                             </Text>
                             <FormControl as={'fieldset'}>
@@ -235,22 +235,22 @@ const OrderLayout = ({ order, onCancel }) => {
             <Stack
                 direction={'column'}
                 spacing={8}
-                bgColor={'gray.50'}
+                bgColor={'bg.subtle'}
                 padding={{base: 6, lg: 8}}>
                 <InfoText
                     subtitle={'Order reference'}
                     info={order.ref || `#${order.pid}`}
-                    color={'black'}
+                    color={'text.primary'}
                 />
                 <InfoText
                     subtitle={'Date'}
                     info={`${new Date(order.date).toDateString().replace(' ', ', ')}`}
-                    color={'black'}
+                    color={'text.primary'}
                 />
                 <InfoText
                     subtitle={'Total Amount'}
                     info={`₱${new Intl.NumberFormat().format(order.totalPrice)}`}
-                    color={'black'}
+                    color={'text.primary'}
                 />
                 <Box minWidth={{ lg: '260px' }}>
                     <OrderTimeline status={order.status} events={order.events} compact />
@@ -269,7 +269,7 @@ const OrderLayout = ({ order, onCancel }) => {
                             <OrderItem order={item} />
                             {
                                 i !== order.items.length - 1 &&
-                                <Divider orientation={'horizontal'} bgColor={'gray.100'}
+                                <Divider orientation={'horizontal'} bgColor={'bg.muted'}
                                     h={'1px'} />
                             }
                         </Box>
@@ -292,7 +292,7 @@ const LoadingSkeleton = () => {
                 <Skeleton
                     width={{base: 'full', lg: '250px'}}
                     height={'250px'}
-                    bgColor={'gray.50'} />
+                    bgColor={'bg.subtle'} />
                 <Stack
                     direction={'column'}
                     spacing={6}
@@ -345,7 +345,7 @@ const Orders = ({ getOrders, cancel }) => {
                 flexDirection={'column'}>
                 <Meta title={'Orders | Ka Elton Furniture'} />
                 <Circle
-                    bgColor={'gray.200'}
+                    bgColor={'bg.illustration'}
                     size={'140px'}>
                     <Image
                         src={emptyOrder}
@@ -356,13 +356,13 @@ const Orders = ({ getOrders, cancel }) => {
                 <Text
                     fontWeight={'medium'}
                     fontSize={'md'}
-                    textColor={'black'}>
+                    textColor={'text.primary'}>
                     You have made no orders yet!
                 </Text>
                 <Text
                     fontWeight={'normal'}
                     fontSize={'sm'}
-                    textColor={'black'}>
+                    textColor={'text.primary'}>
                     Discover our best offers by exploring our categories
                 </Text>
                 <Button
@@ -390,13 +390,13 @@ const Orders = ({ getOrders, cancel }) => {
                     <Text
                         fontWeight={'bold'}
                         fontSize={{base: 'xl', lg: '2xl'}}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         Order Details
                     </Text>
                     <Text
                         fontWeight={'semibold'}
                         fontSize={'sm'}
-                        textColor={'gray.500'}>
+                        textColor={'text.muted'}>
                         Check the status of recent and old orders & discover more products
                     </Text>
 

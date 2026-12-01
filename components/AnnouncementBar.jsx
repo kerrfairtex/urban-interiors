@@ -13,7 +13,7 @@ const AnnouncementBar = () => {
         </Text>
     )
     return (
-        <Box bg={'gray.900'} color={'white'} paddingX={4} paddingY={2} role={'region'} aria-label={'Announcement'}>
+        <Box bg={'bg.inverse'} color={'white'} paddingX={4} paddingY={2} role={'region'} aria-label={'Announcement'}>
             {announcement.link
                 ? announcement.link.startsWith('/')
                     ? <Link href={announcement.link}>{inner}</Link>

@@ -74,8 +74,8 @@ export const detailsForSave = (d) => {
 
 const Label = ({ children, hint }) => (
     <Box>
-        <Text textColor={'black'} fontWeight={'medium'} fontSize={'sm'}>{children}</Text>
-        {hint && <Text fontSize={'xs'} textColor={'gray.600'}>{hint}</Text>}
+        <Text textColor={'text.primary'} fontWeight={'medium'} fontSize={'sm'}>{children}</Text>
+        {hint && <Text fontSize={'xs'} textColor={'text.secondary'}>{hint}</Text>}
     </Box>
 )
 
@@ -113,7 +113,7 @@ const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles, view
 
     return (
         <VStack alignItems={'start'} spacing={6} w={'full'} mt={8} pt={6} borderTopWidth={1}>
-            <Text fontWeight={'bold'} fontSize={'lg'} textColor={'black'}>Photos by view, 3D and specifications</Text>
+            <Text fontWeight={'bold'} fontSize={'lg'} textColor={'text.primary'}>Photos by view, 3D and specifications</Text>
 
             <VStack alignItems={'start'} w={'full'} spacing={2}>
                 <Label hint={'Optional. Each photo is labelled on the product page.'}>View photos</Label>
@@ -141,7 +141,7 @@ const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles, view
                     })}
                 </Grid>
                 {Object.values(viewFiles).filter(Boolean).length > 0 &&
-                    <Text fontSize={'xs'} textColor={'gray.600'}>{Object.values(viewFiles).filter(Boolean).length} new view photo(s) will be uploaded when you save</Text>}
+                    <Text fontSize={'xs'} textColor={'text.secondary'}>{Object.values(viewFiles).filter(Boolean).length} new view photo(s) will be uploaded when you save</Text>}
                 <Input size={'sm'} placeholder={'Note under the photos (optional), e.g. "Wood grain varies from piece to piece."'}
                     value={details.imageNote || ''} onChange={e => set('imageNote', e.target.value)} />
             </VStack>

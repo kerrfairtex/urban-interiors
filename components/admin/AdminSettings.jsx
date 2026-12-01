@@ -60,7 +60,7 @@ const AdminSettings = () => {
     if (!saved) {
         return (
             <Flex justifyContent={'center'} paddingY={12}>
-                {error ? <Text color={'red.600'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
+                {error ? <Text color={'danger.text'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
             </Flex>
         )
     }
@@ -72,7 +72,7 @@ const AdminSettings = () => {
         <VStack as={'form'} onSubmit={save} alignItems={'stretch'} spacing={5} paddingY={2} maxWidth={'2xl'}>
             <Box borderWidth={1} rounded={'md'} padding={{ base: 4, md: 6 }}>
                 <Text fontWeight={'semibold'}>Delivery fee</Text>
-                <Text fontSize={'sm'} color={'gray.600'} marginBottom={4}>
+                <Text fontSize={'sm'} color={'text.secondary'} marginBottom={4}>
                     Added to each order’s total at checkout. Changes apply to new orders right away; orders already placed keep their fee.
                 </Text>
 
@@ -111,11 +111,11 @@ const AdminSettings = () => {
             </Box>
 
             {!feeInvalid && !freeOverInvalid &&
-                <Box bg={'gray.50'} rounded={'md'} padding={4} fontSize={'sm'}>
+                <Box bg={'bg.subtle'} rounded={'md'} padding={4} fontSize={'sm'}>
                     <Text fontWeight={'semibold'} marginBottom={1}>What customers will see</Text>
-                    <Text color={'gray.700'}>{example(15000)}</Text>
-                    {draft.freeOver && <Text color={'gray.700'}>{example(draft.freeOver)}</Text>}
-                    <Text color={'gray.600'} marginTop={2}>
+                    <Text color={'text.body'}>{example(15000)}</Text>
+                    {draft.freeOver && <Text color={'text.body'}>{example(draft.freeOver)}</Text>}
+                    <Text color={'text.secondary'} marginTop={2}>
                         {promo ? `Pop-up on the site: “${promo.text}”` : 'No free-delivery pop-up (every order pays the fee).'}
                     </Text>
                 </Box>}

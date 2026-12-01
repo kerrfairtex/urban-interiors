@@ -18,7 +18,7 @@ const Footer = () => {
     return (
         <Flex
             py={8}
-            bgColor={'gray.900'}
+            bgColor={'bg.inverse'}
             flexDir={'column'}>
 
             <Flex

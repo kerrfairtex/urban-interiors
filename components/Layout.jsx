@@ -17,7 +17,7 @@ const Layout = ({ children }) => {
                     position={'sticky'}
                     zIndex={'dropdown'}
                     top={0}
-                    bg={'white'}>
+                    bg={'bg.surface'}>
                     <Navbar />
                 </Box>
             }

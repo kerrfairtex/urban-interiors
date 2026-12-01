@@ -47,7 +47,7 @@ const CategoryItem = ({ catImg, cover, catTitle, slug }) => {
                 <Box
                     as={motion.div}
                     borderWidth={'2px'}
-                    borderColor={'gray.300'}
+                    borderColor={'border.strong'}
                     borderStyle={'solid'}
                     _hover={{
                         borderStyle: 'dashed',
@@ -70,13 +70,13 @@ const CategoryItem = ({ catImg, cover, catTitle, slug }) => {
                     {/* A cover photo set in admin, else the built-in icon for the category */}
                     {cover
                         ? <ChakraImage src={cover} alt={''} boxSize={'64px'} rounded={'full'} objectFit={'cover'} />
-                        : catImg && <Image src={catImg} alt={''} width={60} />}
+                        : catImg && <Image src={catImg} alt={''} width={60} className={'line-icon'} />}
 
                     <Text
                         fontWeight={'semibold'}
                         fontSize={'xs'}
                         maxWidth={'110px'}
-                        textColor={'black'}
+                        textColor={'text.primary'}
                         textAlign={'center'}
                         textTransform={'uppercase'}
                         letterSpacing={'wider'}
@@ -109,13 +109,13 @@ const Category = () => {
                     fontWeight={'bold'}
                     fontSize={{ base: '2xl', lg: '3xl' }}
                     textAlign={'center'}
-                    textColor={'black'}>
+                    textColor={'text.primary'}>
                     Browse by Category
                 </Text>
                 <Text
                     fontWeight={'medium'}
                     fontSize={'sm'}
-                    textColor={'gray.700'}
+                    textColor={'text.body'}
                     marginTop={1}>
                     Choose from wide variety of items
                 </Text>

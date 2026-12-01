@@ -77,7 +77,7 @@ const AdminGallery = () => {
     if (!photos) {
         return (
             <Flex justifyContent={'center'} paddingY={12}>
-                {error ? <Text color={'red.600'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
+                {error ? <Text color={'danger.text'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
             </Flex>
         )
     }
@@ -105,12 +105,12 @@ const AdminGallery = () => {
                     <Input ref={fileInput} type={'file'} multiple accept={'image/png, image/jpeg, image/webp'} display={'none'}
                         onChange={e => { addPhotos(e.target.files); e.target.value = '' }} />
                 </Stack>
-                <Text fontSize={'xs'} color={'gray.600'} marginTop={2}>
+                <Text fontSize={'xs'} color={'text.secondary'} marginTop={2}>
                     Pick the category first; new photos go at the start of the gallery. Up to 30 at a time.
                 </Text>
             </Box>
 
-            <Text fontSize={'sm'} color={'gray.600'}>
+            <Text fontSize={'sm'} color={'text.secondary'}>
                 {photos.length} photo{photos.length === 1 ? '' : 's'} on <a href={'/gallery'} target={'_blank'} rel={'noreferrer'}><u>/gallery</u></a>,
                 in this order. Captions are what visitors and Google read, so describe the piece.
             </Text>
@@ -119,7 +119,7 @@ const AdminGallery = () => {
                 {photos.map((p, i) => (
                     <VStack key={p.id} alignItems={'stretch'} spacing={2} borderWidth={1} rounded={'md'} padding={2}
                         opacity={busy === p.id ? 0.6 : 1}>
-                        <Box position={'relative'} rounded={'md'} overflow={'hidden'} bg={'gray.100'} style={{ aspectRatio: '4 / 3' }}>
+                        <Box position={'relative'} rounded={'md'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: '4 / 3' }}>
                             <Image src={p.url} alt={p.caption} width={'100%'} height={'100%'} objectFit={'cover'} />
                         </Box>
                         <Input size={'sm'} placeholder={'Caption, e.g. Narra bed frame with slatted headboard'} maxLength={200}
@@ -152,7 +152,7 @@ const AdminGallery = () => {
                     </VStack>
                 ))}
             </SimpleGrid>
-            {!photos.length && <Text padding={6} textAlign={'center'} color={'gray.600'} fontSize={'sm'}>No photos yet.</Text>}
+            {!photos.length && <Text padding={6} textAlign={'center'} color={'text.secondary'} fontSize={'sm'}>No photos yet.</Text>}
 
             <AlertDialog isOpen={!!removing} leastDestructiveRef={cancelRef} onClose={() => setRemoving(null)}>
                 <AlertDialogOverlay>

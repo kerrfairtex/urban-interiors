@@ -49,7 +49,7 @@ const Field = ({ label, hint, error, children, ...rest }) => (
     <FormControl isInvalid={!!error} {...rest}>
         <FormLabel fontSize={'sm'} marginBottom={1}>{label}</FormLabel>
         {children}
-        {error ? <Text color={'red.500'} fontSize={'xs'} marginTop={1}>{error}</Text>
+        {error ? <Text color={'danger.text'} fontSize={'xs'} marginTop={1}>{error}</Text>
             : hint && <FormHelperText fontSize={'xs'} marginTop={1}>{hint}</FormHelperText>}
     </FormControl>
 )
@@ -155,7 +155,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                 <IconButton variant={'ghost'} aria-label={'Back to products'} icon={<ArrowLeft size={20} />} onClick={onCancel} />
                 <Box flex={1}>
                     <Text fontWeight={'bold'} fontSize={'xl'}>{editing ? 'Edit product' : 'Add new product'}</Text>
-                    {editing && <Text fontSize={'sm'} color={'gray.600'}>{product.productName}</Text>}
+                    {editing && <Text fontSize={'sm'} color={'text.secondary'}>{product.productName}</Text>}
                 </Box>
                 <HStack>
                     <Switch id={'shown'} colorScheme={'yellow'} isChecked={!form.hidden} onChange={e => set('hidden', !e.target.checked)} />
@@ -204,7 +204,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                             {DIMS.map(d => (
                                 <Box key={d.key}>
                                     <Input type={'number'} min={0} step={'0.1'} value={form[d.key]} onChange={e => set(d.key, e.target.value)} aria-label={`${d.label} in cm`} />
-                                    <Text fontSize={'xs'} color={'gray.600'} textAlign={'center'}>{d.label}</Text>
+                                    <Text fontSize={'xs'} color={'text.secondary'} textAlign={'center'}>{d.label}</Text>
                                 </Box>
                             ))}
                         </Grid>
@@ -248,9 +248,9 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                             </HStack>
                         </Box>
                     ))}
-                    <Flex as={'label'} boxSize={'110px'} borderWidth={2} borderStyle={'dashed'} borderColor={'gray.300'} rounded={'md'}
+                    <Flex as={'label'} boxSize={'110px'} borderWidth={2} borderStyle={'dashed'} borderColor={'border.strong'} rounded={'md'}
                         alignItems={'center'} justifyContent={'center'} flexDirection={'column'} cursor={'pointer'}
-                        _hover={{ borderColor: 'gold.500' }} fontSize={'xs'} color={'gray.600'} textAlign={'center'}>
+                        _hover={{ borderColor: 'gold.500' }} fontSize={'xs'} color={'text.secondary'} textAlign={'center'}>
                         <Plus size={20} />
                         Add photos
                         <Input type={'file'} multiple accept={'image/png, image/jpeg, image/webp'} display={'none'}
@@ -268,8 +268,8 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                 setViews={setViews}
             />
 
-            <Box position={'sticky'} bottom={0} bg={'white'} borderTopWidth={1} paddingY={3} zIndex={1}>
-                {error && <Text color={'red.600'} fontSize={'sm'} marginBottom={2} role={'alert'}>{error}</Text>}
+            <Box position={'sticky'} bottom={0} bg={'bg.surface'} borderTopWidth={1} paddingY={3} zIndex={1}>
+                {error && <Text color={'danger.text'} fontSize={'sm'} marginBottom={2} role={'alert'}>{error}</Text>}
                 <HStack>
                     <Button onClick={save} isLoading={!!saving} loadingText={saving} textTransform={'none'} paddingX={8}>
                         {editing ? 'Save changes' : 'Add product'}

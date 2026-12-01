@@ -55,7 +55,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                     <Text
                         fontWeight={'normal'}
                         fontSize={'sm'}
-                        textColor={'gray.800'}
+                        textColor={'text.primary'}
                         textAlign={'start'}
                         overflow={'hidden'}
                         noOfLines={2}
@@ -64,7 +64,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         {item.productName}
                     </Text>
                     {cartProduct?.options &&
-                        <Text fontSize={'xs'} textColor={'gray.600'} maxWidth={'xs'}>
+                        <Text fontSize={'xs'} textColor={'text.secondary'} maxWidth={'xs'}>
                             {describeSelection(cartProduct.options)}
                         </Text>}
 
@@ -72,7 +72,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         fontWeight={'medium'}
                         fontSize={'md'}
                         textAlign={'start'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         {`₱${new Intl.NumberFormat().format(cartProduct?.unitPrice ?? item.productPrice)}`}
                     </Text>
 
@@ -234,7 +234,7 @@ const Cart = () => {
                         <ToastContainer />
 
                         <Circle
-                            bgColor={'gray.200'}
+                            bgColor={'bg.illustration'}
                             size={'140px'}>
                             <Image
                                 src={emptyCart}
@@ -245,13 +245,13 @@ const Cart = () => {
                         <Text
                             fontWeight={'medium'}
                             fontSize={'md'}
-                            textColor={'black'}>
+                            textColor={'text.primary'}>
                             Your shopping cart is empty!
                         </Text>
                         <Text
                             fontWeight={'normal'}
                             fontSize={'sm'}
-                            textColor={'black'}
+                            textColor={'text.primary'}
                             textAlign={'center'}>
                             Discover our best offers by exploring our categories
                         </Text>
@@ -271,7 +271,7 @@ const Cart = () => {
                         minHeight={'70vh'}
                         paddingX={{ base: 4, lg: 12 }}
                         paddingY={{ base: 4, lg: 8 }}
-                        backgroundColor={'gray.50'}
+                        backgroundColor={'bg.subtle'}
                         flexDirection={{ base: 'column', lg: 'row' }}>
                         <Meta title={'Cart | Ka Elton Furniture'} />
 
@@ -290,14 +290,14 @@ const Cart = () => {
                                 <Text
                                     fontWeight={'bold'}
                                     fontSize={{base: 'xl', lg: '2xl'}}
-                                    textColor={'black'}>
+                                    textColor={'text.primary'}>
                                     Your Cart
                                 </Text>
 
                                 <Text
                                     fontWeight={'semibold'}
                                     fontSize={'xs'}
-                                    textColor={'gray.500'}>
+                                    textColor={'text.muted'}>
                                     {`${cart ? cart.totalItems : 'No'} items in cart`}
                                 </Text>
                             </HStack>
@@ -314,7 +314,7 @@ const Cart = () => {
                                         />
                                         {
                                             i !== product.length - 1 &&
-                                            <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
+                                            <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                                         }
                                     </Box>
                                 ))
@@ -322,7 +322,7 @@ const Cart = () => {
                         </VStack>
 
                         <VStack
-                            backgroundColor={'gray.100'}
+                            backgroundColor={'bg.muted'}
                             rounded={'lg'}
                             width={{ base: '100%', lg: '25%' }}
                             paddingX={6}
@@ -332,12 +332,12 @@ const Cart = () => {
                             paddingBottom={6}>
                             <Text
                                 fontWeight={'bold'}
-                                textColor={'black'}
+                                textColor={'text.primary'}
                                 fontSize={'md'}
                                 textAlign={'start'}>
                                 Summary
                             </Text>
-                            <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
+                            <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                             <Flex
                                 justifyContent={'space-between'}
                                 width={'full'}
@@ -345,17 +345,17 @@ const Cart = () => {
                                 alignItems={'center'}>
                                 <Text
                                     fontWeight={'normal'}
-                                    textColor={'black'}
+                                    textColor={'text.primary'}
                                     fontSize={'sm'}>
                                     Subtotal
                                 </Text>
                                 <Text
                                     fontWeight={'normal'}
-                                    textColor={'black'}>
+                                    textColor={'text.primary'}>
                                     {`₱${new Intl.NumberFormat().format(cart?.totalPrice)}`}
                                 </Text>
                             </Flex>
-                            <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
+                            <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                             <Flex
                                 justifyContent={'space-between'}
                                 width={'full'}
@@ -363,21 +363,21 @@ const Cart = () => {
                                 alignItems={'center'}>
                                 <Text
                                     fontWeight={'normal'}
-                                    textColor={'black'}
+                                    textColor={'text.primary'}
                                     fontSize={'sm'}>
                                     Delivery
                                 </Text>
                                 <Text
                                     fontWeight={'normal'}
-                                    textColor={'black'}>
+                                    textColor={'text.primary'}>
                                     {delivery ? feeLabel(fee) : '…'}
                                 </Text>
                             </Flex>
                             {delivery?.freeOver && fee > 0 &&
-                                <Text fontSize={'xs'} color={'gray.600'} alignSelf={'start'} paddingBottom={2}>
+                                <Text fontSize={'xs'} color={'text.secondary'} alignSelf={'start'} paddingBottom={2}>
                                     Add {`₱${new Intl.NumberFormat().format(delivery.freeOver - (cart?.totalPrice || 0))}`} more for free delivery.
                                 </Text>}
-                            <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
+                            <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                             <Flex
                                 justifyContent={'space-between'}
                                 width={'full'}
@@ -385,13 +385,13 @@ const Cart = () => {
                                 alignItems={'center'}>
                                 <Text
                                     fontWeight={'normal'}
-                                    textColor={'black'}
+                                    textColor={'text.primary'}
                                     fontSize={'sm'}>
                                     Total
                                 </Text>
                                 <Text
                                     fontWeight={'medium'}
-                                    textColor={'black'}>
+                                    textColor={'text.primary'}>
                                     {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
                                 </Text>
                             </Flex>
@@ -407,7 +407,7 @@ const Cart = () => {
                             <Button
                                 variant={'ghost'}
                                 borderWidth={1}
-                                borderColor={'gray.300'}
+                                borderColor={'border.strong'}
                                 w={'full'}
                                 paddingY={6}
                                 textTransform={'uppercase'}

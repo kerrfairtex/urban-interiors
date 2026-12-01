@@ -20,12 +20,12 @@ const Tile = ({ icon, label, value, note, onClick, highlight }) => (
         padding={4}
         _hover={onClick ? { boxShadow: 'md' } : undefined}
         transition={'box-shadow .2s'}>
-        <HStack color={'gray.600'} spacing={2} marginBottom={1}>
+        <HStack color={'text.secondary'} spacing={2} marginBottom={1}>
             {icon}
             <Text fontSize={'xs'} fontWeight={'medium'}>{label}</Text>
         </HStack>
         <Text fontSize={'2xl'} fontWeight={'bold'} lineHeight={1.2}>{value}</Text>
-        {note && <Text fontSize={'xs'} color={'gray.600'} marginTop={1}>{note}</Text>}
+        {note && <Text fontSize={'xs'} color={'text.secondary'} marginTop={1}>{note}</Text>}
     </Box>
 )
 
@@ -41,14 +41,14 @@ const Section = ({ title, children, action }) => (
 
 const TopList = ({ rows, unit, empty }) => (
     rows.length === 0
-        ? <Text fontSize={'sm'} color={'gray.500'}>{empty}</Text>
+        ? <Text fontSize={'sm'} color={'text.muted'}>{empty}</Text>
         : <VStack as={'ol'} alignItems={'stretch'} spacing={2} listStyleType={'none'}>
             {rows.map((r, i) => (
                 <Flex as={'li'} key={`${r.name}-${i}`} justifyContent={'space-between'} gap={3} fontSize={'sm'}>
                     {r.pid && r.category
                         ? <Link href={`/${r.category}/${r.pid}`} isExternal noOfLines={1}>{i + 1}. {r.name}</Link>
                         : <Text noOfLines={1}>{i + 1}. {r.name}</Text>}
-                    <Text color={'gray.600'} flexShrink={0}>{r.count} {unit}{r.count === 1 ? '' : 's'}</Text>
+                    <Text color={'text.secondary'} flexShrink={0}>{r.count} {unit}{r.count === 1 ? '' : 's'}</Text>
                 </Flex>
             ))}
         </VStack>
@@ -81,7 +81,7 @@ const Dashboard = ({ onOpenTab }) => {
     if (!stats) {
         return (
             <Flex justifyContent={'center'} paddingY={16}>
-                {error ? <Text color={'red.600'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
+                {error ? <Text color={'danger.text'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
             </Flex>
         )
     }
@@ -95,7 +95,7 @@ const Dashboard = ({ onOpenTab }) => {
     return (
         <VStack alignItems={'stretch'} spacing={5} paddingY={2}>
             <Flex justifyContent={'space-between'} alignItems={'center'} flexWrap={'wrap'} gap={2}>
-                <Text fontSize={'sm'} color={'gray.600'}>Overview · times in Philippine time</Text>
+                <Text fontSize={'sm'} color={'text.secondary'}>Overview · times in Philippine time</Text>
                 <Button size={'sm'} variant={'ghost'} leftIcon={<ArrowClockwise size={14} />} onClick={load}
                     isLoading={loading} textTransform={'none'}>
                     Refresh
@@ -122,7 +122,7 @@ const Dashboard = ({ onOpenTab }) => {
                     {[...ORDER_STEPS, { status: CANCELLED, label: 'Cancelled' }].map(s => (
                         <Box key={s.status} borderStartWidth={3} borderColor={s.status === CANCELLED ? 'gray.300' : 'gold.500'} paddingStart={3}>
                             <Text fontSize={'xl'} fontWeight={'bold'}>{o[s.status] || 0}</Text>
-                            <Text fontSize={'xs'} color={'gray.600'}>{s.label}</Text>
+                            <Text fontSize={'xs'} color={'text.secondary'}>{s.label}</Text>
                         </Box>
                     ))}
                 </Grid>
@@ -145,11 +145,11 @@ const Dashboard = ({ onOpenTab }) => {
             <Grid templateColumns={{ base: '1fr', lg: '2fr 1fr' }} gap={3}>
                 <Section title={'Recent activity'}>
                     {stats.activity.length === 0
-                        ? <Text fontSize={'sm'} color={'gray.500'}>Nothing yet. New orders, order updates and inquiries will show here.</Text>
+                        ? <Text fontSize={'sm'} color={'text.muted'}>Nothing yet. New orders, order updates and inquiries will show here.</Text>
                         : <VStack alignItems={'stretch'} spacing={2}>
                             {stats.activity.map((a, i) => (
                                 <Flex key={i} gap={3} fontSize={'sm'} alignItems={'baseline'}>
-                                    <Text color={'gray.500'} fontSize={'xs'} width={'110px'} flexShrink={0}>{formatDate(a.at, true)}</Text>
+                                    <Text color={'text.muted'} fontSize={'xs'} width={'110px'} flexShrink={0}>{formatDate(a.at, true)}</Text>
                                     <Text>{activityText(a)}</Text>
                                 </Flex>
                             ))}
@@ -165,7 +165,7 @@ const Dashboard = ({ onOpenTab }) => {
                             leftIcon={<DownloadSimple size={16} />} textTransform={'none'} justifyContent={'flex-start'}>
                             All inquiries (CSV)
                         </Button>
-                        <Text fontSize={'xs'} color={'gray.600'}>Opens in Excel or Google Sheets. Includes customer contact details, so keep the files private.</Text>
+                        <Text fontSize={'xs'} color={'text.secondary'}>Opens in Excel or Google Sheets. Includes customer contact details, so keep the files private.</Text>
                     </Stack>
                 </Section>
             </Grid>

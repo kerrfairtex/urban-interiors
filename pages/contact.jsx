@@ -15,14 +15,14 @@ export const SUBJECTS = ['General question', 'Custom furniture', 'IKEA assembly'
 
 const Channel = ({ icon, title, detail, href, external }) => (
     <Flex as={'a'} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
-        gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'white'}
+        gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'bg.surface'}
         transition={'all .3s'} _hover={{ borderColor: 'gold.500', boxShadow: 'sm' }}>
-        <Flex boxSize={11} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+        <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
             <Icon as={icon} boxSize={6} weight={'duotone'} />
         </Flex>
         <Box>
             <Text fontWeight={'semibold'} fontSize={'sm'}>{title}</Text>
-            <Text fontSize={'sm'} color={'gray.600'}>{detail}</Text>
+            <Text fontSize={'sm'} color={'text.secondary'}>{detail}</Text>
         </Box>
     </Flex>
 )
@@ -60,17 +60,17 @@ const Contact = () => {
     }
 
     return (
-        <Box as={'section'} bg={'gray.50'} minHeight={'70vh'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 14 }}>
+        <Box as={'section'} bg={'bg.subtle'} minHeight={'70vh'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 14 }}>
             <Meta title={'Contact us | Ka Elton Furniture'}
                 description={`Call, text or message Ka Elton Furniture, or visit the workshop in ${biz.address}.`} />
 
-            <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
+            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
                 We’re happy to help
             </Text>
-            <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
                 Contact us
             </Text>
-            <Text color={'gray.600'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
+            <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
                 Ask about a piece, a custom size or finish, delivery, or IKEA assembly. Send a photo or a sketch of what
                 you have in mind through Messenger and we’ll give you a price.
             </Text>
@@ -85,25 +85,25 @@ const Contact = () => {
                     {biz.email &&
                         <Channel icon={At} title={'Email us'} detail={biz.email} href={`mailto:${biz.email}`} />}
                     {biz.hours &&
-                        <Flex gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'white'}>
-                            <Flex boxSize={11} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                        <Flex gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'bg.surface'}>
+                            <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
                                 <Icon as={Clock} boxSize={6} weight={'duotone'} />
                             </Flex>
                             <Box>
                                 <Text fontWeight={'semibold'} fontSize={'sm'}>Opening hours</Text>
-                                <Text fontSize={'sm'} color={'gray.600'} whiteSpace={'pre-line'}>{biz.hours}</Text>
+                                <Text fontSize={'sm'} color={'text.secondary'} whiteSpace={'pre-line'}>{biz.hours}</Text>
                             </Box>
                         </Flex>}
 
-                    <Box borderWidth={1} rounded={'lg'} bg={'white'} overflow={'hidden'} marginTop={3}>
+                    <Box borderWidth={1} rounded={'lg'} bg={'bg.surface'} overflow={'hidden'} marginTop={3}>
                         <HStack padding={4} spacing={4} alignItems={'start'}>
-                            <Flex boxSize={11} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                            <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
                                 <Icon as={MapPinLine} boxSize={6} weight={'duotone'} />
                             </Flex>
                             <Box flex={1}>
                                 <Text fontWeight={'semibold'} fontSize={'sm'}>Our workshop</Text>
-                                <Text as={'address'} fontStyle={'normal'} fontSize={'sm'} color={'gray.600'}>{biz.address}</Text>
-                                <Text fontSize={'xs'} color={'gray.500'} marginTop={1}>Please call or message before visiting so we can meet you.</Text>
+                                <Text as={'address'} fontStyle={'normal'} fontSize={'sm'} color={'text.secondary'}>{biz.address}</Text>
+                                <Text fontSize={'xs'} color={'text.muted'} marginTop={1}>Please call or message before visiting so we can meet you.</Text>
                             </Box>
                             <Button as={'a'} href={biz.mapsLink} target={'_blank'} rel={'noopener'} size={'sm'} variant={'outline'}
                                 leftIcon={<NavigationArrow size={16} />} textTransform={'none'} flexShrink={0}>
@@ -115,12 +115,12 @@ const Contact = () => {
                     </Box>
                 </VStack>
 
-                <Box bg={'white'} borderWidth={1} rounded={'lg'} padding={{ base: 5, md: 8 }}>
+                <Box bg={'bg.surface'} borderWidth={1} rounded={'lg'} padding={{ base: 5, md: 8 }}>
                     {sent
                         ? <VStack spacing={3} paddingY={10} textAlign={'center'}>
                             <Icon as={CheckCircle} boxSize={12} color={'green.500'} weight={'fill'} />
                             <Text fontWeight={'semibold'} fontSize={'lg'}>Message sent. Salamat!</Text>
-                            <Text fontSize={'sm'} color={'gray.600'} maxWidth={'sm'}>
+                            <Text fontSize={'sm'} color={'text.secondary'} maxWidth={'sm'}>
                                 We’ll reply by phone or email. For a faster answer, call or message us on Messenger.
                             </Text>
                             <Button variant={'ghost'} textTransform={'none'} onClick={() => setSent(false)}>Send another message</Button>
@@ -143,7 +143,7 @@ const Contact = () => {
                                         focusBorderColor={'gold.500'} />
                                 </FormControl>
                             </Stack>
-                            <Text fontSize={'xs'} color={'gray.500'} marginTop={-2}>A phone number or email, so we can reply.</Text>
+                            <Text fontSize={'xs'} color={'text.muted'} marginTop={-2}>A phone number or email, so we can reply.</Text>
                             <FormControl>
                                 <FormLabel fontSize={'sm'}>Topic</FormLabel>
                                 <Select name={'subject'} value={form.subject} onChange={set} focusBorderColor={'gold.500'}>
@@ -160,7 +160,7 @@ const Contact = () => {
                             <Box position={'absolute'} left={'-10000px'} aria-hidden={'true'}>
                                 <input name={'website'} tabIndex={-1} autoComplete={'off'} value={form.website} onChange={set} />
                             </Box>
-                            {error && <Text color={'red.600'} fontSize={'sm'} role={'alert'}>{error}</Text>}
+                            {error && <Text color={'danger.text'} fontSize={'sm'} role={'alert'}>{error}</Text>}
                             <Button type={'submit'} isLoading={sending} loadingText={'Sending'} size={'lg'}
                                 isDisabled={!form.phone.trim() && !form.email.trim()}>
                                 Send message

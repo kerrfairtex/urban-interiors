@@ -19,7 +19,7 @@ const ProductsPage = ({ getProducts }) => {
     }, [category, getProducts])
 
     return (
-        <Box as="section" bg="gray.50" minH="70vh" px={{ base: 5, md: 10, lg: 16 }} py={{ base: 10, md: 14 }}>
+        <Box as="section" bg="bg.subtle" minH="70vh" px={{ base: 5, md: 10, lg: 16 }} py={{ base: 10, md: 14 }}>
             <Meta
                 title="Shop Furniture | Ka Elton Furniture"
                 description="Explore handcrafted furniture for every room, made for the way you live."
@@ -27,13 +27,13 @@ const ProductsPage = ({ getProducts }) => {
 
             <Flex direction={{ base: 'column', md: 'row' }} align={{ base: 'stretch', md: 'end' }} justify="space-between" gap={6}>
                 <Box>
-                    <Text color="gold.600" fontSize="xs" fontWeight="bold" letterSpacing="0.2em" textTransform="uppercase">
+                    <Text color="accent.text" fontSize="xs" fontWeight="bold" letterSpacing="0.2em" textTransform="uppercase">
                         Made for your home
                     </Text>
-                    <Text as="h1" color="gray.900" fontSize={{ base: '3xl', md: '5xl' }} fontWeight="semibold" letterSpacing="-0.04em" mt={2}>
+                    <Text as="h1" color="text.primary" fontSize={{ base: '3xl', md: '5xl' }} fontWeight="semibold" letterSpacing="-0.04em" mt={2}>
                         Shop all furniture
                     </Text>
-                    <Text color="gray.600" fontSize={{ base: 'sm', md: 'md' }} mt={3} maxW="xl">
+                    <Text color="text.secondary" fontSize={{ base: 'sm', md: 'md' }} mt={3} maxW="xl">
                         Thoughtful pieces, crafted to bring warmth and character to every room.
                     </Text>
                 </Box>
@@ -43,8 +43,8 @@ const ProductsPage = ({ getProducts }) => {
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
                     maxW={{ base: 'full', md: '260px' }}
-                    bg="white"
-                    borderColor="gray.300"
+                    bg="bg.surface"
+                    borderColor="border.strong"
                     focusBorderColor="gold.500"
                 >
                     <option value="">All categories</option>
@@ -55,13 +55,13 @@ const ProductsPage = ({ getProducts }) => {
             </Flex>
 
             <Flex justify="space-between" align="center" mt={10} mb={4}>
-                <Text color="gray.600" fontSize="sm">
+                <Text color="text.secondary" fontSize="sm">
                     {isLoaded && !isFetching ? `${products.length} ${products.length === 1 ? 'piece' : 'pieces'}` : 'Explore the collection'}
                 </Text>
             </Flex>
 
             {error ? (
-                <Text role="alert" color="red.600" py={12}>We couldn&apos;t load the collection. Please try again.</Text>
+                <Text role="alert" color="danger.text" py={12}>We couldn&apos;t load the collection. Please try again.</Text>
             ) : isFetching && products.length === 0 ? (
                 <Grid templateColumns={{ base: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' }} gap={{ base: 4, md: 6 }}>
                     {Array.from({ length: 8 }, (_, index) => (
@@ -73,7 +73,7 @@ const ProductsPage = ({ getProducts }) => {
                     ))}
                 </Grid>
             ) : products.length === 0 ? (
-                <Text color="gray.600" py={16}>No products found in this category yet.</Text>
+                <Text color="text.secondary" py={16}>No products found in this category yet.</Text>
             ) : (
                 <>
                     <Grid templateColumns={{ base: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' }} gap={{ base: 4, md: 6 }}>
@@ -93,10 +93,10 @@ const ProductsPage = ({ getProducts }) => {
                         <Flex justify="center" mt={10}>
                             <Button
                                 variant="outline"
-                                borderColor="gray.300"
+                                borderColor="border.strong"
                                 isLoading={isFetching}
                                 onClick={() => getProducts(category, data, lastVisible)}
-                                _hover={{ borderColor: 'gold.500', color: 'gold.700' }}
+                                _hover={{ borderColor: 'gold.500', color: 'accent.text' }}
                             >
                                 Load more
                             </Button>

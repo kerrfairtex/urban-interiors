@@ -269,13 +269,13 @@ const Hero = () => {
                     as="h1"
                     fontWeight="black"
                     fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-                    textColor="black"
+                    textColor="text.primary"
                     lineHeight="shorter"
                 >
                     {home.heroTitle}{home.heroHighlight && <> <Text as="span" color="accent.500" fontStyle="italic">{home.heroHighlight}</Text></>}
                 </Text>
 
-                <Text textColor="gray.700" maxWidth="md" fontWeight="medium">
+                <Text textColor="text.body" maxWidth="md" fontWeight="medium">
                     {home.heroText}
                 </Text>
 

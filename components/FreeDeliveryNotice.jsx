@@ -28,7 +28,7 @@ const FreeDeliveryNotice = () => {
             bottom={{ base: 4, md: 6 }}
             zIndex={'toast'}
             w={{ base: 'calc(100vw - 2rem)', sm: '360px' }}
-            bg={'gray.900'}
+            bg={'bg.inverse'}
             color={'white'}
             borderRadius={'xl'}
             borderWidth={'1px'}
@@ -44,7 +44,7 @@ const FreeDeliveryNotice = () => {
                     flexShrink={0}
                     boxSize={11}
                     bg={'gold.500'}
-                    color={'gray.900'}
+                    color={'text.primary'}
                     borderRadius={'lg'}
                 >
                     <Truck size={23} weight={'duotone'} />
@@ -76,7 +76,7 @@ const FreeDeliveryNotice = () => {
                 size={'sm'}
                 mt={4}
                 bg={'gold.500'}
-                color={'gray.900'}
+                color={'text.primary'}
                 _hover={{ bg: 'gold.400' }}
                 onClick={() => setIsVisible(false)}
             >

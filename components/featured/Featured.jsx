@@ -100,7 +100,7 @@ const FeaturedItem = ({ productId, productName, productPrice,
             <Text
                 fontWeight={'normal'}
                 fontSize={'sm'}
-                textColor={'black'}
+                textColor={'text.primary'}
                 overflow={'hidden'}
                 whiteSpace={'nowrap'}
                 paddingTop={2}
@@ -111,7 +111,7 @@ const FeaturedItem = ({ productId, productName, productPrice,
             <Text
                 fontWeight={'semibold'}
                 fontSize={'md'}
-                textColor={'gray.900'}
+                textColor={'text.primary'}
                 paddingStart={2}
                 paddingBottom={2}>
                 {productPrice}
@@ -156,7 +156,7 @@ const ProductCollection = ({ productState }) => {
                 flexDirection={'column'}>
 
                 <Circle
-                    bgColor={'gray.200'}
+                    bgColor={'bg.illustration'}
                     size={'150px'}>
                     <Image
                         src={noProduct}
@@ -168,14 +168,14 @@ const ProductCollection = ({ productState }) => {
                 <Text
                     fontWeight={'bold'}
                     fontSize={'2xl'}
-                    textColor={'black'}>
+                    textColor={'text.primary'}>
                     No products found!
                 </Text>
 
                 <Text
                     fontWeight={'medium'}
                     fontSize={'md'}
-                    textColor={'gray.800'}
+                    textColor={'text.primary'}
                     noOfLines={3}
                     maxW={'md'}>
                     Unfortunately, we couldn&apos;t find any products for this collection at the moment. Please come back later for updated inventory.
@@ -253,14 +253,14 @@ const Featured = ({ getProductsBySubCategory }) => {
                 fontWeight={'bold'}
                 fontSize={{ base: '2xl', lg: '3xl' }}
                 textAlign={'center'}
-                textColor={'black'}
+                textColor={'text.primary'}
                 paddingX={{ base: 6, lg: 0 }}>
                 Our Products
             </Text>
             <Text
                 fontWeight={'medium'}
                 fontSize={'sm'}
-                textColor={'gray.700'}
+                textColor={'text.body'}
                 marginTop={1}
                 textAlign={{ base: 'center' }}
                 paddingX={{ base: 6, lg: 0 }}>
@@ -270,9 +270,9 @@ const Featured = ({ getProductsBySubCategory }) => {
             <Button
                 mt={5}
                 variant={'outline'}
-                borderColor={'gray.300'}
+                borderColor={'border.strong'}
                 onClick={() => router.push('/products')}
-                _hover={{ borderColor: 'gold.500', color: 'gold.700' }}>
+                _hover={{ borderColor: 'gold.500', color: 'accent.text' }}>
                 Shop all products
             </Button>
 

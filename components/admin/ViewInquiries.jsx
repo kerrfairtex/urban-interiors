@@ -34,7 +34,7 @@ const ViewInquiries = () => {
                     <HStack justify={'space-between'} align={'start'} flexWrap={'wrap'}>
                         <Box>
                             <Text fontWeight={'semibold'}>{q.productName}</Text>
-                            <Text fontSize={'xs'} textColor={'gray.600'}>{describeSelection(q.selection)}</Text>
+                            <Text fontSize={'xs'} textColor={'text.secondary'}>{describeSelection(q.selection)}</Text>
                             {q.quotedPrice !== null && <Text fontSize={'sm'}>Quoted: {peso(q.quotedPrice)}</Text>}
                         </Box>
                         <Badge colorScheme={COLORS[q.status] || 'gray'}>{q.status}</Badge>
@@ -46,7 +46,7 @@ const ViewInquiries = () => {
                     </Text>
                     {q.message && <Text mt={2} fontSize={'sm'} whiteSpace={'pre-wrap'}>{q.message}</Text>}
                     <HStack mt={3} justify={'space-between'} flexWrap={'wrap'}>
-                        <Text fontSize={'xs'} textColor={'gray.500'}>{new Date(q.createdAt).toLocaleString('en-PH')}</Text>
+                        <Text fontSize={'xs'} textColor={'text.muted'}>{new Date(q.createdAt).toLocaleString('en-PH')}</Text>
                         <HStack>
                             {['New', 'Replied', 'Closed'].map(s => (
                                 <Button key={s} size={'xs'} variant={q.status === s ? 'solid' : 'ghost'} borderWidth={1}

@@ -24,12 +24,12 @@ const TrackedOrder = ({ order }) => (
             alignItems={'stretch'}
             spacing={5}
             padding={{ base: 6, lg: 8 }}
-            bgColor={'gray.50'}
+            bgColor={'bg.subtle'}
             minWidth={{ lg: '340px' }}>
             <Box>
-                <Text fontSize={'xs'} color={'gray.500'} fontWeight={'medium'}>Order reference</Text>
+                <Text fontSize={'xs'} color={'text.muted'} fontWeight={'medium'}>Order reference</Text>
                 <Text fontWeight={'bold'} fontSize={'lg'} letterSpacing={'wide'}>{order.ref}</Text>
-                <Text fontSize={'xs'} color={'gray.600'}>
+                <Text fontSize={'xs'} color={'text.secondary'}>
                     Placed {formatDate(order.date)}{order.city ? ` · Delivery to ${order.city}` : ''}
                 </Text>
             </Box>
@@ -48,7 +48,7 @@ const TrackedOrder = ({ order }) => (
                             <Text fontSize={'sm'} fontWeight={'medium'} _hover={{ color: 'gold.500' }}>{item.title}</Text>
                         </Link>
                         {item.options &&
-                            <Text fontSize={'xs'} color={'gray.600'}>{describeSelection(item.options)}</Text>}
+                            <Text fontSize={'xs'} color={'text.secondary'}>{describeSelection(item.options)}</Text>}
                         <Text fontSize={'sm'} fontWeight={'medium'}>{peso(item.price)}</Text>
                     </Box>
                     <Text fontSize={'lg'}>x{item.quantity}</Text>
@@ -100,7 +100,7 @@ const TrackOrder = () => {
             minHeight={'60vh'}>
             <Meta title={'Track your order | Ka Elton Furniture'} />
             <Text as={'h1'} fontWeight={'bold'} fontSize={{ base: 'xl', lg: '2xl'}}>Track your order</Text>
-            <Text fontSize={'sm'} color={'gray.600'} maxWidth={'xl'}>
+            <Text fontSize={'sm'} color={'text.secondary'} maxWidth={'xl'}>
                 Enter the order reference from your confirmation and the email or phone number you used at checkout.
             </Text>
 
@@ -143,7 +143,7 @@ const TrackOrder = () => {
             </FormControl>
 
             <Box aria-live={'polite'}>
-                {error && <Text color={'red.600'} fontSize={'sm'} marginTop={4}>{error}</Text>}
+                {error && <Text color={'danger.text'} fontSize={'sm'} marginTop={4}>{error}</Text>}
                 {order && <TrackedOrder order={order} />}
             </Box>
         </Flex>

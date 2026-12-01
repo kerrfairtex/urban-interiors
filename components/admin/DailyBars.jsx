@@ -35,7 +35,7 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
     return (
         <Box borderWidth={1} rounded={'md'} padding={4} position={'relative'}>
             <Text fontSize={'sm'} fontWeight={'semibold'}>{title}</Text>
-            <Text fontSize={'xs'} color={'gray.600'} marginBottom={2}>
+            <Text fontSize={'xs'} color={'text.secondary'} marginBottom={2}>
                 {total} {unit}{total === 1 ? '' : 's'} in the last {data.length} days · busiest day {peak || '—'}
             </Text>
 
@@ -44,8 +44,8 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
                     aria-label={`${title}: ${total} in the last ${data.length} days. Use "Show as table" for each day.`}>
                     {/* Recessive guide at the top value */}
                     {peak > 0 && <>
-                    <line x1={PAD.left} x2={W - PAD.right} y1={y(max)} y2={y(max)} stroke={'#E2E8F0'} strokeDasharray={'3 3'} />
-                    <text x={W - PAD.right} y={y(max) - 3} textAnchor={'end'} fontSize={11} fill={'#718096'}>{max}</text>
+                    <line x1={PAD.left} x2={W - PAD.right} y1={y(max)} y2={y(max)} stroke={'var(--chakra-colors-border-default)'} strokeDasharray={'3 3'} />
+                    <text x={W - PAD.right} y={y(max) - 3} textAnchor={'end'} fontSize={11} fill={'var(--chakra-colors-text-muted)'}>{max}</text>
                     </>}
                     {data.map((d, i) => {
                         const v = d[valueKey]
@@ -62,9 +62,9 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
                             </g>
                         )
                     })}
-                    <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + plotH} y2={PAD.top + plotH} stroke={'#A0AEC0'} />
+                    <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + plotH} y2={PAD.top + plotH} stroke={'var(--chakra-colors-border-strong)'} />
                     {[0, Math.floor(data.length / 2), data.length - 1].map(i => (
-                        <text key={i} x={PAD.left + i * step + step / 2} y={H - 6} fontSize={11} fill={'#718096'}
+                        <text key={i} x={PAD.left + i * step + step / 2} y={H - 6} fontSize={11} fill={'var(--chakra-colors-text-muted)'}
                             textAnchor={i === 0 ? 'start' : i === data.length - 1 ? 'end' : 'middle'}>
                             {dayLabel(data[i].day)}
                         </text>
@@ -79,7 +79,7 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
                     </Box>}
             </Box>
 
-            <Text as={'button'} fontSize={'xs'} color={'gray.600'} textDecoration={'underline'} marginTop={1}
+            <Text as={'button'} fontSize={'xs'} color={'text.secondary'} textDecoration={'underline'} marginTop={1}
                 onClick={() => setShowTable(s => !s)} aria-expanded={showTable}>
                 {showTable ? 'Hide table' : 'Show as table'}
             </Text>

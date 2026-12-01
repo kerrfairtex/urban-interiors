@@ -394,7 +394,7 @@ const Product3D = (props) => {
 
     if (webglError) {
         return (
-            <Box p={6} bgColor={'gray.50'} rounded={'lg'} textAlign={'center'}>
+            <Box p={6} bgColor={'bg.subtle'} rounded={'lg'} textAlign={'center'}>
                 <Text fontSize={'sm'}>3D view is not supported on this device.</Text>
             </Box>
         )
@@ -418,7 +418,7 @@ const Product3D = (props) => {
             <Wrap mt={3} spacing={2} justify={'center'}>
                 {VIEWS.map(v => (
                     <WrapItem key={v}>
-                        <Button size={'sm'} variant={'ghost'} borderWidth={1} borderColor={'gray.300'} onClick={() => goTo(v)}>
+                        <Button size={'sm'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} onClick={() => goTo(v)}>
                             {v}
                         </Button>
                     </WrapItem>
@@ -428,14 +428,14 @@ const Product3D = (props) => {
                         size={'sm'}
                         variant={autoRotate ? 'solid' : 'ghost'}
                         borderWidth={1}
-                        borderColor={'gray.300'}
+                        borderColor={'border.strong'}
                         onClick={() => setAutoRotate(r => !r)}>
                         360° spin {autoRotate ? 'on' : 'off'}
                     </Button>
                 </WrapItem>
             </Wrap>
             <HStack justify={'center'} mt={2}>
-                <Text fontSize={'xs'} textColor={'gray.500'}>
+                <Text fontSize={'xs'} textColor={'text.muted'}>
                     Drag to rotate · pinch or scroll to zoom · model updates with your selection
                 </Text>
             </HStack>

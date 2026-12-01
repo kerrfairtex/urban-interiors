@@ -32,7 +32,7 @@ const UpdateOrderModal = ({ order, onClose, updateOrder }) => {
             <ModalContent>
                 <ModalHeader fontSize={'md'}>
                     Update order {order.ref}
-                    <Text fontSize={'sm'} fontWeight={'normal'} color={'gray.600'}>
+                    <Text fontSize={'sm'} fontWeight={'normal'} color={'text.secondary'}>
                         {order.fullname} · {order.phone} · {order.city}
                     </Text>
                 </ModalHeader>
@@ -123,7 +123,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
                                                 {item.status}
                                             </Text>
                                             {lastNote &&
-                                                <Box maxWidth={'220px'} whiteSpace={'normal'} fontSize={'xs'} color={'gray.600'} noOfLines={2}>
+                                                <Box maxWidth={'220px'} whiteSpace={'normal'} fontSize={'xs'} color={'text.secondary'} noOfLines={2}>
                                                     {lastNote.byCustomer ? `Customer: ${lastNote.note}` : lastNote.note}
                                                 </Box>}
                                         </Td>

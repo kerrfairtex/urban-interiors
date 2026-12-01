@@ -50,7 +50,7 @@ const WishlistItem = ({ item, onDelete }) => {
                     <Text
                         fontWeight={'normal'}
                         fontSize={'sm'}
-                        textColor={'gray.800'}
+                        textColor={'text.primary'}
                         textAlign={'start'}
                         overflow={'hidden'}
                         noOfLines={2}
@@ -63,7 +63,7 @@ const WishlistItem = ({ item, onDelete }) => {
                         fontWeight={'medium'}
                         fontSize={'md'}
                         textAlign={'start'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         {priceLabel(item)}
                     </Text>
 
@@ -170,7 +170,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                     flexDirection={'column'}>
                     <Meta title={'Wishlist | Ka Elton Furniture'} />
                     <Circle
-                        bgColor={'gray.200'}
+                        bgColor={'bg.illustration'}
                         size={'140px'}>
                         <Image
                             src={emptyFav}
@@ -181,13 +181,13 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                     <Text
                         fontWeight={'medium'}
                         fontSize={'md'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         Your wishlist is empty!
                     </Text>
                     <Text
                         fontWeight={'normal'}
                         fontSize={'sm'}
-                        textColor={'black'}
+                        textColor={'text.primary'}
                         textAlign={'center'}>
                         See an item you like? Click the &apos;favorite&apos; icon to mark them as favorite.
                     </Text>
@@ -207,7 +207,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                     minHeight={'70vh'}
                     paddingX={{ base: 4, md: 12 }}
                     paddingY={{ base: 4, md: 8 }}
-                    backgroundColor={'gray.50'}
+                    backgroundColor={'bg.subtle'}
                     flexDirection={{ base: 'column', lg: 'row' }}>
                     <Meta title={'Wishlist | Ka Elton Furniture'} />
                     <ToastContainer />
@@ -227,14 +227,14 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                             <Text
                                 fontWeight={'bold'}
                                 fontSize={{ base: 'xl', lg: '2xl' }}
-                                textColor={'black'}>
+                                textColor={'text.primary'}>
                                 Your Wishlist
                             </Text>
 
                             <Text
                                 fontWeight={'semibold'}
                                 fontSize={'xs'}
-                                textColor={'gray.500'}>
+                                textColor={'text.muted'}>
                                 {`${wishlist ? wishlist.length : 'No'} items in wishlist`}
                             </Text>
                         </HStack>
@@ -250,7 +250,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
                                     />
                                     {
                                         i !== product.length - 1 &&
-                                        <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
+                                        <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                                     }
                                 </Box>
                             ))

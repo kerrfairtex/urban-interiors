@@ -98,7 +98,7 @@ const FilterAccordionItem = ({ accordionTitle, cat, filterByColor, items, lastVi
         <AccordionItem>
             <h2>
                 <AccordionButton>
-                    <Box flex='1' textAlign='left' textColor={'black'} fontWeight={'medium'}>
+                    <Box flex='1' textAlign='left' textColor={'text.primary'} fontWeight={'medium'}>
                         {accordionTitle}
                     </Box>
                     <AccordionIcon />
@@ -166,7 +166,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                             />
 
                             <Text
-                                textColor={'black'}
+                                textColor={'text.primary'}
                                 fontWeight={'semibold'}
                                 marginTop={4}>
                                 Price (Peso)
@@ -183,20 +183,20 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                     <RangeSliderFilledTrack bgColor={'gold.500'} />
                                 </RangeSliderTrack>
 
-                                <RangeSliderThumb boxSize={5} index={0} bgColor={'gray.100'} />
-                                <RangeSliderThumb boxSize={5} index={1} bgColor={'gray.100'} />
+                                <RangeSliderThumb boxSize={5} index={0} bgColor={'bg.muted'} />
+                                <RangeSliderThumb boxSize={5} index={1} bgColor={'bg.muted'} />
                             </RangeSlider>
                             <Flex
                                 justifyContent={'space-between'}>
                                 <Text
-                                    textColor={'gray.900'}
+                                    textColor={'text.primary'}
                                     fontSize={'xs'}
                                     fontWeight={'medium'}>
                                     {`₱${new Intl.NumberFormat().format(priceRange[0])}`}
                                 </Text>
 
                                 <Text
-                                    textColor={'gray.900'}
+                                    textColor={'text.primary'}
                                     fontSize={'xs'}
                                     fontWeight={'medium'}>
                                     {`₱${new Intl.NumberFormat().format(priceRange[1])}`}
@@ -278,19 +278,19 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     onClick={onOpen}
                     marginEnd={{ base: 3, md: 8 }}
                     icon={<FunnelSimple size={24} weight={'regular'} />}
-                    _hover={{ background: 'gray.100', color: 'gold.500' }} />
+                    _hover={{ background: 'bg.muted', color: 'gold.500' }} />
 
                 <Breadcrumb
                     spacing={2}
-                    separator={<CaretRight color={'#3e3e3e'} weight={'bold'} size={14} />}
+                    separator={<CaretRight color={'currentColor'} weight={'bold'} size={14} />}
                     fontWeight={'medium'}
                     fontSize={'sm'}
                     textDecoration={'none'}>
-                    <BreadcrumbItem textColor={'gray.600'} transition={'all .2s'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} transition={'all .2s'} _hover={{ color: 'gold.500' }}>
                         <Link href='/'>Home</Link>
                     </BreadcrumbItem>
 
-                    <BreadcrumbItem textColor={'gray.900'} textTransform={'capitalize'} isCurrentPage>
+                    <BreadcrumbItem textColor={'text.primary'} textTransform={'capitalize'} isCurrentPage>
                         <Text>{categoryTitle(path)}</Text>
                     </BreadcrumbItem>
                 </Breadcrumb>
@@ -307,7 +307,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     flexDirection={'column'}>
 
                     <Circle
-                        bgColor={'gray.200'}
+                        bgColor={'bg.illustration'}
                         size={'140px'}>
                         <Image
                             src={noProduct}
@@ -319,14 +319,14 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     <Text
                         fontWeight={'bold'}
                         fontSize={'2xl'}
-                        textColor={'black'}>
+                        textColor={'text.primary'}>
                         No products found!
                     </Text>
 
                     <Text
                         fontWeight={'medium'}
                         fontSize={'md'}
-                        textColor={'gray.800'}
+                        textColor={'text.primary'}
                         noOfLines={2}
                         maxW={'md'}
                         textAlign={'center'}>
@@ -384,7 +384,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                                 fontWeight={'medium'}
                                 shadow={'sm'}
                                 borderWidth={1}
-                                borderColor={'gray.300'}
+                                borderColor={'border.strong'}
                                 transition={'all .5s'}
                                 mt={6}
                                 textTransform={'capitalize'}

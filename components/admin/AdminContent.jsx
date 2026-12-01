@@ -27,7 +27,7 @@ const AdminContent = () => {
     if (!draft) {
         return (
             <Flex justifyContent={'center'} paddingY={12}>
-                {error ? <Text color={'red.600'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
+                {error ? <Text color={'danger.text'} fontSize={'sm'}>{error} <Button size={'xs'} onClick={load}>Retry</Button></Text> : <Spinner />}
             </Flex>
         )
     }
@@ -59,7 +59,7 @@ const AdminContent = () => {
         <VStack as={'form'} onSubmit={save} alignItems={'stretch'} spacing={5} paddingY={2} maxWidth={'3xl'} marginTop={8}>
             <Box>
                 <Text fontWeight={'semibold'} fontSize={'lg'}>Site content</Text>
-                <Text fontSize={'sm'} color={'gray.600'}>
+                <Text fontSize={'sm'} color={'text.secondary'}>
                     Text and contact details shown on the site. Edit any section, then save. Changes appear within about a minute.
                 </Text>
             </Box>
@@ -69,7 +69,7 @@ const AdminContent = () => {
                     <Flex justifyContent={'space-between'} alignItems={'start'} gap={3}>
                         <Box>
                             <Text fontWeight={'semibold'}>{s.title}</Text>
-                            {s.help && <Text fontSize={'sm'} color={'gray.600'}>{s.help}</Text>}
+                            {s.help && <Text fontSize={'sm'} color={'text.secondary'}>{s.help}</Text>}
                         </Box>
                         <Button size={'xs'} variant={'ghost'} textTransform={'none'} flexShrink={0} isDisabled={isOriginal(s)}
                             onClick={() => setDraft(d => ({ ...d, [s.key]: { ...DEFAULT_CONTENT[s.key] } }))}>
@@ -100,12 +100,12 @@ const AdminContent = () => {
                 </Box>
             ))}
 
-            <Flex position={'sticky'} bottom={0} bg={'white'} paddingY={3} borderTopWidth={1} gap={3} alignItems={'center'} flexWrap={'wrap'} zIndex={1}>
+            <Flex position={'sticky'} bottom={0} bg={'bg.surface'} paddingY={3} borderTopWidth={1} gap={3} alignItems={'center'} flexWrap={'wrap'} zIndex={1}>
                 <Button type={'submit'} isLoading={saving} isDisabled={!changed} textTransform={'none'}>Save site content</Button>
                 {changed && <Button variant={'ghost'} textTransform={'none'} onClick={() => { setDraft(saved); setSaveError('') }}>Undo changes</Button>}
                 {saveError
-                    ? <Text fontSize={'sm'} color={'red.600'}>{saveError}</Text>
-                    : changed && <Text fontSize={'sm'} color={'gray.600'}>Unsaved changes are highlighted.</Text>}
+                    ? <Text fontSize={'sm'} color={'danger.text'}>{saveError}</Text>
+                    : changed && <Text fontSize={'sm'} color={'text.secondary'}>Unsaved changes are highlighted.</Text>}
             </Flex>
         </VStack>
     )
