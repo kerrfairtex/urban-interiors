@@ -2,8 +2,8 @@ import { Divider, Flex, Grid, HStack, Icon, IconButton, Stack, Text, VStack } fr
 import Link from 'next/link'
 import { At, InstagramLogo, MapPinLine, Phone, TwitterLogo } from 'phosphor-react';
 
-const PHONE = '09637130812'
 import { useSelector } from 'react-redux';
+import { BUSINESS } from '../../utils/business';
 
 const Footer = () => {
     const auth = useSelector(state => state.session.profile)
@@ -71,7 +71,7 @@ const Footer = () => {
                         </Text>
 
                     </Link>
-                    <Link href={'/'}>
+                    <Link href={'/about'}>
                         <Text
                             color={'white'}
                             fontWeight={'normal'}
@@ -83,6 +83,34 @@ const Footer = () => {
                                 transform: 'translateX(6px)'
                             }}>
                             About Us
+                        </Text>
+                    </Link>
+                    <Link href={'/gallery'}>
+                        <Text
+                            color={'white'}
+                            fontWeight={'normal'}
+                            fontSize={'sm'}
+                            transition={'all 0.4s ease 0s'}
+                            _hover={{
+                                color: 'gold.500',
+                                transition: 'all .4s',
+                                transform: 'translateX(6px)'
+                            }}>
+                            Gallery
+                        </Text>
+                    </Link>
+                    <Link href={'/contact'}>
+                        <Text
+                            color={'white'}
+                            fontWeight={'normal'}
+                            fontSize={'sm'}
+                            transition={'all 0.4s ease 0s'}
+                            _hover={{
+                                color: 'gold.500',
+                                transition: 'all .4s',
+                                transform: 'translateX(6px)'
+                            }}>
+                            Contact Us
                         </Text>
                     </Link>
                     <Link href={'/'}>
@@ -212,7 +240,7 @@ const Footer = () => {
                             color={'white'}
                             fontWeight={'normal'}
                             fontSize={'sm'}>
-                            Brgy. Santa Cruz, located in the municipality of Ronda Cebu
+                            {BUSINESS.address.line}
                         </Text>
                     </HStack>
                     <HStack>
@@ -224,12 +252,12 @@ const Footer = () => {
                         />
                         <Text
                             as={'a'}
-                            href={`tel:${PHONE}`}
+                            href={`tel:${BUSINESS.phone}`}
                             color={'white'}
                             fontWeight={'normal'}
                             fontSize={'sm'}
                             _hover={{ color: 'gold.500' }}>
-                            0963 713 0812
+                            {BUSINESS.phoneDisplay}
                         </Text>
                     </HStack>
                     <HStack>

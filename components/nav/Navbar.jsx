@@ -1,6 +1,6 @@
 import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Avatar, Box, Button, Circle, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Flex, HStack, IconButton, Input, InputGroup, InputLeftElement, InputRightElement, Link, Select, Spinner, Text, Tooltip, useDisclosure, VStack } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
-import { Link as NextLink } from 'next/link'
+import NextLink from 'next/link'
 import Image from 'next/image'
 import { AngularLogo, List, MagnifyingGlass, ShoppingCart, SignOut, User } from 'phosphor-react'
 import { useEffect, useRef, useState } from 'react'
@@ -491,6 +491,22 @@ const Navbar = ({ search }) => {
                     }
                 </Box>
             </Flex>
+
+            {/* Main pages: a row under the logo; scrolls sideways on small screens. */}
+            <HStack as={'ul'} listStyleType={'none'} spacing={{ base: 5, md: 7 }} mt={{ base: 3, lg: 4 }} overflowX={'auto'}
+                fontSize={'sm'} fontWeight={'medium'} whiteSpace={'nowrap'} aria-label={'Main pages'}>
+                {[['/products', 'Shop'], ['/gallery', 'Gallery'], ['/about', 'About'], ['/contact', 'Contact'], ['/track-order', 'Track order']].map(([href, label]) => (
+                    <Box as={'li'} key={href}>
+                        <Link as={NextLink} href={href} paddingY={1} display={'inline-block'}
+                            color={router.pathname === href ? 'gold.600' : 'gray.700'}
+                            borderBottomWidth={2} borderColor={router.pathname === href ? 'gold.500' : 'transparent'}
+                            aria-current={router.pathname === href ? 'page' : undefined}
+                            _hover={{ color: 'gold.600', textDecoration: 'none' }}>
+                            {label}
+                        </Link>
+                    </Box>
+                ))}
+            </HStack>
 
             <InputGroup
                 size={'lg'}

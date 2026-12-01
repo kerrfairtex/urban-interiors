@@ -1,0 +1,172 @@
+// /about: who Ka Elton Furniture is, how the furniture is made (with real workshop
+// photos), how ordering works, and IKEA assembly.
+import { Box, Button, Flex, Grid, Icon, SimpleGrid, Stack, Text, VStack } from '@chakra-ui/react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { PaintBrush, MapPinLine, Phone, Ruler, Truck, Tree, Wrench } from 'phosphor-react'
+
+import Meta from '../components/meta/Meta'
+import { BUSINESS } from '../utils/business'
+import { ORDER_STEPS } from '../utils/orderTracking'
+
+import bedOutside from '../public/ka-elton/ka-elton-24.jpg'
+import varnishBed from '../public/ka-elton/ka-elton-22.jpg'
+import timber from '../public/ka-elton/ka-elton-14.jpg'
+import planing from '../public/ka-elton/ka-elton-11.jpg'
+import fittingDoor from '../public/ka-elton/ka-elton-05.jpg'
+import sprayDoor from '../public/ka-elton/ka-elton-08.jpg'
+import cabinet from '../public/ka-elton/ka-elton-21.jpg'
+
+const STEPS = [
+    { photo: timber, title: 'Solid timber', text: 'We start from real wood, stacked and dried in our open-air workshop.', alt: 'Stacks of timber in the open-air workshop' },
+    { photo: planing, title: 'Cut and planed', text: 'Boards are cut and planed by hand and machine to the size of your piece.', alt: 'Craftsmen planing timber boards in the workshop' },
+    { photo: fittingDoor, title: 'Built and fitted', text: 'Our craftsmen join, fit and detail each piece, one at a time.', alt: 'Craftsman fitting a wooden door with decorative inlay' },
+    { photo: sprayDoor, title: 'Finished', text: 'Stain and varnish go on last, for colour and a surface that lasts.', alt: 'Craftsman spray-varnishing a wooden door' }
+]
+
+const POINTS = [
+    { icon: Tree, title: 'Solid wood', text: 'Beds, doors, wardrobes, cabinets, shoe racks and tables built to be used every day.' },
+    { icon: Ruler, title: 'Made your way', text: 'Many pieces come in more than one size, stain and finish. Need something different? Ask us.' },
+    { icon: Truck, title: 'Delivered to you', text: 'We bring your furniture to your home, and you can follow your order online.' }
+]
+
+const SectionTitle = ({ eyebrow, children }) => (
+    <Box>
+        <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>{eyebrow}</Text>
+        <Text as={'h2'} color={'gray.900'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
+            {children}
+        </Text>
+    </Box>
+)
+
+const Photo = ({ src, alt, ratio = '4 / 5', sizes = '(min-width: 62em) 33vw, 100vw', priority }) => (
+    <Box position={'relative'} rounded={'xl'} overflow={'hidden'} bg={'gray.100'} style={{ aspectRatio: ratio }}>
+        <Image src={src} alt={alt} fill sizes={sizes} placeholder={'blur'} priority={priority} style={{ objectFit: 'cover' }} />
+    </Box>
+)
+
+const About = () => (
+    <Box as={'section'}>
+        <Meta title={'About us | Ka Elton Furniture'}
+            description={`Ka Elton Furniture makes handcrafted solid wood furniture in its own workshop in ${BUSINESS.address.line}, and assembles IKEA furniture.`} />
+
+        <Grid templateColumns={{ base: '1fr', lg: '1.1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
+            paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 16 }}>
+            <Box>
+                <Text color={'gold.600'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>About us</Text>
+                <Text as={'h1'} color={'gray.900'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'}
+                    lineHeight={1.1} marginTop={2}>
+                    Handcrafted furniture from Ronda, Cebu
+                </Text>
+                <Text color={'gray.700'} fontSize={{ base: 'md', md: 'lg' }} marginTop={5} maxWidth={'xl'}>
+                    Ka Elton Furniture makes high-quality household furniture by hand in our own workshop in
+                    Brgy. Santa Cruz, Ronda. Every bed, door, cabinet and shoe rack is built and finished by our craftsmen,
+                    then delivered to your home.
+                </Text>
+                <Text color={'gray.600'} marginTop={3} maxWidth={'xl'}>
+                    We also assemble IKEA furniture, so you can enjoy your new pieces quickly and easily.
+                </Text>
+                <Flex gap={3} marginTop={8} flexWrap={'wrap'}>
+                    <Link href={'/products'}><Button size={'lg'}>Shop furniture</Button></Link>
+                    <Link href={'/gallery'}><Button size={'lg'} variant={'outline'} textTransform={'none'}>See our work</Button></Link>
+                </Flex>
+            </Box>
+            <Grid templateColumns={'1fr 1fr'} gap={3}>
+                <Photo src={varnishBed} alt={'Craftsman varnishing a wooden bed with a panelled headboard'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
+                <Box marginTop={{ base: 8, md: 12 }}>
+                    <Photo src={cabinet} alt={'Curved wooden bedside cabinet with open shelves beside a matching side table'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
+                </Box>
+            </Grid>
+        </Grid>
+
+        <Box bg={'gray.50'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+            <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 6, md: 10 }}>
+                {POINTS.map(p => (
+                    <Box key={p.title}>
+                        <Flex boxSize={12} rounded={'full'} bg={'gold.100'} color={'gold.600'} alignItems={'center'} justifyContent={'center'}>
+                            <Icon as={p.icon} boxSize={6} weight={'duotone'} />
+                        </Flex>
+                        <Text fontWeight={'semibold'} fontSize={'lg'} marginTop={4}>{p.title}</Text>
+                        <Text color={'gray.600'} fontSize={'sm'} marginTop={1}>{p.text}</Text>
+                    </Box>
+                ))}
+            </SimpleGrid>
+        </Box>
+
+        <Box paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+            <SectionTitle eyebrow={'In our workshop'}>How your furniture is made</SectionTitle>
+            <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={6} marginTop={8}>
+                {STEPS.map((s, i) => (
+                    <Box key={s.title}>
+                        <Photo src={s.photo} alt={s.alt} ratio={'4 / 3'} sizes={'(min-width: 62em) 25vw, (min-width: 30em) 50vw, 100vw'} />
+                        <Text fontSize={'xs'} color={'gold.600'} fontWeight={'bold'} marginTop={4}>STEP {i + 1}</Text>
+                        <Text fontWeight={'semibold'} marginTop={1}>{s.title}</Text>
+                        <Text color={'gray.600'} fontSize={'sm'} marginTop={1}>{s.text}</Text>
+                    </Box>
+                ))}
+            </SimpleGrid>
+        </Box>
+
+        <Grid templateColumns={{ base: '1fr', lg: '1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
+            bg={'gray.900'} color={'white'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+            <Box>
+                <Text color={'gold.300'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>Ordering</Text>
+                <Text as={'h2'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
+                    From our workshop to your home
+                </Text>
+                <VStack alignItems={'stretch'} spacing={5} marginTop={8}>
+                    {ORDER_STEPS.map((s, i) => (
+                        <Flex key={s.status} gap={4}>
+                            <Flex boxSize={8} rounded={'full'} borderWidth={1} borderColor={'gold.300'} color={'gold.300'}
+                                alignItems={'center'} justifyContent={'center'} fontSize={'sm'} fontWeight={'bold'} flexShrink={0}>
+                                {i + 1}
+                            </Flex>
+                            <Box>
+                                <Text fontWeight={'semibold'}>{s.label}</Text>
+                                <Text fontSize={'sm'} color={'whiteAlpha.800'}>{s.hint}</Text>
+                            </Box>
+                        </Flex>
+                    ))}
+                </VStack>
+                <Text fontSize={'sm'} color={'whiteAlpha.800'} marginTop={6}>
+                    Each order gets a reference number, so you can{' '}
+                    <Link href={'/track-order'}><Text as={'span'} color={'gold.300'} textDecoration={'underline'}>track it online</Text></Link>.
+                </Text>
+            </Box>
+            <Photo src={bedOutside} alt={'Finished wooden bed frames lined up outside the workshop'} ratio={'4 / 3'} sizes={'(min-width: 62em) 45vw, 100vw'} />
+        </Grid>
+
+        <Box paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
+            <Stack direction={{ base: 'column', md: 'row' }} spacing={{ base: 8, md: 12 }}>
+                <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
+                    <Icon as={Wrench} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>IKEA assembly</Text>
+                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                        Bought flat-pack furniture? We put it together for you. Send us the item names or a photo of
+                        the boxes and we’ll give you a price.
+                    </Text>
+                    <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'}>Ask about assembly</Button></Link>
+                </Box>
+                <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
+                    <Icon as={PaintBrush} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>Something custom</Text>
+                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                        Need a different size, wood or finish, or a piece you don’t see in the shop? Tell us what you have in
+                        mind. A photo or sketch helps.
+                    </Text>
+                    <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'}>Tell us your idea</Button></Link>
+                </Box>
+                <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
+                    <Icon as={MapPinLine} boxSize={8} color={'gold.600'} weight={'duotone'} />
+                    <Text as={'h2'} fontWeight={'semibold'} fontSize={'xl'} marginTop={3}>Visit the workshop</Text>
+                    <Text color={'gray.600'} fontSize={'sm'} marginTop={2}>
+                        {BUSINESS.address.line}. Call {BUSINESS.phoneDisplay} or message us before you come.
+                    </Text>
+                    <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'} leftIcon={<Phone size={16} />}>Contact us</Button></Link>
+                </Box>
+            </Stack>
+        </Box>
+    </Box>
+)
+
+export default About

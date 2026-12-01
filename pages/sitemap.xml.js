@@ -22,7 +22,7 @@ export const getServerSideProps = async ({ req, res }) => {
     const site = siteUrl(req)
     const abs = (src) => (/^https?:\/\//.test(src) ? src : `${site}${src.startsWith('/') ? '' : '/'}${src}`)
     const sql = await db()
-    const [products, categories] = await Promise.all([
+    const [products, categories, galleryPhotos, gallery] = await Promise.all([
         sql`SELECT p.id, p.category, p.images, p.details, COALESCE(p.updated_at, p.created_at) AS changed
             FROM products p JOIN categories c ON c.slug = p.category
             WHERE NOT p.hidden
@@ -30,7 +30,9 @@ export const getServerSideProps = async ({ req, res }) => {
         sql`SELECT c.slug, max(COALESCE(p.updated_at, p.created_at)) AS changed
             FROM categories c JOIN products p ON p.category = c.slug AND NOT p.hidden
             WHERE NOT c.hidden
-            GROUP BY c.slug, c.position ORDER BY c.position`
+            GROUP BY c.slug, c.position ORDER BY c.position`,
+        sql`SELECT url, caption FROM gallery_photos ORDER BY position, created_at`,
+        sql`SELECT max(created_at) AS changed FROM gallery_photos`
     ])
     const newest = day(products.reduce((m, p) => (!m || p.changed > m ? p.changed : m), null))
 
@@ -49,6 +51,10 @@ export const getServerSideProps = async ({ req, res }) => {
                 images: photos.slice(0, 20).map(src => ({ loc: abs(src) }))
             })
         }),
+        entry({ loc: `${site}/gallery`, lastmod: day(gallery[0]?.changed), changefreq: 'monthly', priority: '0.6',
+            images: galleryPhotos.slice(0, 1000).map(g => ({ loc: abs(g.url), caption: g.caption })) }),
+        entry({ loc: `${site}/about`, changefreq: 'yearly', priority: '0.5' }),
+        entry({ loc: `${site}/contact`, changefreq: 'yearly', priority: '0.5' }),
         entry({ loc: `${site}/track-order`, changefreq: 'yearly', priority: '0.3' })
     ]
 

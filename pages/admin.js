@@ -2,6 +2,7 @@ import { Flex, Tab, TabList, TabPanel, TabPanels, Tabs, Text } from "@chakra-ui/
 import AdminProducts from "../components/admin/AdminProducts"
 import Dashboard from "../components/admin/Dashboard"
 import AdminCategories from "../components/admin/AdminCategories"
+import AdminGallery from "../components/admin/AdminGallery"
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
@@ -16,7 +17,7 @@ const Admin = () => {
 	const router = useRouter()
 	const profile = useSelector((state) => state.session.profile)
 	const isAdmin = !profile.isEmpty && profile.isAdmin
-	const TABS = ['dashboard', 'products', 'categories', 'orders', 'inquiries']
+	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'inquiries']
 	const [tab, setTab] = useState(0)
 
 	useEffect(() => {
@@ -49,6 +50,7 @@ const Admin = () => {
 					<Tab>Dashboard</Tab>
 					<Tab>Products</Tab>
 					<Tab>Categories</Tab>
+					<Tab>Gallery</Tab>
 					<Tab>Orders</Tab>
 					<Tab>Inquiries</Tab>
 				</TabList>
@@ -61,6 +63,9 @@ const Admin = () => {
 					</TabPanel>
 					<TabPanel>
 						<AdminCategories />
+					</TabPanel>
+					<TabPanel>
+						<AdminGallery />
 					</TabPanel>
 					<TabPanel>
 						<ViewOrders />
