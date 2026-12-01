@@ -4,7 +4,8 @@ import { withUser } from '../../lib/auth'
 import { priceCart } from '../../lib/cart'
 import { CheckoutValidation } from '../../utils/validate'
 
-import { SHIPPING_FEE } from '../../utils/constants'
+import { getDelivery } from '../../lib/settings'
+import { deliveryFee } from '../../utils/delivery'
 import { CANCEL_REASONS, CUSTOMER_CANCELLABLE, makeOrderRef } from '../../utils/orderTracking'
 import { notifyNewOrder, notifyOrderCancelled } from '../../lib/notify'
 
@@ -42,6 +43,8 @@ export default withUser(async (req, res, user) => {
             color: cart.items[p.id].color
         }))
 
+        // The fee comes from the admin's current delivery settings, never from the browser.
+        const fee = deliveryFee(cart.totalPrice, await getDelivery(sql))
         const emptyCart = { totalItems: 0, totalPrice: 0, items: {} }
         // The order, its first tracking event and the emptied cart are saved together.
         // The reference is random; on the very unlikely clash with an existing one, try a new one.
@@ -50,8 +53,8 @@ export default withUser(async (req, res, user) => {
             try {
                 ;[orderRows] = await sql.transaction([
                     sql`WITH o AS (
-                            INSERT INTO orders (user_id, ref, total_price, fullname, email, phone, state, city, address, items)
-                            VALUES (${user.id}, ${makeOrderRef(crypto.randomBytes)}, ${cart.totalPrice + SHIPPING_FEE},
+                            INSERT INTO orders (user_id, ref, total_price, delivery_fee, fullname, email, phone, state, city, address, items)
+                            VALUES (${user.id}, ${makeOrderRef(crypto.randomBytes)}, ${cart.totalPrice + fee}, ${fee},
                                     ${fullname}, ${user.email}, ${phone}, ${state}, ${city}, ${address},
                                     ${JSON.stringify(items)}::jsonb)
                             RETURNING *

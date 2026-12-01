@@ -2,17 +2,22 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Box, Button, CloseButton, Flex, Text } from '@chakra-ui/react'
 import { Truck } from 'phosphor-react'
+import { deliveryPromo, useDelivery } from '../utils/delivery'
 
+// Announces free delivery for a few seconds, using the admin's delivery settings.
+// Shows nothing when every order pays the delivery fee.
 const FreeDeliveryNotice = () => {
     const [isVisible, setIsVisible] = useState(false)
+    const promo = deliveryPromo(useDelivery() || { fee: 1 })
 
     useEffect(() => {
+        if (!promo) return
         setIsVisible(true)
         const timeout = window.setTimeout(() => setIsVisible(false), 9000)
         return () => window.clearTimeout(timeout)
-    }, [])
+    }, [!!promo])
 
-    if (!isVisible) return null
+    if (!isVisible || !promo) return null
 
     return (
         <Box
@@ -49,10 +54,10 @@ const FreeDeliveryNotice = () => {
                         KA ELTON FURNITURE
                     </Text>
                     <Text as={'h2'} fontSize={'lg'} fontWeight={'bold'} lineHeight={'short'} mt={1}>
-                        Free Delivery
+                        {promo.title}
                     </Text>
                     <Text fontSize={'sm'} color={'whiteAlpha.800'} mt={1}>
-                        Enjoy free delivery on your furniture order.
+                        {promo.text}
                     </Text>
                 </Box>
                 <CloseButton

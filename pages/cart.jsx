@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProductsByIds } from '../utils/api'
-import { SHIPPING_FEE } from '../utils/constants'
+import { deliveryFee, feeLabel, useDelivery } from '../utils/delivery'
 import { describeSelection } from '../utils/productOptions'
 import { Minus, Plus, Trash } from 'phosphor-react'
 import { increaseQuantity, decreaseQuantity, deleteFromCart } from '../store/cartReducer'
@@ -201,6 +201,8 @@ const Cart = () => {
     const router = useRouter()
     const cart = useSelector((state) => state.session.profile.cart)
     const sessionLoaded = useSelector((state) => state.session.profile.isLoaded)
+    const delivery = useDelivery()
+    const fee = deliveryFee(cart?.totalPrice || 0, delivery)
     const [product, setProduct] = useState([])
 
     useEffect(() => {
@@ -363,14 +365,18 @@ const Cart = () => {
                                     fontWeight={'normal'}
                                     textColor={'black'}
                                     fontSize={'sm'}>
-                                    Shipping
+                                    Delivery
                                 </Text>
                                 <Text
                                     fontWeight={'normal'}
                                     textColor={'black'}>
-                                    {`₱${new Intl.NumberFormat().format(SHIPPING_FEE)}`}
+                                    {delivery ? feeLabel(fee) : '…'}
                                 </Text>
                             </Flex>
+                            {delivery?.freeOver && fee > 0 &&
+                                <Text fontSize={'xs'} color={'gray.600'} alignSelf={'start'} paddingBottom={2}>
+                                    Add {`₱${new Intl.NumberFormat().format(delivery.freeOver - (cart?.totalPrice || 0))}`} more for free delivery.
+                                </Text>}
                             <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'1px'} />
                             <Flex
                                 justifyContent={'space-between'}
@@ -386,7 +392,7 @@ const Cart = () => {
                                 <Text
                                     fontWeight={'medium'}
                                     textColor={'black'}>
-                                    {`₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + SHIPPING_FEE)}`}
+                                    {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
                                 </Text>
                             </Flex>
 

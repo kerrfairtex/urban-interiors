@@ -9,7 +9,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 
 import { fetchProductsByIds } from '../utils/api'
-import { SHIPPING_FEE } from '../utils/constants'
+import { deliveryFee, feeLabel, useDelivery } from '../utils/delivery'
 import { describeSelection } from '../utils/productOptions'
 import Meta from '../components/meta/Meta'
 import { addOrder } from '../store/orderReducer'
@@ -97,6 +97,8 @@ const Checkout = () => {
     const dispatch = useDispatch()
 
     const cart = useSelector((state) => state.session.profile.cart)
+    const delivery = useDelivery()
+    const fee = deliveryFee(cart?.totalPrice || 0, delivery)
     const [product, setProduct] = useState([])
     const [placing, setPlacing] = useState(false)
 
@@ -421,13 +423,13 @@ const Checkout = () => {
                             fontWeight={'normal'}
                             textColor={'black'}
                             fontSize={'sm'}>
-                            Shipping
+                            Delivery
                         </Text>
                         <Text
                             fontWeight={'normal'}
                             textColor={'black'}
                             fontSize={'sm'}>
-                            {`₱${new Intl.NumberFormat().format(SHIPPING_FEE)}`}
+                            {delivery ? feeLabel(fee) : '…'}
                         </Text>
                     </Flex>
                     <Divider orientation={'horizontal'} bgColor={'gray.200'} height={'.1px'} />
@@ -445,7 +447,7 @@ const Checkout = () => {
                         <Text
                             fontWeight={'medium'}
                             textColor={'black'}>
-                            {`₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + SHIPPING_FEE)}`}
+                            {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
                         </Text>
                     </Flex>
 

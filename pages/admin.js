@@ -3,6 +3,7 @@ import AdminProducts from "../components/admin/AdminProducts"
 import Dashboard from "../components/admin/Dashboard"
 import AdminCategories from "../components/admin/AdminCategories"
 import AdminGallery from "../components/admin/AdminGallery"
+import AdminSettings from "../components/admin/AdminSettings"
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
@@ -17,7 +18,7 @@ const Admin = () => {
 	const router = useRouter()
 	const profile = useSelector((state) => state.session.profile)
 	const isAdmin = !profile.isEmpty && profile.isAdmin
-	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'inquiries']
+	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'inquiries', 'settings']
 	const [tab, setTab] = useState(0)
 
 	useEffect(() => {
@@ -53,6 +54,7 @@ const Admin = () => {
 					<Tab>Gallery</Tab>
 					<Tab>Orders</Tab>
 					<Tab>Inquiries</Tab>
+					<Tab>Settings</Tab>
 				</TabList>
 				<TabPanels>
 					<TabPanel>
@@ -72,6 +74,9 @@ const Admin = () => {
 					</TabPanel>
 					<TabPanel>
 						<ViewInquiries />
+					</TabPanel>
+					<TabPanel>
+						<AdminSettings />
 					</TabPanel>
 				</TabPanels>
 			</Tabs>
