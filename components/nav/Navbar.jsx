@@ -389,6 +389,14 @@ const Navbar = ({ search }) => {
                                                 </h2>
                                                 <AccordionPanel pb={4}>
                                                     <VStack alignItems={'start'}>
+                                                        {auth.isAdmin &&
+                                                            <Link
+                                                                as={NextLink}
+                                                                href={'/admin'}
+                                                                fontWeight={'semibold'}
+                                                                color={'accent.text'}>
+                                                                Admin dashboard
+                                                            </Link>}
                                                         <Link
                                                             as={NextLink}
                                                             href={'/wishlist'}>
