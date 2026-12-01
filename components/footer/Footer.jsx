@@ -99,6 +99,20 @@ const Footer = () => {
                             Gallery
                         </Text>
                     </Link>
+                    <Link href={'/bulk-orders'}>
+                        <Text
+                            color={'white'}
+                            fontWeight={'normal'}
+                            fontSize={'sm'}
+                            transition={'all 0.4s ease 0s'}
+                            _hover={{
+                                color: 'gold.500',
+                                transition: 'all .4s',
+                                transform: 'translateX(6px)'
+                            }}>
+                            Bulk orders
+                        </Text>
+                    </Link>
                     <Link href={'/contact'}>
                         <Text
                             color={'white'}

@@ -88,6 +88,7 @@ const Dashboard = ({ onOpenTab }) => {
 
     const o = stats.orders.byStatus
     const iq = stats.inquiries.byStatus
+    const newBulk = stats.bulk?.byStatus?.['New'] || 0
     const openOrders = (o['Pending'] || 0) + (o['In progress'] || 0) + (o['In transit'] || 0)
     const monthName = new Date().toLocaleDateString('en-PH', { month: 'long' })
 
@@ -106,7 +107,9 @@ const Dashboard = ({ onOpenTab }) => {
                     note={`${openOrders} open order${openOrders === 1 ? '' : 's'} in total`}
                     highlight={(o['Pending'] || 0) > 0} onClick={() => onOpenTab('orders')} />
                 <Tile icon={<ChatCircleText size={16} />} label={'New inquiries'} value={iq['New'] || 0}
-                    note={'Not yet replied to'} highlight={(iq['New'] || 0) > 0} onClick={() => onOpenTab('inquiries')} />
+                    note={newBulk ? `Plus ${newBulk} new bulk quote request${newBulk === 1 ? '' : 's'}` : 'Not yet replied to'}
+                    highlight={(iq['New'] || 0) + newBulk > 0}
+                    onClick={() => onOpenTab(!(iq['New'] || 0) && newBulk ? 'bulk' : 'inquiries')} />
                 <Tile icon={<Package size={16} />} label={`Sales in ${monthName}`} value={peso(stats.orders.thisMonth.sales)}
                     note={`${stats.orders.thisMonth.orders} order${stats.orders.thisMonth.orders === 1 ? '' : 's'}, cancelled ones not counted`} />
                 <Tile icon={<Storefront size={16} />} label={'Products in shop'} value={stats.products.total - stats.products.hidden}

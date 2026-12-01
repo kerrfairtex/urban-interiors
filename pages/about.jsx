@@ -155,6 +155,9 @@ const About = () => (
                         mind. A photo or sketch helps.
                     </Text>
                     <Link href={'/contact'}><Button marginTop={5} variant={'outline'} textTransform={'none'}>Tell us your idea</Button></Link>
+                    <Text fontSize={'sm'} color={'gray.600'} marginTop={3}>
+                        Furnishing a resort, office or building? <Link href={'/bulk-orders'}><u>Get a bulk quote</u></Link>.
+                    </Text>
                 </Box>
                 <Box flex={1} borderWidth={1} rounded={'xl'} padding={{ base: 6, md: 8 }}>
                     <Icon as={MapPinLine} boxSize={8} color={'gold.600'} weight={'duotone'} />

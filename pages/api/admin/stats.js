@@ -9,7 +9,7 @@ export default withUser(async (req, res) => {
     if (req.method !== 'GET') return res.status(405).end()
     const sql = await db()
 
-    const [orderStatus, month, daily, inquiryStatus, products, topAsked, topOrdered, activity] = await Promise.all([
+    const [orderStatus, month, daily, inquiryStatus, products, topAsked, topOrdered, activity, bulkStatus] = await Promise.all([
         sql`SELECT status, count(*)::int AS count FROM orders GROUP BY status`,
         // Sales exclude cancelled orders and the delivery fee is included, as charged.
         sql`SELECT count(*)::int AS orders, COALESCE(sum(total_price), 0)::float AS sales
@@ -48,13 +48,15 @@ export default withUser(async (req, res) => {
             UNION ALL
             (SELECT 'inquiry', i.created_at, NULL, i.name, i.status, i.quoted_price::float, i.product_name
              FROM inquiries i ORDER BY i.created_at DESC LIMIT 10)
-            ORDER BY at DESC LIMIT 12`
+            ORDER BY at DESC LIMIT 12`,
+        sql`SELECT status, count(*)::int AS count FROM bulk_requests GROUP BY status`
     ])
 
     const counts = (rows) => Object.fromEntries(rows.map(r => [r.status, r.count]))
     return res.status(200).json({
         orders: { byStatus: counts(orderStatus), thisMonth: month[0] },
         inquiries: { byStatus: counts(inquiryStatus) },
+        bulk: { byStatus: counts(bulkStatus) },
         products: products[0],
         daily,
         topAsked,

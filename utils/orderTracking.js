@@ -25,11 +25,11 @@ export const CANCEL_REASONS = [
 // No 0/O, 1/I/L so the code is easy to read aloud and type.
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
 
-export const makeOrderRef = (randomBytes) => {
+export const makeOrderRef = (randomBytes, prefix = 'KE') => {
     const bytes = randomBytes(8)
     let out = ''
     for (const b of bytes) out += ALPHABET[b % ALPHABET.length]
-    return `KE-${out}`
+    return `${prefix}-${out}`
 }
 
 // Accepts "ke 7f3k9qx2", "7F3K9QX2", "#KE-7F3K9QX2" and returns "KE-7F3K9QX2".

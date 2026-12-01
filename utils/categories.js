@@ -25,7 +25,7 @@ export const DEFAULT_CATEGORIES = [
 // Site pages that live at the top level, which a category slug must not take over.
 export const RESERVED_SLUGS = [
     'admin', 'api', 'cart', 'checkout', 'login', 'logout', 'orders', 'products', 'signup', 'success',
-    'wishlist', 'track-order', 'search', 'about', 'contact', 'gallery', 'blog', 'account', 'static',
+    'wishlist', 'track-order', 'search', 'about', 'contact', 'gallery', 'bulk-orders', 'blog', 'account', 'static',
     'favicon.ico', 'robots.txt', 'sitemap.xml', '404', '500'
 ]
 

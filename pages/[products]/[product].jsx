@@ -513,6 +513,13 @@ const ProductDetail =
                                     onClick={() => (hasNotAuth ? router.push('/signup') : addToWishlist(pid, wishlist))}>
                                     {wishlist?.includes(pid) ? 'In your wishlist' : 'Add to wishlist'}
                                 </Button>
+
+                                <Text fontSize={'sm'} color={'gray.600'} textAlign={'center'}>
+                                    Need 10 or more for a business?{' '}
+                                    <Link href={`/bulk-orders?product=${pid}`}>
+                                        <Text as={'span'} color={'gold.600'} textDecoration={'underline'}>Request a bulk quote</Text>
+                                    </Link>
+                                </Text>
                             </VStack>
                         </VStack>
 
