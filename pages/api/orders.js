@@ -6,7 +6,7 @@ import { CheckoutValidation } from '../../utils/validate'
 
 import { SHIPPING_FEE } from '../../utils/constants'
 import { CANCEL_REASONS, CUSTOMER_CANCELLABLE, makeOrderRef } from '../../utils/orderTracking'
-import { notifyOrderCancelled } from '../../lib/notify'
+import { notifyNewOrder, notifyOrderCancelled } from '../../lib/notify'
 
 export default withUser(async (req, res, user) => {
     const sql = await db()
@@ -68,6 +68,14 @@ export default withUser(async (req, res, user) => {
             }
         }
         const [order] = await withEvents(sql, orderRows)
+
+        // Email the owner. The order is already saved, so a failed email never fails it.
+        const host = req.headers['x-forwarded-host'] || req.headers.host
+        try {
+            await notifyNewOrder({ order: toOrder(order), siteUrl: host ? `https://${host}` : '' })
+        } catch (e) {
+            console.error('New order email failed:', e.message)
+        }
         return res.status(201).json({ order: toOrder(order), cart: emptyCart })
     }
 
