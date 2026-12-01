@@ -8,21 +8,15 @@ import Meta from '../components/meta/Meta'
 import { normalizeOrderRef } from '../utils/orderTracking'
 
 import success from '../public/success.png'
+import { useRequireLogin } from '../utils/useRequireLogin'
 
 const SuccessPage = () => {
 
     const router = useRouter()
-    const hasNotAuth = useSelector((state) => state.session.auth.isEmpty)
+    const signedIn = useRequireLogin()
     const ref = typeof router.query.ref === 'string' ? normalizeOrderRef(router.query.ref) : ''
 
-    useEffect(() => {
-        if (hasNotAuth) {
-            router.replace('/signup')
-            return
-        }
-    }, [hasNotAuth])
-
-    if (hasNotAuth) return null // don't render any UI since auth state has not been verified
+    if (!signedIn) return null // wait until we know who is signed in
 
     return (
         <VStack

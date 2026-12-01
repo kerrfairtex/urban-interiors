@@ -12,6 +12,7 @@ import emptyFav from '../public/empty_fav.png'
 import { deleteFromWishlist } from '../store/wishlistReducer'
 import Meta from '../components/meta/Meta';
 import { priceLabel } from '../utils/productOptions'
+import { useRequireLogin } from '../utils/useRequireLogin'
 
 const WishlistItem = ({ item, onDelete }) => {
 
@@ -140,18 +141,15 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
     const router = useRouter()
     const wishlist = useSelector((state) => state.session.profile.wishlist)
     const cart = useSelector((state) => state.session.profile.cart)
-    const hasNotAuth = useSelector((state) => state.session.auth.isEmpty)
+    const signedIn = useRequireLogin()
     const [product, setProduct] = useState([])
 
     useEffect(() => {
-        if (hasNotAuth) {
-            router.replace('/signup')
-            return
-        }
+        if (!signedIn) return
         fetchProductsByIds(wishlist ? wishlist : [])
             .then(products => setProduct(products))
             .catch(() => setProduct([]))
-    }, [hasNotAuth])
+    }, [signedIn])
 
     function deleteItem(id) {
         deleteFromWishlist(id, wishlist)
@@ -159,7 +157,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
         setProduct(newList)
     }
 
-    if (hasNotAuth) return null // don't render any UI since auth state has not been verified
+    if (!signedIn) return null // wait until we know who is signed in
 
     return (
         <>

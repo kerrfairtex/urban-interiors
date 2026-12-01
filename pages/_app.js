@@ -13,7 +13,6 @@ import '../styles/globals.css'
 import { theme } from '../styles/theme'
 import { persistor, store } from '../store/store'
 import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
 import { Router } from 'next/router'
 import Head from 'next/head'
 import NProgress from 'nprogress'
@@ -46,11 +45,9 @@ function MyApp({ Component, pageProps }) {
       </Head>
       <Provider store={store}>
         <ChakraProvider theme={theme}>
-          <PersistGate loading={null} persistor={persistor}>
-            <Layout>
-              <Component {...pageProps} />
-            </Layout>
-          </PersistGate>
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
         </ChakraProvider>
       </Provider>
     </>

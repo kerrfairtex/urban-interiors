@@ -260,7 +260,7 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
 }
 
 const ProductDetail =
-    ({ getProduct, addToCart, increaseItemQuantity, decreaseItemQuantity, addToWishlist }) => {
+    ({ getProduct, addToCart, increaseItemQuantity, decreaseItemQuantity, addToWishlist, initialProduct }) => {
         const router = useRouter()
         const categories = useCategories()
         const categoryTitle = (slug) => titleFor(categories, slug)
@@ -283,7 +283,10 @@ const ProductDetail =
             if (pid) getProduct(pid)
         }, [pid])
 
-        const product = !isLoading && data && data.pid === pid ? data : null
+        // The server sends the product with the page (for search engines and a fast first view);
+        // the store's copy takes over once loaded.
+        const product = (!isLoading && data && data.pid === pid ? data : null) ||
+            (initialProduct && initialProduct.pid === pid ? initialProduct : null)
 
         // Start from what's already in the cart, otherwise the first choice of each option.
         useEffect(() => {
@@ -593,6 +596,7 @@ export const getServerSideProps = async ({ params, req }) => {
         const url = `${site}/${params.products}/${params.product}`
         return {
             props: {
+                initialProduct: JSON.parse(JSON.stringify(product)),
                 jsonLd: productJsonLd(product, {
                     site, url, categoryTitle: (await sql`SELECT title FROM categories WHERE slug = ${product.category}`)[0]?.title
                 }),

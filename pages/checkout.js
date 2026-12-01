@@ -13,6 +13,7 @@ import { SHIPPING_FEE } from '../utils/constants'
 import { describeSelection } from '../utils/productOptions'
 import Meta from '../components/meta/Meta'
 import { addOrder } from '../store/orderReducer'
+import { useRequireLogin } from '../utils/useRequireLogin'
 
 const CartItem = ({ item }) => {
 
@@ -81,7 +82,7 @@ const Checkout = () => {
     const uid = useSelector((state) => state.session.auth.uid)
     const fullname = useSelector((state) => state.session.profile.displayName)
     const email = useSelector((state) => state.session.profile.email)
-    const hasNotAuth = useSelector((state) => state.session.auth.isEmpty)
+    const signedIn = useRequireLogin()
 
     const [userData, setUserData] = useState({
         uid,
@@ -104,12 +105,13 @@ const Checkout = () => {
         setUserData(data => ({ ...data, [name]: value }))
     }
 
+    // The session may arrive after the first render; fill in the name and email then.
     useEffect(() => {
-        if (hasNotAuth) {
-            router.replace('/signup')
-            return
-        }
+        if (uid) setUserData(data => ({ ...data, uid, email: data.email || email, fullname: data.fullname || fullname }))
+    }, [uid])
 
+    useEffect(() => {
+        if (!signedIn) return
         const items = cart ? cart.items : {}
         fetchProductsByIds(Object.keys(items))
             .then(products => setProduct(products
@@ -123,7 +125,7 @@ const Checkout = () => {
                     colorValue: items[p.pid].color?.value
                 }))))
             .catch(() => setProduct([]))
-    }, [cart])
+    }, [cart, signedIn])
 
     // No online payment: the order is recorded as Pending and the store follows up with the customer.
     const placeOrder = async () => {
@@ -133,7 +135,7 @@ const Checkout = () => {
         if (order) router.push(`/success?ref=${encodeURIComponent(order.ref)}`)
     }
 
-    if (hasNotAuth) return null // don't render any UI since auth state has not been verified
+    if (!signedIn) return null // wait until we know who is signed in
 
     return (
         <Flex

@@ -10,6 +10,7 @@ import { useRouter } from 'next/router'
 import Meta from '../components/meta/Meta'
 import { describeSelection } from '../utils/productOptions'
 import OrderTimeline from '../components/order/OrderTimeline'
+import { useRequireLogin } from '../utils/useRequireLogin'
 
 const InfoText = ({ subtitle, info, color }) => {
     return (
@@ -256,16 +257,13 @@ const Orders = ({ getOrders }) => {
     const router = useRouter()
     const { isLoading, isFetching, isLoaded, error, data }
         = useSelector((state) => state.order)
-    const hasNotAuth = useSelector((state) => state.session.auth.isEmpty)
+    const signedIn = useRequireLogin()
 
     useEffect(() => {
-        if (hasNotAuth) {
-            router.replace('/signup')
-            return
-        }
+        if (signedIn) getOrders()
+    }, [signedIn])
 
-        getOrders()
-    }, [])
+    if (!signedIn) return null // wait until we know who is signed in
 
     if (isLoaded && data?.length === 0)
         return (

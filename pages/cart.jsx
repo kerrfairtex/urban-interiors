@@ -1,4 +1,4 @@
-import { Box, Button, Circle, Divider, Flex, HStack, IconButton, Stack, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Circle, Divider, Flex, HStack, IconButton, Spinner, Stack, Text, VStack } from '@chakra-ui/react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -200,6 +200,7 @@ const Cart = () => {
 
     const router = useRouter()
     const cart = useSelector((state) => state.session.profile.cart)
+    const sessionLoaded = useSelector((state) => state.session.profile.isLoaded)
     const [product, setProduct] = useState([])
 
     useEffect(() => {
@@ -213,6 +214,9 @@ const Cart = () => {
         const newList = product.filter((item) => item.pid !== id)
         setProduct(newList)
     }
+
+    // The saved cart is restored in the browser; don't flash "empty" before that.
+    if (!sessionLoaded) return <VStack width={'full'} height={'60vh'} justifyContent={'center'}><Spinner /></VStack>
 
     return (
         <>
