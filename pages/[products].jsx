@@ -238,7 +238,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const router = useRouter()
     const categories = useCategories()
     const categoryTitle = (slug) => titleFor(categories, slug)
-    const path = router.asPath.replace('/', '')
+    const path = String(router.query.products || '')
 
     const { isOpen, onOpen, onClose } = useDisclosure()
     const buttonDrawerRef = useRef()
@@ -424,6 +424,20 @@ export const matchDispatchToProps = dispatch => {
         getProductsByPrice: (cat, minPrice, maxPrice, lastVisible) =>
             dispatch(getProductsByPrice(cat, minPrice, maxPrice, lastVisible))
     }
+}
+
+// Unknown addresses (typos, removed pages, old links) get a real "Page not found"
+// instead of an empty category page. On a database error, fall back to the page.
+export const getServerSideProps = async ({ params }) => {
+    try {
+        const { db } = await import('../lib/db')
+        const sql = await db()
+        const rows = await sql`SELECT 1 FROM categories WHERE slug = ${String(params.products)} AND NOT hidden`
+        if (!rows.length) return { notFound: true }
+    } catch (e) {
+        console.error(e)
+    }
+    return { props: {} }
 }
 
 export default connect(null, matchDispatchToProps)(Products)

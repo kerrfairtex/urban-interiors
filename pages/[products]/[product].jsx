@@ -592,11 +592,14 @@ const productJsonLd = (product, { site, url, categoryTitle }) => {
 export const getServerSideProps = async ({ params, req }) => {
     try {
         const { db, isUuid, toProduct } = await import('../../lib/db')
-        if (!isUuid(params.product)) return { props: {} }
+        if (!isUuid(params.product)) return { notFound: true }
         const sql = await db()
         const rows = await sql`SELECT * FROM products WHERE id = ${params.product} AND NOT hidden`
-        if (!rows.length) return { props: {} }
+        if (!rows.length) return { notFound: true }
         const product = toProduct(rows[0])
+        // Same product under the wrong category (old link, or category changed): send to the right address.
+        if (product.category && product.category !== params.products)
+            return { redirect: { destination: `/${encodeURIComponent(product.category)}/${params.product}`, permanent: true } }
         const host = req.headers['x-forwarded-host'] || req.headers.host
         const site = `https://${host}`
         const image = (product.images || [])[0] || ''
