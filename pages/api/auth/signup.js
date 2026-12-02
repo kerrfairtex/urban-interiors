@@ -22,6 +22,6 @@ export default withErrors(async (req, res) => {
         INSERT INTO users (fullname, email, password_hash, is_admin)
         VALUES (${fullname}, ${email}, ${await hashPassword(password)}, FALSE)
         RETURNING *`
-    await setSession(res, rows[0].id)
+    await setSession(res, rows[0])
     return res.status(201).json({ profile: toProfile(rows[0]) })
 })

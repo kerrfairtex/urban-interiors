@@ -20,15 +20,22 @@ const ConfirmWithPassword = ({ action, onClose, onDone }) => {
     const [form, setForm] = useState({ fullname: '', email: '', password: '' })
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState('')
+    const [link, setLink] = useState('')
     const creating = action?.type === 'create'
+    const resetting = action?.type === 'reset'
 
-    useEffect(() => { setPassword(''); setError(''); setForm({ fullname: '', email: '', password: '' }) }, [action])
+    useEffect(() => { setPassword(''); setError(''); setLink(''); setForm({ fullname: '', email: '', password: '' }) }, [action])
 
     const submit = async (e) => {
         e.preventDefault()
         setSaving(true)
         setError('')
         try {
+            if (resetting) {
+                const r = await api('/api/admin/customers', { method: 'POST', body: { action: 'resetLink', id: action.customer.id, currentPassword: password } })
+                setLink(r.link)
+                return
+            }
             const { customers } = creating
                 ? await api('/api/admin/customers', { method: 'POST', body: { ...form, currentPassword: password } })
                 : await api('/api/admin/customers', { method: 'PATCH', body: { id: action.customer.id, isAdmin: action.makeAdmin, currentPassword: password } })
@@ -42,7 +49,35 @@ const ConfirmWithPassword = ({ action, onClose, onDone }) => {
         }
     }
 
-    const title = creating ? 'Add a staff account' : action?.makeAdmin ? 'Make this person an admin?' : 'Remove admin access?'
+    if (link) {
+        return (
+            <Modal isOpen onClose={onClose} size={'md'}>
+                <ModalOverlay />
+                <ModalContent marginX={4}>
+                    <ModalHeader fontSize={'lg'}>Reset link for {action.customer.fullname}</ModalHeader>
+                    <ModalCloseButton />
+                    <ModalBody>
+                        <VStack alignItems={'stretch'} spacing={3}>
+                            <Text fontSize={'sm'}>
+                                Send this link to {action.customer.fullname} (Messenger, SMS or email). It lets them choose a new
+                                password, works once, and expires in 1 hour. Don’t share it with anyone else.
+                            </Text>
+                            <Input size={'sm'} value={link} isReadOnly onFocus={e => e.target.select()} fontFamily={'mono'} fontSize={'xs'} />
+                        </VStack>
+                    </ModalBody>
+                    <ModalFooter gap={2}>
+                        <Button variant={'ghost'} textTransform={'none'} onClick={onClose}>Done</Button>
+                        <Button textTransform={'none'} onClick={() => navigator.clipboard?.writeText(link)
+                            .then(() => toast.info('Link copied'), () => toast.error('Copy failed. Select the link and copy it.'))}>
+                            Copy link
+                        </Button>
+                    </ModalFooter>
+                </ModalContent>
+            </Modal>
+        )
+    }
+
+    const title = resetting ? 'Make a password reset link?' : creating ? 'Add a staff account' : action?.makeAdmin ? 'Make this person an admin?' : 'Remove admin access?'
 
     return (
         <Modal isOpen={!!action} onClose={onClose} size={'md'}>
@@ -72,6 +107,12 @@ const ConfirmWithPassword = ({ action, onClose, onDone }) => {
                                     <FormHelperText fontSize={'xs'}>At least 8 characters.</FormHelperText>
                                 </FormControl>
                             </>
+                            : resetting
+                            ? <Text fontSize={'sm'}>
+                                For when <b>{action.customer.fullname}</b> ({action.customer.email}) can’t sign in and the reset
+                                email doesn’t reach them. You’ll get a one-time link to send them yourself. Their current
+                                password keeps working until they use it.
+                            </Text>
                             : <Text fontSize={'sm'}>
                                 <b>{action?.customer.fullname}</b> ({action?.customer.email})
                                 {action?.makeAdmin
@@ -89,7 +130,7 @@ const ConfirmWithPassword = ({ action, onClose, onDone }) => {
                     <Button variant={'ghost'} textTransform={'none'} onClick={onClose}>Cancel</Button>
                     <Button type={'submit'} isLoading={saving} isDisabled={!password} textTransform={'none'}
                         colorScheme={action?.type === 'role' && !action.makeAdmin ? 'red' : undefined}>
-                        {creating ? 'Create staff account' : action?.makeAdmin ? 'Make admin' : 'Remove admin access'}
+                        {resetting ? 'Make link' : creating ? 'Create staff account' : action?.makeAdmin ? 'Make admin' : 'Remove admin access'}
                     </Button>
                 </ModalFooter>
             </ModalContent>
@@ -183,10 +224,16 @@ const AdminCustomers = () => {
                             </Text>
                         </Box>
                         {c.id !== me &&
-                            <Button size={'xs'} variant={'outline'} textTransform={'none'} colorScheme={c.isAdmin ? 'red' : undefined}
-                                onClick={() => setAction({ type: 'role', customer: c, makeAdmin: !c.isAdmin })}>
-                                {c.isAdmin ? 'Remove admin' : 'Make admin'}
-                            </Button>}
+                            <Flex gap={1} flexDirection={{ base: 'row', md: 'column' }} alignItems={'stretch'}>
+                                <Button size={'xs'} variant={'outline'} textTransform={'none'} colorScheme={c.isAdmin ? 'red' : undefined}
+                                    onClick={() => setAction({ type: 'role', customer: c, makeAdmin: !c.isAdmin })}>
+                                    {c.isAdmin ? 'Remove admin' : 'Make admin'}
+                                </Button>
+                                <Button size={'xs'} variant={'ghost'} textTransform={'none'}
+                                    onClick={() => setAction({ type: 'reset', customer: c })}>
+                                    Password reset link
+                                </Button>
+                            </Flex>}
                     </HStack>
                 </Flex>
             ))}

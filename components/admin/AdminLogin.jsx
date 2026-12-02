@@ -3,7 +3,7 @@
 // never created or granted by the website (see pages/api/auth/signup.js).
 import {
     Alert, AlertIcon, Button, Flex, FormControl, FormErrorMessage, FormLabel, IconButton, Input, InputGroup,
-    InputRightElement, Text, VStack
+    InputRightElement, Link, Text, VStack
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { Eye, EyeClosed, LockKey } from 'phosphor-react'
@@ -105,6 +105,10 @@ const AdminLogin = () => {
                 </FormControl>
                 <Button type={'submit'} isLoading={loading} textTransform={'none'}>Sign in</Button>
             </VStack>
+            <Link as={NextLink} href={`/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ''}`}
+                fontSize={'sm'} color={'accent.text'} textAlign={'center'}>
+                Forgot password?
+            </Link>
         </Card>
     )
 }

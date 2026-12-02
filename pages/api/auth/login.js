@@ -11,6 +11,6 @@ export default withErrors(async (req, res) => {
     if (!rows.length || !(await verifyPassword(password, rows[0].password_hash)))
         return res.status(401).json({ error: 'Incorrect email or password.' })
 
-    await setSession(res, rows[0].id)
+    await setSession(res, rows[0])
     return res.status(200).json({ profile: toProfile(rows[0]) })
 })

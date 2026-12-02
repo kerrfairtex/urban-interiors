@@ -2,11 +2,14 @@
 //   GET                                   -> { customers }
 //   POST  { fullname, email, password, currentPassword }      -> create a staff account
 //   PATCH { id, isAdmin, currentPassword }                    -> give or take away admin access
+//   POST  { action: 'resetLink', id, currentPassword }         -> a one-time "set a new password"
+//         link to send the customer yourself (Messenger, SMS), for when email doesn't reach them
 // Changing who is an admin always needs the signed-in admin's own password, an admin
 // can't remove their own access, and the last admin can never be removed.
 import { db, isUuid } from '../../../lib/db'
 import { hashPassword, verifyPassword, withUser } from '../../../lib/auth'
 import { SignupValidation } from '../../../utils/validate'
+import { RESET_TTL_MINUTES, createResetLink } from '../../../lib/passwordReset'
 
 const list = (sql) => sql`
     SELECT u.id, u.fullname, u.email, u.is_admin AS "isAdmin", u.created_at AS "createdAt",
@@ -35,6 +38,15 @@ export default withUser(async (req, res, me) => {
     const b = req.body || {}
 
     if (req.method === 'GET') return res.status(200).json({ customers: await list(sql), me: me.id })
+
+    if (req.method === 'POST' && b.action === 'resetLink') {
+        if (!isUuid(b.id)) return res.status(400).json({ error: 'Invalid request' })
+        if (!(await checkPassword(me, b.currentPassword)))
+            return res.status(403).json({ error: 'Your password is incorrect.' })
+        const rows = await sql`SELECT id FROM users WHERE id = ${b.id}`
+        if (!rows.length) return res.status(404).json({ error: 'Account not found' })
+        return res.status(200).json({ link: await createResetLink(sql, req, b.id), minutes: RESET_TTL_MINUTES })
+    }
 
     if (req.method === 'POST') {
         const fullname = String(b.fullname || '').trim()

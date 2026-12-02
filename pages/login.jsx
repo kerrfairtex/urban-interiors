@@ -205,6 +205,17 @@ const Login = () => {
                                 {errors.password}
                             </Text>
                         }
+                        <Text
+                            as={'button'}
+                            type={'button'}
+                            alignSelf={'flex-end'}
+                            marginTop={2}
+                            fontSize={'xs'}
+                            fontWeight={'medium'}
+                            color={'accent.text'}
+                            onClick={() => router.push(`/forgot-password${userData.email.trim() ? `?email=${encodeURIComponent(userData.email.trim())}` : ''}`)}>
+                            Forgot password?
+                        </Text>
                     </VStack>
 
                     <Button
