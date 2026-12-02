@@ -14,6 +14,11 @@ const checkCategory = async (sql, slug) => {
     return rows.length ? { value: String(slug) } : { error: 'Choose a category from the list' }
 }
 
+// The home page shows the newest photos ("Recent work"): rebuild it after a change.
+const refreshHome = async (res) => {
+    try { await res.revalidate('/') } catch (e) { console.error('Revalidate / failed:', e.message) }
+}
+
 // Admin: gallery photos - add (uploaded to Blob first), edit caption and category,
 // reorder and remove.
 export default withUser(async (req, res) => {
@@ -33,6 +38,7 @@ export default withUser(async (req, res) => {
         await sql.transaction(photos.map((p, i) => sql`
             INSERT INTO gallery_photos (url, caption, category, position)
             VALUES (${p.url}, ${cleanCaption(p.caption)}, ${cat.value}, ${first - photos.length + i})`))
+        await refreshHome(res)
         return res.status(201).json({ photos: await list(sql) })
     }
 
@@ -61,11 +67,13 @@ export default withUser(async (req, res) => {
             category = cat.value
         }
         await sql`UPDATE gallery_photos SET caption = ${caption}, category = ${category} WHERE id = ${b.id}`
+        await refreshHome(res)
         return res.status(200).json({ photos: await list(sql) })
     }
 
     if (req.method === 'DELETE') {
         await sql`DELETE FROM gallery_photos WHERE id = ${b.id}`
+        await refreshHome(res)
         return res.status(200).json({ photos: await list(sql) })
     }
 

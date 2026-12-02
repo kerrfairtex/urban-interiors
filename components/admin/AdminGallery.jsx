@@ -106,7 +106,7 @@ const AdminGallery = () => {
                         onChange={e => { addPhotos(e.target.files); e.target.value = '' }} />
                 </Stack>
                 <Text fontSize={'xs'} color={'text.secondary'} marginTop={2}>
-                    Pick the category first; new photos go at the start of the gallery. Up to 30 at a time.
+                    Pick the category first; new photos go at the start of the gallery. Up to 30 at a time. The 8 newest also show on the home page under “Recent work”.
                 </Text>
             </Box>
 
