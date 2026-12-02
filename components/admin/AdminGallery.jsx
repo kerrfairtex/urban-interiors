@@ -1,8 +1,9 @@
 // Admin "Gallery" tab: photos of finished work and the workshop shown on /gallery.
-// Add photos, write captions, tag them with a category, reorder and remove.
+// Add photos, write captions, tag them with a category, choose which rotate in the
+// home page banner, reorder and remove.
 import {
     AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
-    Box, Button, Flex, HStack, IconButton, Image, Input, Select, SimpleGrid, Spinner, Stack, Text, Tooltip, VStack
+    Badge, Box, Button, Checkbox, Flex, HStack, IconButton, Image, Input, Select, SimpleGrid, Spinner, Stack, Switch, Text, Tooltip, VStack
 } from '@chakra-ui/react'
 import { ArrowLeft, ArrowRight, Plus, PushPin, Trash } from 'phosphor-react'
 import { useEffect, useRef, useState } from 'react'
@@ -19,6 +20,7 @@ const AdminGallery = () => {
     const [error, setError] = useState('')
     const [busy, setBusy] = useState(null)
     const [uploadCategory, setUploadCategory] = useState('')
+    const [uploadInHero, setUploadInHero] = useState(true)
     const [uploading, setUploading] = useState('')
     const [captions, setCaptions] = useState({})
     const [removing, setRemoving] = useState(null)
@@ -63,7 +65,7 @@ const AdminGallery = () => {
         }
         setUploading('')
         if (uploaded.length) {
-            await run('new', 'POST', { photos: uploaded, category: uploadCategory || null },
+            await run('new', 'POST', { photos: uploaded, category: uploadCategory || null, inHero: uploadInHero },
                 `${uploaded.length} photo${uploaded.length === 1 ? '' : 's'} added. Add a caption to each.`)
         }
     }
@@ -105,14 +107,24 @@ const AdminGallery = () => {
                     <Input ref={fileInput} type={'file'} multiple accept={'image/png, image/jpeg, image/webp'} display={'none'}
                         onChange={e => { addPhotos(e.target.files); e.target.value = '' }} />
                 </Stack>
+                <Checkbox size={'sm'} marginTop={3} isChecked={uploadInHero} onChange={e => setUploadInHero(e.target.checked)}>
+                    Also show the new photos in the home page banner
+                </Checkbox>
                 <Text fontSize={'xs'} color={'text.secondary'} marginTop={2}>
-                    Pick the category first; new photos go at the start of the gallery. Up to 30 at a time. The 8 newest also show on the home page under “Recent work”.
+                    Pick the category first; new photos go at the start of the gallery. Up to 30 at a time.
+                    The 8 newest also show on the home page under “Recent work”.
                 </Text>
             </Box>
 
             <Text fontSize={'sm'} color={'text.secondary'}>
                 {photos.length} photo{photos.length === 1 ? '' : 's'} on <a href={'/gallery'} target={'_blank'} rel={'noreferrer'}><u>/gallery</u></a>,
                 in this order. Captions are what visitors and Google read, so describe the piece.
+                {' '}{(() => {
+                    const n = photos.filter(p => p.inHero).length
+                    return n
+                        ? `${n} rotate in the home page banner${n > 30 ? ' (the first 30 are used)' : ''}, in the same order.`
+                        : 'None are switched on for the home page banner, so it shows the original workshop photos.'
+                })()}
             </Text>
 
             <SimpleGrid columns={{ base: 1, sm: 2, lg: 3, xl: 4 }} spacing={4}>
@@ -121,6 +133,7 @@ const AdminGallery = () => {
                         opacity={busy === p.id ? 0.6 : 1}>
                         <Box position={'relative'} rounded={'md'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: '4 / 3' }}>
                             <Image src={p.url} alt={p.caption} width={'100%'} height={'100%'} objectFit={'cover'} />
+                            {p.inHero && <Badge position={'absolute'} top={2} left={2} colorScheme={'yellow'} variant={'solid'} fontSize={'2xs'}>Banner</Badge>}
                         </Box>
                         <Input size={'sm'} placeholder={'Caption, e.g. Narra bed frame with slatted headboard'} maxLength={200}
                             aria-label={'Caption'} value={captions[p.id] ?? p.caption}
@@ -131,6 +144,12 @@ const AdminGallery = () => {
                             onChange={e => run(p.id, 'PATCH', { id: p.id, category: e.target.value || null })}>
                             {categoryOptions}
                         </Select>
+                        <Flex as={'label'} alignItems={'center'} justifyContent={'space-between'} fontSize={'sm'} cursor={'pointer'} paddingX={1}>
+                            Show in home banner
+                            <Switch size={'sm'} colorScheme={'yellow'} isChecked={!!p.inHero} isDisabled={!!busy}
+                                onChange={e => run(p.id, 'PATCH', { id: p.id, inHero: e.target.checked },
+                                    e.target.checked ? 'Added to the home page banner' : 'Removed from the home page banner')} />
+                        </Flex>
                         <HStack justifyContent={'space-between'}>
                             <HStack spacing={1}>
                                 <Tooltip label={'Move earlier'}>

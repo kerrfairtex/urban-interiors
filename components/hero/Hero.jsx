@@ -30,7 +30,9 @@ import kaElton23 from "../../public/ka-elton/ka-elton-23.jpg";
 import kaElton24 from "../../public/ka-elton/ka-elton-24.jpg";
 import kaElton25 from "../../public/ka-elton/ka-elton-25.jpg";
 
-const heroPhotos = [
+// Built-in photos: shown when no gallery photo is switched on for the banner, and used
+// for their blur placeholders when the gallery points at the same files.
+const BUILT_IN = [
     { src: kaElton01, alt: "Solid wood panelled door standing in the Ka Elton workshop" },
     { src: kaElton02, alt: "Curved wooden bedside cabinet with open shelves" },
     { src: kaElton03, alt: "Wooden bedside cabinets and shelving units awaiting finishing" },
@@ -56,6 +58,22 @@ const heroPhotos = [
     { src: kaElton24, alt: "Finished wooden bed frames lined up outside the workshop" },
     { src: kaElton25, alt: "Boy sitting on a newly built wooden bed frame in the workshop yard" },
 ];
+// "/ka-elton/ka-elton-01.jpg" (the gallery's URL) -> the built-in import of that file.
+const builtInByUrl = Object.fromEntries(BUILT_IN.map(p => {
+    const n = (p.src.src.match(/ka-elton-(\d+)/) || [])[1]
+    return [`/ka-elton/ka-elton-${n}.jpg`, p]
+}))
+
+// Gallery photos ({ url, caption }) from the home page props -> slides.
+const toSlides = (photos) => {
+    if (!photos?.length) return BUILT_IN
+    return photos.map(({ url, caption }) => {
+        const local = builtInByUrl[url]
+        return local
+            ? { src: local.src, alt: caption || local.alt, blur: true }
+            : { src: url, alt: caption || 'Furniture made in the Ka Elton workshop', blur: false }
+    })
+}
 
 const SLIDE_INTERVAL_MS = 5000;
 const SWIPE_THRESHOLD_PX = 40;
@@ -74,9 +92,12 @@ const arrowButtonProps = {
     _active: { background: "blackAlpha.800" },
 };
 
-const HeroSlideshow = () => {
+const HeroSlideshow = ({ photos }) => {
+    const heroPhotos = toSlides(photos);
     const prefersReducedMotion = useReducedMotion();
-    const [current, setCurrent] = useState(0);
+    const [currentRaw, setCurrent] = useState(0);
+    // The photo list can change (admin edits) while the page is open: stay in range.
+    const current = currentRaw % heroPhotos.length;
     // Rotation pauses while a mouse hovers or keyboard focus is inside.
     const [isHovered, setIsHovered] = useState(false);
     const [hasFocus, setHasFocus] = useState(false);
@@ -93,15 +114,15 @@ const HeroSlideshow = () => {
         if (!isRotating) return undefined;
 
         const timer = window.setTimeout(
-            () => setCurrent((index) => (index + 1) % heroPhotos.length),
+            () => setCurrent((current + 1) % heroPhotos.length),
             SLIDE_INTERVAL_MS
         );
         return () => window.clearTimeout(timer);
-    }, [isRotating, current]);
+    }, [isRotating, current, heroPhotos.length]);
 
     const total = heroPhotos.length;
-    const showPrevious = () => setCurrent((index) => (index - 1 + total) % total);
-    const showNext = () => setCurrent((index) => (index + 1) % total);
+    const showPrevious = () => setCurrent((current - 1 + total) % total);
+    const showNext = () => setCurrent((current + 1) % total);
 
     return (
         <Box
@@ -145,7 +166,7 @@ const HeroSlideshow = () => {
         >
             {heroPhotos.map((photo, index) => (
                 <Box
-                    key={photo.alt}
+                    key={`${index}-${typeof photo.src === "string" ? photo.src : photo.src.src}`}
                     as={motion.div}
                     position="absolute"
                     inset={0}
@@ -163,7 +184,7 @@ const HeroSlideshow = () => {
                         fill
                         sizes="(max-width: 768px) 360px, (max-width: 992px) 420px, 480px"
                         style={{ objectFit: "cover" }}
-                        placeholder="blur"
+                        placeholder={photo.blur === false ? "empty" : "blur"}
                         priority={index === 0}
                     />
                 </Box>
@@ -242,7 +263,7 @@ const fadeInVariant = {
     },
 };
 
-const Hero = () => {
+const Hero = ({ photos }) => {
     const { home } = useContent();
     return (
         <Flex
@@ -304,7 +325,7 @@ const Hero = () => {
                 initial="fromRight"
                 animate="toLeft"
             >
-                <HeroSlideshow />
+                <HeroSlideshow photos={photos} />
             </Flex>
         </Flex>
     );

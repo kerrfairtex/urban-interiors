@@ -4,7 +4,7 @@ import { withUser } from '../../../lib/auth'
 const isBlobImage = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u)
 const cleanCaption = (t) => String(t ?? '').trim().replace(/\s+/g, ' ').slice(0, 200)
 
-const list = (sql) => sql`SELECT id, url, caption, category, position, created_at AS "createdAt"
+const list = (sql) => sql`SELECT id, url, caption, category, position, in_hero AS "inHero", created_at AS "createdAt"
     FROM gallery_photos ORDER BY position, created_at`
 
 // A category slug that exists, or null for workshop photos.
@@ -14,7 +14,7 @@ const checkCategory = async (sql, slug) => {
     return rows.length ? { value: String(slug) } : { error: 'Choose a category from the list' }
 }
 
-// The home page shows the newest photos ("Recent work"): rebuild it after a change.
+// The home page shows the newest photos ("Recent work") and the banner photos: rebuild it after a change.
 const refreshHome = async (res) => {
     try { await res.revalidate('/') } catch (e) { console.error('Revalidate / failed:', e.message) }
 }
@@ -36,8 +36,8 @@ export default withUser(async (req, res) => {
         // New photos go first, in the order they were picked.
         const [{ first }] = await sql`SELECT COALESCE(min(position), 0) AS first FROM gallery_photos`
         await sql.transaction(photos.map((p, i) => sql`
-            INSERT INTO gallery_photos (url, caption, category, position)
-            VALUES (${p.url}, ${cleanCaption(p.caption)}, ${cat.value}, ${first - photos.length + i})`))
+            INSERT INTO gallery_photos (url, caption, category, position, in_hero)
+            VALUES (${p.url}, ${cleanCaption(p.caption)}, ${cat.value}, ${first - photos.length + i}, ${b.inHero !== false})`))
         await refreshHome(res)
         return res.status(201).json({ photos: await list(sql) })
     }
@@ -56,6 +56,7 @@ export default withUser(async (req, res) => {
                 if (j >= 0 && j < order.length) [order[i], order[j]] = [order[j], order[i]]
             }
             await sql.transaction(order.map((id, pos) => sql`UPDATE gallery_photos SET position = ${pos} WHERE id = ${id}`))
+            await refreshHome(res) // the banner follows the gallery order
             return res.status(200).json({ photos: await list(sql) })
         }
         const p = current[0]
@@ -66,7 +67,8 @@ export default withUser(async (req, res) => {
             if (cat.error) return res.status(400).json({ error: cat.error })
             category = cat.value
         }
-        await sql`UPDATE gallery_photos SET caption = ${caption}, category = ${category} WHERE id = ${b.id}`
+        const inHero = typeof b.inHero === 'boolean' ? b.inHero : p.in_hero
+        await sql`UPDATE gallery_photos SET caption = ${caption}, category = ${category}, in_hero = ${inHero} WHERE id = ${b.id}`
         await refreshHome(res)
         return res.status(200).json({ photos: await list(sql) })
     }
