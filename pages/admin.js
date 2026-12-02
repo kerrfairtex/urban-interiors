@@ -12,23 +12,21 @@ import 'react-toastify/dist/ReactToastify.min.css'
 import Meta from "../components/meta/Meta";
 import ViewOrders from "../components/admin/ViewOrders";
 import ViewInquiries from "../components/admin/ViewInquiries";
-import { useEffect, useState } from "react";
+import AdminLogin, { NoAdminAccess } from "../components/admin/AdminLogin";
+import { useState } from "react";
 import { useSelector } from "react-redux";
-import { useRouter } from "next/router";
 
 const Admin = () => {
-	const router = useRouter()
 	const profile = useSelector((state) => state.session.profile)
 	const isAdmin = !profile.isEmpty && profile.isAdmin
 	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'inquiries', 'bulk', 'settings']
 	const [tab, setTab] = useState(0)
 
-	useEffect(() => {
-		if (profile.isLoaded && !isAdmin) router.replace(profile.isEmpty ? '/login' : '/')
-	}, [profile.isLoaded, isAdmin])
-
+	// Signed out: the admin sign-in (no sign-up). Signed-in customers: "Admins only".
 	// The API also rejects non-admins; this just keeps the page hidden from them.
-	if (!isAdmin) return null
+	if (!profile.isLoaded) return null
+	if (profile.isEmpty) return <AdminLogin />
+	if (!isAdmin) return <NoAdminAccess email={profile.email} />
 
 	return (
 		<Flex
