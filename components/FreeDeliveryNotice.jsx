@@ -2,10 +2,11 @@
 // side, once per page load (open or refresh), a moment after the page appears. It stops
 // in the middle so people can read it, then drives off. Tapping it opens the shop.
 //
-// It only appears when free delivery is really on (admin → Settings → Delivery: a ₱0 fee,
-// or a "free over" amount), so the site never promises free delivery it doesn't give.
+// Everyone sees it on every visit. It says "Free Delivery" only when free delivery is really
+// on (admin → Settings → Delivery: a ₱0 fee, or a "free over" amount); otherwise it says
+// "We Deliver", so the site never promises free delivery the checkout then charges for.
 // People who prefer reduced motion get the truck fading in and out in place instead.
-// Admins can preview it while free delivery is off by adding ?truck=preview to any page.
+// Admins can preview the free-delivery version by adding ?truck=preview to any page.
 import { Box, Text, keyframes, usePrefersReducedMotion } from '@chakra-ui/react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -90,8 +91,11 @@ const FreeDeliveryNotice = () => {
     const router = useRouter()
     const isAdmin = useSelector(state => state.session.profile.isAdmin)
     const preview = isAdmin && router.query.truck === 'preview'
-    const promo = deliveryPromo(useDelivery() || { fee: 1 }) ||
-        (preview ? { title: 'Free Delivery', text: 'Enjoy free delivery on every furniture order.' } : null)
+    const delivery = useDelivery() // null until the delivery settings have loaded
+    const promo = !delivery ? null
+        : deliveryPromo(delivery)
+        || (preview ? { title: 'Free Delivery', text: 'Enjoy free delivery on every furniture order.' } : null)
+        || { title: 'We Deliver', text: 'Handmade furniture delivered straight to your door.', sub: 'Straight to your door' }
     const reduceMotion = usePrefersReducedMotion()
     const [show, setShow] = useState(false)
 
@@ -108,7 +112,7 @@ const FreeDeliveryNotice = () => {
     if (!show || !promo || (router.pathname.startsWith('/admin') && !preview)) return null
 
     // "on orders of ₱X or more" → shown under the headline; nothing extra when every order is free.
-    const sub = promo.text.replace(/^Enjoy free delivery /, '').replace(/\.$/, '')
+    const sub = promo.sub || promo.text.replace(/^Enjoy free delivery /, '').replace(/\.$/, '')
 
     return (
         <Box position={'fixed'} left={0} right={0} bottom={{ base: 3, md: 5 }} zIndex={'toast'} pointerEvents={'none'}
