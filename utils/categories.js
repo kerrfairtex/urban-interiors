@@ -26,6 +26,7 @@ export const DEFAULT_CATEGORIES = [
 export const RESERVED_SLUGS = [
     'admin', 'api', 'cart', 'checkout', 'login', 'logout', 'orders', 'products', 'signup', 'success',
     'wishlist', 'track-order', 'search', 'about', 'contact', 'gallery', 'bulk-orders', 'blog', 'account', 'static',
+    'terms', 'privacy', 'forgot-password', 'reset-password',
     'favicon.ico', 'robots.txt', 'sitemap.xml', '404', '500'
 ]
 

@@ -133,7 +133,7 @@ const Footer = () => {
                             Contact Us
                         </Text>
                     </Link>
-                    <Link href={'/'}>
+                    <Link href={'/terms'}>
                         <Text
                             color={'white'}
                             fontWeight={'normal'}
@@ -145,6 +145,20 @@ const Footer = () => {
                                 transform: 'translateX(6px)'
                             }}>
                             Terms and Conditions
+                        </Text>
+                    </Link>
+                    <Link href={'/privacy'}>
+                        <Text
+                            color={'white'}
+                            fontWeight={'normal'}
+                            fontSize={'sm'}
+                            transition={'all 0.4s ease 0s'}
+                            _hover={{
+                                color: 'gold.500',
+                                transition: 'all .4s',
+                                transform: 'translateX(6px)'
+                            }}>
+                            Privacy Policy
                         </Text>
                     </Link>
                 </VStack>
@@ -296,7 +310,7 @@ const Footer = () => {
                 fontWeight={'light'}
                 textAlign={'center'}
                 fontSize={'sm'}>
-                Copyright &copy; 2023, All Rights Reserved
+                Copyright &copy; {new Date().getFullYear()} Ka Elton Furniture. All rights reserved.
             </Text>
 
         </Flex>

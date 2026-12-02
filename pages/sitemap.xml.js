@@ -55,7 +55,9 @@ export const getServerSideProps = async ({ req, res }) => {
             images: galleryPhotos.slice(0, 1000).map(g => ({ loc: abs(g.url), caption: g.caption })) }),
         entry({ loc: `${site}/about`, changefreq: 'yearly', priority: '0.5' }),
         entry({ loc: `${site}/bulk-orders`, changefreq: 'yearly', priority: '0.5' }),
-        entry({ loc: `${site}/contact`, changefreq: 'yearly', priority: '0.5' })
+        entry({ loc: `${site}/contact`, changefreq: 'yearly', priority: '0.5' }),
+        entry({ loc: `${site}/terms`, changefreq: 'yearly', priority: '0.2' }),
+        entry({ loc: `${site}/privacy`, changefreq: 'yearly', priority: '0.2' })
     ]
 
     const body = [

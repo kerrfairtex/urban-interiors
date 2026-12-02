@@ -1,4 +1,4 @@
-import { Box, Button, color, Divider, Flex, Input, Stack, Text, useDisclosure, VStack } from '@chakra-ui/react'
+import { Box, Button, color, Divider, Flex, Input, Link, Stack, Text, useDisclosure, VStack } from '@chakra-ui/react'
 import { useEffect } from 'react'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -7,6 +7,7 @@ import 'react-toastify/dist/ReactToastify.min.css'
 import { CheckoutValidation } from '../utils/validate'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
+import NextLink from 'next/link'
 
 import { fetchProductsByIds } from '../utils/api'
 import { deliveryFee, feeLabel, useDelivery } from '../utils/delivery'
@@ -363,6 +364,12 @@ const Checkout = () => {
                         }}>
                         Place order
                     </Button>
+                    <Text fontSize={'xs'} color={'text.secondary'} marginTop={3} maxWidth={'md'}>
+                        No payment is taken now. We’ll contact you to confirm your order, payment and delivery date.
+                        By placing an order you agree to our{' '}
+                        <Link as={NextLink} href={'/terms'} color={'accent.text'} textDecoration={'underline'}>Terms</Link> and{' '}
+                        <Link as={NextLink} href={'/privacy'} color={'accent.text'} textDecoration={'underline'}>Privacy Policy</Link>.
+                    </Text>
                 </Flex>
 
                 <Box>

@@ -1,5 +1,6 @@
-import { Box, Button, Flex, IconButton, Input, InputGroup, InputRightElement, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Flex, IconButton, Input, InputGroup, InputRightElement, Link, Text, VStack } from '@chakra-ui/react'
 import Image from 'next/image'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import { Eye, EyeClosed } from 'phosphor-react'
 import { useState } from 'react'
@@ -275,6 +276,12 @@ const Login = () => {
                         }}>
                         Sign up
                     </Button>
+
+                    <Text fontSize={'xs'} color={'text.secondary'} textAlign={'center'} marginTop={3}>
+                        By creating an account you agree to our{' '}
+                        <Link as={NextLink} href={'/terms'} color={'accent.text'} textDecoration={'underline'}>Terms</Link> and{' '}
+                        <Link as={NextLink} href={'/privacy'} color={'accent.text'} textDecoration={'underline'}>Privacy Policy</Link>.
+                    </Text>
 
                     <Text
                         fontWeight={'normal'}
