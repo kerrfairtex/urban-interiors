@@ -1,14 +1,14 @@
 // Admin "Settings" tab: the delivery fee (any amount, or free), with optional free
-// delivery above an order amount. Applies to new orders right away.
+// delivery above an order amount and to chosen towns. Applies to new orders right away.
 import {
     Box, Button, Checkbox, Flex, FormControl, FormHelperText, FormLabel, Input, InputGroup, InputLeftAddon,
-    Radio, RadioGroup, Spinner, Stack, Text, VStack
+    Radio, RadioGroup, Spinner, Stack, Text, Textarea, VStack
 } from '@chakra-ui/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 
 import { api } from '../../utils/api'
-import { deliveryFee, deliveryPromo, feeLabel, refreshDelivery } from '../../utils/delivery'
+import { cleanAreas, deliveryFee, deliveryPromo, feeLabel, refreshDelivery } from '../../utils/delivery'
 
 const peso = (n) => `₱${new Intl.NumberFormat('en-PH').format(n || 0)}`
 
@@ -19,6 +19,7 @@ const AdminSettings = () => {
     const [fee, setFee] = useState('')
     const [useFreeOver, setUseFreeOver] = useState(false)
     const [freeOver, setFreeOver] = useState('')
+    const [areasText, setAreasText] = useState('')
     const [saving, setSaving] = useState(false)
 
     const fill = (d) => {
@@ -27,6 +28,7 @@ const AdminSettings = () => {
         setFee(d.fee === 0 ? '' : String(d.fee))
         setUseFreeOver(!!d.freeOver)
         setFreeOver(d.freeOver ? String(d.freeOver) : '')
+        setAreasText((d.freeAreas || []).join(', '))
     }
 
     const load = () => {
@@ -36,11 +38,12 @@ const AdminSettings = () => {
     useEffect(load, [])
 
     const draft = mode === 'free'
-        ? { fee: 0, freeOver: null }
-        : { fee: Number(fee), freeOver: useFreeOver ? Number(freeOver) : null }
+        ? { fee: 0, freeOver: null, freeAreas: [] }
+        : { fee: Number(fee), freeOver: useFreeOver ? Number(freeOver) : null, freeAreas: cleanAreas(areasText) }
     const feeInvalid = mode === 'fee' && (fee === '' || !(Number(fee) >= 0))
     const freeOverInvalid = mode === 'fee' && useFreeOver && !(Number(freeOver) > 0)
-    const changed = saved && (draft.fee !== saved.fee || (draft.freeOver || null) !== (saved.freeOver || null))
+    const changed = saved && (draft.fee !== saved.fee || (draft.freeOver || null) !== (saved.freeOver || null) ||
+        JSON.stringify(draft.freeAreas) !== JSON.stringify(saved.freeAreas || []))
 
     const save = async (e) => {
         e.preventDefault()
@@ -66,7 +69,8 @@ const AdminSettings = () => {
     }
 
     const promo = !feeInvalid && !freeOverInvalid ? deliveryPromo(draft) : null
-    const example = (subtotal) => `${peso(subtotal)} order → delivery ${feeLabel(deliveryFee(subtotal, draft))}`
+    const example = (subtotal, town = '') =>
+        `${peso(subtotal)} order${town ? ` to ${town}` : ''} → delivery ${feeLabel(deliveryFee(subtotal, draft, town))}`
 
     return (
         <VStack as={'form'} onSubmit={save} alignItems={'stretch'} spacing={5} paddingY={2} maxWidth={'2xl'}>
@@ -104,6 +108,16 @@ const AdminSettings = () => {
                                             <FormHelperText fontSize={'xs'}>The cart tells customers how much more they need to add.</FormHelperText>
                                         </FormControl>}
                                 </Box>
+                                <FormControl>
+                                    <FormLabel fontSize={'sm'}>Free delivery to these towns</FormLabel>
+                                    <Textarea rows={2} value={areasText} onChange={e => setAreasText(e.target.value)}
+                                        placeholder={'e.g. Ronda, Barili, Moalboal'} />
+                                    <FormHelperText fontSize={'xs'}>
+                                        Separate towns with commas. When a customer types one of these as their City / town at
+                                        checkout, delivery is free. Leave empty for none.
+                                        {draft.freeAreas.length > 0 && ` ${draft.freeAreas.length} town${draft.freeAreas.length === 1 ? '' : 's'}: ${draft.freeAreas.join(' · ')}`}
+                                    </FormHelperText>
+                                </FormControl>
                             </VStack>}
                         <Radio value={'free'}>Free delivery on every order</Radio>
                     </Stack>
@@ -114,6 +128,7 @@ const AdminSettings = () => {
                 <Box bg={'bg.subtle'} rounded={'md'} padding={4} fontSize={'sm'}>
                     <Text fontWeight={'semibold'} marginBottom={1}>What customers will see</Text>
                     <Text color={'text.body'}>{example(15000)}</Text>
+                    {draft.freeAreas.length > 0 && <Text color={'text.body'}>{example(15000, draft.freeAreas[0])}</Text>}
                     {draft.freeOver && <Text color={'text.body'}>{example(draft.freeOver)}</Text>}
                     <Text color={'text.secondary'} marginTop={2}>
                         {promo ? `Pop-up on the site: “${promo.text}”` : 'No free-delivery pop-up (every order pays the fee).'}

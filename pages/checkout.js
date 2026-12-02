@@ -10,7 +10,7 @@ import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 
 import { fetchProductsByIds } from '../utils/api'
-import { deliveryFee, feeLabel, useDelivery } from '../utils/delivery'
+import { deliveryFee, feeLabel, freeAreaFor, listAreas, useDelivery } from '../utils/delivery'
 import { describeSelection } from '../utils/productOptions'
 import Meta from '../components/meta/Meta'
 import { addOrder } from '../store/orderReducer'
@@ -99,7 +99,11 @@ const Checkout = () => {
 
     const cart = useSelector((state) => state.session.profile.cart)
     const delivery = useDelivery()
-    const fee = deliveryFee(cart?.totalPrice || 0, delivery)
+    // Free-delivery towns are matched against the City / town field as it is typed.
+    const fee = deliveryFee(cart?.totalPrice || 0, delivery, userData.city)
+    const freeArea = freeAreaFor(userData.city, delivery)
+    const areas = delivery?.freeAreas || []
+
     const [product, setProduct] = useState([])
     const [placing, setPlacing] = useState(false)
 
@@ -248,12 +252,12 @@ const Checkout = () => {
                                 textColor={'text.primary'}
                                 fontWeight={'medium'}
                                 fontSize={'sm'}>
-                                State
+                                Province
                             </Text>
 
                             <Input
                                 name={'state'}
-                                placeholder={'state of residence'}
+                                placeholder={'e.g. Cebu'}
                                 _placeholder={{ fontSize: 'sm' }}
                                 value={userData.state}
                                 focusBorderColor={'gold.500'}
@@ -280,12 +284,14 @@ const Checkout = () => {
                                 textColor={'text.primary'}
                                 fontWeight={'medium'}
                                 fontSize={'sm'}>
-                                City
+                                City / town
                             </Text>
 
                             <Input
                                 name={'city'}
-                                placeholder={'city of residence'}
+                                placeholder={'e.g. Ronda'}
+                                list={'free-delivery-towns'}
+                                autoComplete={'address-level2'}
                                 _placeholder={{ fontSize: 'sm' }}
                                 value={userData.city}
                                 focusBorderColor={'gold.500'}
@@ -302,6 +308,13 @@ const Checkout = () => {
                                     {errors.city}
                                 </Text>
                             }
+                            <datalist id={'free-delivery-towns'}>
+                                {areas.map(a => <option key={a} value={a} />)}
+                            </datalist>
+                            {freeArea
+                                ? <Text fontSize={'xs'} color={'success.text'} fontWeight={'medium'}>Free delivery to {freeArea}!</Text>
+                                : areas.length > 0 &&
+                                <Text fontSize={'xs'} color={'text.secondary'}>Free delivery to {listAreas(areas)}.</Text>}
                         </VStack>
                     </Stack>
 

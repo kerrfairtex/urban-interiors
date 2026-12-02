@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProductsByIds } from '../utils/api'
-import { deliveryFee, feeLabel, useDelivery } from '../utils/delivery'
+import { deliveryFee, feeLabel, listAreas, useDelivery } from '../utils/delivery'
 import { describeSelection } from '../utils/productOptions'
 import { Minus, Plus, Trash } from 'phosphor-react'
 import { increaseQuantity, decreaseQuantity, deleteFromCart } from '../store/cartReducer'
@@ -373,6 +373,10 @@ const Cart = () => {
                                     {delivery ? feeLabel(fee) : '…'}
                                 </Text>
                             </Flex>
+                            {fee > 0 && delivery?.freeAreas?.length > 0 &&
+                                <Text fontSize={'xs'} color={'text.secondary'} alignSelf={'start'} paddingBottom={2}>
+                                    Free delivery to {listAreas(delivery.freeAreas)}. Enter your town at checkout.
+                                </Text>}
                             {delivery?.freeOver && fee > 0 &&
                                 <Text fontSize={'xs'} color={'text.secondary'} alignSelf={'start'} paddingBottom={2}>
                                     Add {`₱${new Intl.NumberFormat().format(delivery.freeOver - (cart?.totalPrice || 0))}`} more for free delivery.

@@ -26,6 +26,7 @@ const semanticTokens = {
         'text.muted': { default: 'gray.500', _dark: 'gray.400' },
         'accent.text': { default: 'gold.600', _dark: 'gold.300' },
         'accent.subtle': { default: 'gold.100', _dark: 'rgba(189, 138, 50, 0.2)' },
+        'success.text': { default: 'green.700', _dark: 'green.300' },
         'danger.text': { default: 'red.600', _dark: 'red.300' },
         'danger.subtle': { default: 'red.50', _dark: 'rgba(245, 101, 101, 0.12)' },
         'danger.border': { default: 'red.200', _dark: 'red.800' },

@@ -43,8 +43,9 @@ export default withUser(async (req, res, user) => {
             color: cart.items[p.id].color
         }))
 
-        // The fee comes from the admin's current delivery settings, never from the browser.
-        const fee = deliveryFee(cart.totalPrice, await getDelivery(sql))
+        // The fee comes from the admin's current delivery settings (and the customer's town,
+        // for free-delivery areas), never from the browser.
+        const fee = deliveryFee(cart.totalPrice, await getDelivery(sql), city)
         const emptyCart = { totalItems: 0, totalPrice: 0, items: {} }
         // The order, its first tracking event and the emptied cart are saved together.
         // The reference is random; on the very unlikely clash with an existing one, try a new one.
