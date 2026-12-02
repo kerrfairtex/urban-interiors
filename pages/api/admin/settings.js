@@ -1,6 +1,7 @@
 import { db } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
-import { getContent, getDelivery, setSetting } from '../../../lib/settings'
+import { getAboutPhotos, getContent, getDelivery, setSetting } from '../../../lib/settings'
+import { cleanAboutPhotos } from '../../../utils/aboutPhotos'
 import { cleanContent } from '../../../utils/content'
 import { cleanDelivery } from '../../../utils/delivery'
 
@@ -8,8 +9,16 @@ import { cleanDelivery } from '../../../utils/delivery'
 export default withUser(async (req, res) => {
     const sql = await db()
     if (req.method === 'GET') {
-        const [delivery, content] = await Promise.all([getDelivery(sql), getContent(sql)])
-        return res.status(200).json({ delivery, content })
+        const [delivery, content, aboutPhotos] = await Promise.all([getDelivery(sql), getContent(sql), getAboutPhotos(sql)])
+        return res.status(200).json({ delivery, content, aboutPhotos })
+    }
+
+    // About page photos: saved, then the About page is rebuilt so they show right away.
+    if (req.method === 'PATCH' && req.body?.aboutPhotos) {
+        const aboutPhotos = cleanAboutPhotos(req.body.aboutPhotos)
+        await setSetting(sql, 'aboutPhotos', aboutPhotos)
+        try { await res.revalidate('/about') } catch (e) { console.error('Revalidate /about failed:', e.message) }
+        return res.status(200).json({ aboutPhotos })
     }
 
     // Site content: saved, then the pages built ahead of time are rebuilt so it shows right away.

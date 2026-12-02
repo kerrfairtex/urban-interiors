@@ -5,7 +5,9 @@ import AdminCategories from "../components/admin/AdminCategories"
 import AdminGallery from "../components/admin/AdminGallery"
 import AdminSettings from "../components/admin/AdminSettings"
 import AdminContent from "../components/admin/AdminContent"
+import AdminAboutPhotos from "../components/admin/AdminAboutPhotos"
 import AdminBulk from "../components/admin/AdminBulk"
+import AdminCustomers from "../components/admin/AdminCustomers"
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
@@ -19,7 +21,7 @@ import { useSelector } from "react-redux";
 const Admin = () => {
 	const profile = useSelector((state) => state.session.profile)
 	const isAdmin = !profile.isEmpty && profile.isAdmin
-	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'inquiries', 'bulk', 'settings']
+	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'customers', 'inquiries', 'bulk', 'settings']
 	const [tab, setTab] = useState(0)
 
 	// Signed out: the admin sign-in (no sign-up). Signed-in customers: "Admins only".
@@ -53,6 +55,7 @@ const Admin = () => {
 					<Tab>Categories</Tab>
 					<Tab>Gallery</Tab>
 					<Tab>Orders</Tab>
+					<Tab>Customers</Tab>
 					<Tab>Inquiries</Tab>
 					<Tab>Bulk quotes</Tab>
 					<Tab>Settings</Tab>
@@ -74,6 +77,9 @@ const Admin = () => {
 						<ViewOrders />
 					</TabPanel>
 					<TabPanel>
+						<AdminCustomers />
+					</TabPanel>
+					<TabPanel>
 						<ViewInquiries />
 					</TabPanel>
 					<TabPanel>
@@ -82,6 +88,7 @@ const Admin = () => {
 					<TabPanel>
 						<AdminSettings />
 						<AdminContent />
+						<AdminAboutPhotos />
 					</TabPanel>
 				</TabPanels>
 			</Tabs>

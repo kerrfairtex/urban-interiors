@@ -16,12 +16,20 @@ import planing from '../public/ka-elton/ka-elton-11.jpg'
 import fittingDoor from '../public/ka-elton/ka-elton-05.jpg'
 import sprayDoor from '../public/ka-elton/ka-elton-08.jpg'
 import cabinet from '../public/ka-elton/ka-elton-21.jpg'
+import { aboutPhoto } from '../utils/aboutPhotos'
+
+// Original photos, imported so they get blur placeholders; chosen photos load by URL.
+const BUILT_IN = {
+    '/ka-elton/ka-elton-24.jpg': bedOutside, '/ka-elton/ka-elton-22.jpg': varnishBed, '/ka-elton/ka-elton-14.jpg': timber,
+    '/ka-elton/ka-elton-11.jpg': planing, '/ka-elton/ka-elton-05.jpg': fittingDoor, '/ka-elton/ka-elton-08.jpg': sprayDoor,
+    '/ka-elton/ka-elton-21.jpg': cabinet
+}
 
 const STEPS = [
-    { photo: timber, title: 'Solid timber', text: 'We start from real wood, stacked and dried in our open-air workshop.', alt: 'Stacks of timber in the open-air workshop' },
-    { photo: planing, title: 'Cut and planed', text: 'Boards are cut and planed by hand and machine to the size of your piece.', alt: 'Craftsmen planing timber boards in the workshop' },
-    { photo: fittingDoor, title: 'Built and fitted', text: 'Our craftsmen join, fit and detail each piece, one at a time.', alt: 'Craftsman fitting a wooden door with decorative inlay' },
-    { photo: sprayDoor, title: 'Finished', text: 'Stain and varnish go on last, for colour and a surface that lasts.', alt: 'Craftsman spray-varnishing a wooden door' }
+    { slot: 'step1', title: 'Solid timber', text: 'We start from real wood, stacked and dried in our open-air workshop.' },
+    { slot: 'step2', title: 'Cut and planed', text: 'Boards are cut and planed by hand and machine to the size of your piece.' },
+    { slot: 'step3', title: 'Built and fitted', text: 'Our craftsmen join, fit and detail each piece, one at a time.' },
+    { slot: 'step4', title: 'Finished', text: 'Stain and varnish go on last, for colour and a surface that lasts.' }
 ]
 
 const POINTS = [
@@ -39,13 +47,18 @@ const SectionTitle = ({ eyebrow, children }) => (
     </Box>
 )
 
-const Photo = ({ src, alt, ratio = '4 / 5', sizes = '(min-width: 62em) 33vw, 100vw', priority }) => (
-    <Box position={'relative'} rounded={'xl'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: ratio }}>
-        <Image src={src} alt={alt} fill sizes={sizes} placeholder={'blur'} priority={priority} style={{ objectFit: 'cover' }} />
-    </Box>
-)
+// One About page photo slot: the photo chosen in admin, or the original.
+const Photo = ({ photos, slot, ratio = '4 / 5', sizes = '(min-width: 62em) 33vw, 100vw', priority }) => {
+    const { url, alt } = aboutPhoto(photos, slot)
+    const local = BUILT_IN[url]
+    return (
+        <Box position={'relative'} rounded={'xl'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: ratio }}>
+            <Image src={local || url} alt={alt} fill sizes={sizes} placeholder={local ? 'blur' : 'empty'} priority={priority} style={{ objectFit: 'cover' }} />
+        </Box>
+    )
+}
 
-const About = () => {
+const About = ({ aboutPhotos = {} }) => {
     const content = useContent()
     const biz = contactLinks(content)
     const about = content.about
@@ -75,9 +88,9 @@ const About = () => {
                 </Flex>
             </Box>
             <Grid templateColumns={'1fr 1fr'} gap={3}>
-                <Photo src={varnishBed} alt={'Craftsman varnishing a wooden bed with a panelled headboard'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
+                <Photo photos={aboutPhotos} slot={'introLeft'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
                 <Box marginTop={{ base: 8, md: 12 }}>
-                    <Photo src={cabinet} alt={'Curved wooden bedside cabinet with open shelves beside a matching side table'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
+                    <Photo photos={aboutPhotos} slot={'introRight'} sizes={'(min-width: 62em) 22vw, 50vw'} priority />
                 </Box>
             </Grid>
         </Grid>
@@ -101,7 +114,7 @@ const About = () => {
             <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={6} marginTop={8}>
                 {STEPS.map((s, i) => (
                     <Box key={s.title}>
-                        <Photo src={s.photo} alt={s.alt} ratio={'4 / 3'} sizes={'(min-width: 62em) 25vw, (min-width: 30em) 50vw, 100vw'} />
+                        <Photo photos={aboutPhotos} slot={s.slot} ratio={'4 / 3'} sizes={'(min-width: 62em) 25vw, (min-width: 30em) 50vw, 100vw'} />
                         <Text fontSize={'xs'} color={'accent.text'} fontWeight={'bold'} marginTop={4}>STEP {i + 1}</Text>
                         <Text fontWeight={'semibold'} marginTop={1}>{s.title}</Text>
                         <Text color={'text.secondary'} fontSize={'sm'} marginTop={1}>{s.text}</Text>
@@ -136,7 +149,7 @@ const About = () => {
                     <Link href={'/orders'}><Text as={'span'} color={'gold.300'} textDecoration={'underline'}>My Orders</Text></Link>.
                 </Text>
             </Box>
-            <Photo src={bedOutside} alt={'Finished wooden bed frames lined up outside the workshop'} ratio={'4 / 3'} sizes={'(min-width: 62em) 45vw, 100vw'} />
+            <Photo photos={aboutPhotos} slot={'delivery'} ratio={'4 / 3'} sizes={'(min-width: 62em) 45vw, 100vw'} />
         </Grid>
 
         <Box paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
@@ -178,8 +191,15 @@ const About = () => {
 
 // Built ahead of time and refreshed at most every minute (and right after admin edits).
 export const getStaticProps = async () => {
-    const { loadContent } = await import('../lib/settings')
-    return { props: { content: await loadContent() }, revalidate: 60 }
+    const { loadContent, getAboutPhotos } = await import('../lib/settings')
+    let aboutPhotos = {}
+    try {
+        const { db } = await import('../lib/db')
+        aboutPhotos = await getAboutPhotos(await db())
+    } catch (e) {
+        console.error('About photos load failed:', e.message)
+    }
+    return { props: { content: await loadContent(), aboutPhotos }, revalidate: 60 }
 }
 
 export default About
