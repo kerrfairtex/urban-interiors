@@ -3,7 +3,7 @@
 // never created or granted by the website (see pages/api/auth/signup.js).
 import {
     Alert, AlertIcon, Button, Flex, FormControl, FormErrorMessage, FormLabel, IconButton, Input, InputGroup,
-    InputRightElement, Link, Text, VStack
+    InputRightElement, Link, Spinner, Text, VStack
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { Eye, EyeClosed, LockKey } from 'phosphor-react'
@@ -12,7 +12,7 @@ import { useDispatch } from 'react-redux'
 
 import Meta from '../meta/Meta'
 import { signOut } from '../../store/logoutReducer'
-import { setProfile } from '../../store/sessionReducer'
+import { refreshSession, setProfile } from '../../store/sessionReducer'
 import { api } from '../../utils/api'
 
 const Card = ({ children }) => (
@@ -32,6 +32,25 @@ const Heading = ({ title, sub }) => (
         <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'}>{sub}</Text>
     </VStack>
 )
+
+// Still checking who is signed in; if that check failed, offer a retry instead of a blank page.
+export const AdminSessionPending = ({ failed }) => {
+    const dispatch = useDispatch()
+    const [retrying, setRetrying] = useState(false)
+    const retry = async () => { setRetrying(true); await dispatch(refreshSession()); setRetrying(false) }
+    if (!failed) return (
+        <Flex minHeight={'70vh'} alignItems={'center'} justifyContent={'center'}>
+            <Meta title={'Admin | Ka Elton Furniture'} />
+            <Spinner size={'lg'} color={'accent.text'} label={'Loading'} />
+        </Flex>
+    )
+    return (
+        <Card>
+            <Heading title={'Couldn’t reach the shop'} sub={'Check your connection, then try again.'} />
+            <Button textTransform={'none'} isLoading={retrying} onClick={retry}>Try again</Button>
+        </Card>
+    )
+}
 
 // Signed in, but not an admin.
 export const NoAdminAccess = ({ email }) => {

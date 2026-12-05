@@ -28,20 +28,27 @@ const sessionSlice = createSlice({
         },
         setWishlist(state, action) {
             state.profile.wishlist = action.payload
+        },
+        // true when the last check against the server failed (network/server error),
+        // so pages waiting on the session can offer a retry instead of staying blank.
+        setSessionCheckFailed(state, action) {
+            state.profile.checkFailed = action.payload
         }
     }
 })
 
-export const { setProfile, setCart, setWishlist } = sessionSlice.actions
+export const { setProfile, setCart, setWishlist, setSessionCheckFailed } = sessionSlice.actions
 export default sessionSlice.reducer
 
 // Re-reads the session from the server cookie (e.g. on page load).
 export const refreshSession = () => async (dispatch) => {
+    dispatch(setSessionCheckFailed(false))
     try {
         const { profile } = await api('/api/auth/me')
         dispatch(setProfile(profile))
     } catch (e) {
-        // Network/server error: keep whatever we had.
+        // Network/server error: keep whatever we had, but flag it.
+        dispatch(setSessionCheckFailed(true))
     }
 }
 

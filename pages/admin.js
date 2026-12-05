@@ -14,7 +14,7 @@ import 'react-toastify/dist/ReactToastify.min.css'
 import Meta from "../components/meta/Meta";
 import ViewOrders from "../components/admin/ViewOrders";
 import ViewInquiries from "../components/admin/ViewInquiries";
-import AdminLogin, { NoAdminAccess } from "../components/admin/AdminLogin";
+import AdminLogin, { AdminSessionPending, NoAdminAccess } from "../components/admin/AdminLogin";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -26,7 +26,7 @@ const Admin = () => {
 
 	// Signed out: the admin sign-in (no sign-up). Signed-in customers: "Admins only".
 	// The API also rejects non-admins; this just keeps the page hidden from them.
-	if (!profile.isLoaded) return null
+	if (!profile.isLoaded) return <AdminSessionPending failed={!!profile.checkFailed} />
 	if (profile.isEmpty) return <AdminLogin />
 	if (!isAdmin) return <NoAdminAccess email={profile.email} />
 
