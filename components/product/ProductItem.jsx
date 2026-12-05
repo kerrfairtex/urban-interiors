@@ -52,6 +52,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                 wishlist?.includes(productId) ?
                     <Tooltip hasArrow label={'Delete from wishlist'} placement={'left'} textColor={'white'} bgColor={'bg.inverse'}>
                         <IconButton
+                            aria-label={'Remove from wishlist'}
                             variant={'ghost'}
                             position={'absolute'}
                             shadow={'md'}
@@ -75,6 +76,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                     :
                     <Tooltip hasArrow label={'Add to wishlist'} placement={'left'} textColor={'white'} bgColor={'bg.inverse'}>
                         <IconButton
+                            aria-label={'Add to wishlist'}
                             variant={'ghost'}
                             position={'absolute'}
                             shadow={'md'}

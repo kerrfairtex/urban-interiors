@@ -301,7 +301,8 @@ const Hero = ({ photos }) => {
                 </Text>
 
                 <Button
-                    as={motion.div}
+                    as={motion.button}
+                    type="button"
                     variants={fadeInVariant}
                     initial="hidden"
                     animate="visible"

@@ -234,7 +234,7 @@ const Login = () => {
                                 _focus={{ transform: 'scale(1.01)' }}
                             />
                             <InputRightElement>
-                                <IconButton variant={'ghost'} onClick={handleShowClick}
+                                <IconButton aria-label={show ? 'Hide password' : 'Show password'} variant={'ghost'} onClick={handleShowClick}
                                     icon={
                                         show ? <Eye color={'text.primary'} size={20} weight={'regular'} /> : <EyeClosed color={'text.primary'} size={20} weight={'regular'} />
                                     }>

@@ -87,6 +87,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                 <HStack
                     spacing={3}>
                     <Button
+                        aria-label={'Decrease quantity'}
                         variant={'solid'}
                         rounded={'md'}
                         bgColor={'transparent'}
@@ -108,6 +109,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         {cartProduct.quantity}
                     </Text>
                     <Button
+                        aria-label={'Increase quantity'}
                         variant={'solid'}
                         rounded={'md'}
                         bgColor={'transparent'}
@@ -125,6 +127,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                 </HStack>
 
                 <IconButton
+                    aria-label={`Remove ${item.productName} from cart`}
                     variant={'ghost'}
                     p={0}
                     onClick={() => {
@@ -145,6 +148,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                 <HStack
                     spacing={3}>
                     <Button
+                        aria-label={'Decrease quantity'}
                         variant={'solid'}
                         rounded={'md'}
                         bgColor={'transparent'}
@@ -166,6 +170,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         {cartProduct.quantity}
                     </Text>
                     <Button
+                        aria-label={'Increase quantity'}
                         variant={'solid'}
                         rounded={'md'}
                         bgColor={'transparent'}
@@ -183,6 +188,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                 </HStack>
 
                 <IconButton
+                    aria-label={`Remove ${item.productName} from cart`}
                     variant={'ghost'}
                     p={0}
                     onClick={() => {

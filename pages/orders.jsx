@@ -154,7 +154,7 @@ const OrderItem = ({ order }) => {
                 p={0}
                 onClick={() => {
                     localStorage.setItem('PRODUCT_REF', order.pid)
-                    router.push(`${order.category}/${order.pid}`)
+                    router.push(`/${order.category}/${order.pid}`)
                 }}>
                 View Product
             </Button>

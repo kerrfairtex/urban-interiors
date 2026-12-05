@@ -222,7 +222,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                     paddingX={18}
                                     paddingY={2}
                                     _hover={{ bgColor: 'blackAlpha.100', color: 'gold.500' }}
-                                    onClick={() => fetchProducts(cat, {}, lastVisible)}>
+                                    onClick={() => fetchProducts(cat)}>
                                     clear
                                 </Button>
                             </Flex>
@@ -244,7 +244,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const buttonDrawerRef = useRef()
     const containerRef = useRef(null)
 
-    const { isLoading, isFetching, isLoaded, error, data, lastVisible, endOfData }
+    const { isLoading, isFetching, isLoaded, error, data, lastVisible, endOfData, filter }
         = useSelector((state) => state.products)
 
     useEffect(() => {
@@ -253,8 +253,8 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
 
     if (error) return <Text>An error occurred.</Text>
 
-    const fetchProducts = (path, data, lastVisible) => {
-        getProducts(path, data, lastVisible)
+    const fetchProducts = (path, data, lastVisible, filter) => {
+        getProducts(path, data, lastVisible, filter)
     }
 
     return (
@@ -274,6 +274,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                 alignItems={'center'}
                 w={'full'}>
                 <IconButton
+                    aria-label={'Filter products'}
                     variant={'ghost'}
                     ref={buttonDrawerRef}
                     onClick={onOpen}
@@ -389,7 +390,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                                 transition={'all .5s'}
                                 mt={6}
                                 textTransform={'capitalize'}
-                                onClick={() => fetchProducts(path, data, lastVisible)}>
+                                onClick={() => fetchProducts(path, data, lastVisible, filter)}>
                                 Load more
                             </Button>
                             :
@@ -418,8 +419,8 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
 
 export const matchDispatchToProps = dispatch => {
     return {
-        getProducts: (path, data, lastVisible) =>
-            dispatch(getProducts(path, data, lastVisible)),
+        getProducts: (path, data, lastVisible, filter) =>
+            dispatch(getProducts(path, data, lastVisible, filter)),
         getProductsByColor: (cat, color, lastVisible) =>
             dispatch(getProductsByColor(cat, color, lastVisible)),
         getProductsByPrice: (cat, minPrice, maxPrice, lastVisible) =>

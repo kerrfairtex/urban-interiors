@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { api } from "../utils/api";
 
-// `lastVisible` is the offset of the next page to load.
+// `lastVisible` is the offset of the next page to load; `filter` is the active colour/price
+// filter, so "Load more" keeps loading matching products only.
 const dataState = {
     isLoading: true,
     isFetching: false,
@@ -9,7 +10,8 @@ const dataState = {
     error: null,
     data: {},
     lastVisible: null,
-    endOfData: false
+    endOfData: false,
+    filter: {}
 }
 
 export const productSlice = createSlice({
@@ -34,6 +36,7 @@ export const { fetchProducts, filterProductsByPrice, filterProductsBySubCategory
 export default productSlice.reducer
 
 const loadProducts = (action, params, prevData = {}) => {
+    const { category, offset, ...filter } = params
     return async (dispatch) => {
         dispatch(action({
             ...dataState, data: prevData, isFetching: true
@@ -52,7 +55,8 @@ const loadProducts = (action, params, prevData = {}) => {
                 isLoaded: true,
                 data: { ...prevData, ...result },
                 lastVisible: nextOffset,
-                endOfData
+                endOfData,
+                filter
             }))
         } catch (e) {
             dispatch(action({
@@ -66,15 +70,15 @@ const loadProducts = (action, params, prevData = {}) => {
     }
 }
 
-export const getProducts = (path, prevData, lastVisible) =>
-    loadProducts(fetchProducts, { category: path, offset: lastVisible || 0 }, prevData || {})
+export const getProducts = (path, prevData, lastVisible, filter = {}) =>
+    loadProducts(fetchProducts, { category: path, ...filter, offset: lastVisible || 0 }, prevData || {})
 
 // Filters always start from the first page of matching products.
 export const getProductsByColor = (path, color) =>
     loadProducts(fetchProducts, { category: path, color })
 
 export const getProductsByPrice = (path, minPrice, maxPrice) =>
-    loadProducts(filterProductsByPrice, { category: path, minPrice, maxPrice })
+    loadProducts(filterProductsByPrice, { category: path, minPrice, maxPrice, offset: 0 })
 
 export const getProductsBySubCategory = (subCategory) =>
     loadProducts(filterProductsBySubCategory, { subcategory: subCategory })

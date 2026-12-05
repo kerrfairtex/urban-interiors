@@ -190,7 +190,7 @@ const Login = () => {
                                 onChange={handleFormChange}
                             />
                             <InputRightElement>
-                                <IconButton variant={'ghost'} onClick={handleShowClick}
+                                <IconButton aria-label={show ? 'Hide password' : 'Show password'} variant={'ghost'} onClick={handleShowClick}
                                     icon={
                                         show ? <EyeClosed color={'text.primary'} size={20} weight={'regular'} /> : <Eye color={'text.primary'} size={20} weight={'regular'} />
                                     }>

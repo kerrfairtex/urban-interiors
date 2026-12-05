@@ -85,12 +85,13 @@ const WishlistItem = ({ item, onDelete }) => {
                     fontSize={'sm'}
                     onClick={() => {
                         localStorage.setItem('PRODUCT_REF', item.pid)
-                        router.push(`${item.category}/${item.pid}`)
+                        router.push(`/${item.category}/${item.pid}`)
                     }}>
                     View item
                 </Button>
 
                 <IconButton
+                    aria-label={`Remove ${item.productName} from wishlist`}
                     variant={'ghost'}
                     p={0}
                     onClick={() => {
@@ -118,12 +119,13 @@ const WishlistItem = ({ item, onDelete }) => {
                     fontSize={'sm'}
                     onClick={() => {
                         localStorage.setItem('PRODUCT_REF', item.pid)
-                        router.push(`${item.category}/${item.pid}`)
+                        router.push(`/${item.category}/${item.pid}`)
                     }}>
                     View item
                 </Button>
 
                 <IconButton
+                    aria-label={`Remove ${item.productName} from wishlist`}
                     variant={'ghost'}
                     p={0}
                     onClick={() => {
