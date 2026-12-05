@@ -35,7 +35,7 @@ const LegalPage = ({ title, description, updated, intro, sections, other }) => (
         <Meta title={`${title} | Ka Elton Furniture`} description={description} />
         <VStack as={'article'} alignItems={'stretch'} spacing={6} maxWidth={'3xl'} marginX={'auto'}>
             <Box>
-                <Text as={'h1'} fontSize={{ base: '3xl', md: '4xl' }} fontWeight={'extrabold'} color={'text.primary'}>{title}</Text>
+                <Text as={'h1'} fontSize={{ base: '3xl', md: '4xl' }} fontWeight={'semibold'} color={'text.primary'}>{title}</Text>
                 <Text fontSize={'sm'} color={'text.secondary'} marginTop={1}>Last updated {updated}</Text>
             </Box>
             {intro}

@@ -288,7 +288,7 @@ const Hero = ({ photos }) => {
             >
                 <Text
                     as="h1"
-                    fontWeight="black"
+                    fontWeight="semibold"
                     fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
                     textColor="text.primary"
                     lineHeight="shorter"

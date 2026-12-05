@@ -33,10 +33,11 @@ const Footer = () => {
                     alignItems={{base: 'center', lg: 'start'}}
                     flexGrow={1}>
                     <Text
-                        fontWeight={'black'}
+                        fontFamily={'heading'}
+                        fontWeight={'semibold'}
                         fontSize={{base: 'xl', lg: '3xl'}}
-                        textColor={'white'}
-                        textTransform={'capitalize'}>
+                        letterSpacing={'wide'}
+                        textColor={'white'}>
                         Ka Elton Furniture
                     </Text>
 

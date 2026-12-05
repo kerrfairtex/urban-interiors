@@ -47,11 +47,14 @@ export const theme = extendTheme({
         global: {
             body: { bg: 'bg.canvas', color: 'text.primary' },
             // Black line-drawn category icons turn light in dark mode.
-            '.chakra-ui-dark .line-icon': { filter: 'invert(1) brightness(0.9)' }
+            '.chakra-ui-dark .line-icon': { filter: 'invert(1) brightness(0.9)' },
+            // Page and section headings use the serif; product names and labels stay in the body font.
+            'h1, h2': { fontFamily: 'heading', letterSpacing: '-0.01em' }
         }
     },
     fonts: {
-        body: `'Plus Jakarta Sans', sans-serif`,
+        heading: `'Playfair Display', Georgia, 'Times New Roman', serif`,
+        body: `'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`,
     },
     colors: {
         // Brand gold. 500 is the original; the other steps were missing, so gold.100/600 etc.

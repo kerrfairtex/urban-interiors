@@ -44,11 +44,11 @@ const Navbar = ({ search }) => {
                     cursor={'pointer'}
                     onClick={() => router.replace('/')}>
                     <Text
+                        fontFamily={'heading'}
                         fontWeight={'semibold'}
-                        fontSize={{ base: 'sm', md: 'md' }}
-                        letterSpacing={'widest'}
+                        fontSize={{ base: 'lg', md: 'xl' }}
+                        letterSpacing={'wide'}
                         textColor={'text.primary'}
-                        textTransform={'uppercase'}
                         transition={'all .4s'}
                         _groupHover={{ color: 'gold.500' }}>
                         Ka Elton Furniture
@@ -292,7 +292,7 @@ const Navbar = ({ search }) => {
                     <DrawerOverlay />
                     <DrawerContent>
                         <DrawerCloseButton />
-                        <DrawerHeader>Ka Elton Furniture</DrawerHeader>
+                        <DrawerHeader fontFamily={'heading'} fontWeight={'semibold'}>Ka Elton Furniture</DrawerHeader>
 
                         <DrawerBody>
                             {

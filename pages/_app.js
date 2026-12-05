@@ -1,12 +1,15 @@
 import { ChakraProvider } from '@chakra-ui/react'
 import Layout from '../components/Layout'
-import '@fontsource/plus-jakarta-sans/300.css'
-import '@fontsource/plus-jakarta-sans/400.css'
-import '@fontsource/plus-jakarta-sans/500.css'
-import '@fontsource/plus-jakarta-sans/600.css'
-import '@fontsource/plus-jakarta-sans/700.css'
-import '@fontsource/plus-jakarta-sans/800.css'
-import '@fontsource/great-vibes/latin-400'
+// Headings and the name: Playfair Display, a classic serif. Everything else: Source Sans 3.
+import '@fontsource/playfair-display/latin-500.css'
+import '@fontsource/playfair-display/latin-600.css'
+import '@fontsource/playfair-display/latin-700.css'
+import '@fontsource/playfair-display/latin-600-italic.css'
+import '@fontsource/source-sans-3/latin-300.css'
+import '@fontsource/source-sans-3/latin-400.css'
+import '@fontsource/source-sans-3/latin-500.css'
+import '@fontsource/source-sans-3/latin-600.css'
+import '@fontsource/source-sans-3/latin-700.css'
 
 import '../styles/globals.css'
 
