@@ -312,3 +312,5 @@ Pixabay photos: Pixabay Content License (free for commercial use, no attribution
 - all-wood/carved-lattice-double-door.jpg: https://clevelandart.org/art/1915.565
 - all-wood/carved-twelve-panel-door.jpg: https://clevelandart.org/art/1949.417
 - all-wood/carved-portrait-panel-door.jpg: https://clevelandart.org/art/1949.417.2
+- all-wood/two-tier-wooden-display-stand.jpg: https://pixabay.com/photos/wood-book-shelf-library-furniture-248882/
+- all-wood/open-cube-bookcase.jpg: https://pixabay.com/photos/bookshelf-books-profession-read-492637/
