@@ -24,7 +24,7 @@ const Tile = ({ icon, label, value, note, onClick, highlight }) => (
             {icon}
             <Text fontSize={'xs'} fontWeight={'medium'}>{label}</Text>
         </HStack>
-        <Text fontSize={'2xl'} fontWeight={'bold'} lineHeight={1.2}>{value}</Text>
+        <Text fontSize={{ base: 'lg', sm: 'xl', md: '2xl' }} fontWeight={'bold'} lineHeight={1.2} overflowWrap={'anywhere'}>{value}</Text>
         {note && <Text fontSize={'xs'} color={'text.secondary'} marginTop={1}>{note}</Text>}
     </Box>
 )

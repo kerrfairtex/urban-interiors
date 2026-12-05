@@ -95,7 +95,7 @@ const Navbar = ({ search }) => {
                         }}
                     />
                     <InputRightElement mr={'1.8rem'}>
-                        <Button size={'sm'} paddingY={'5'}
+                        <Button size={'sm'} paddingX={12} paddingY={'5'} fontSize={'md'}
                             onClick={() => search(searchTerm.toLowerCase().trim())}>
                             Search
                         </Button>

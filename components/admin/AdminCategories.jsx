@@ -162,7 +162,7 @@ const AdminCategories = () => {
                             </Text>
                         </Box>
 
-                        <HStack spacing={2} flexShrink={0}>
+                        <HStack spacing={2} flexShrink={0} flexWrap={'wrap'} rowGap={2}>
                             {c.image &&
                                 <Button size={'sm'} variant={'ghost'} textTransform={'none'} isDisabled={!!busy}
                                     onClick={() => run(c.slug, 'PATCH', { slug: c.slug, image: null }, 'Cover photo removed')}>

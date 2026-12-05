@@ -47,7 +47,7 @@ const ViewInquiries = () => {
                     {q.message && <Text mt={2} fontSize={'sm'} whiteSpace={'pre-wrap'}>{q.message}</Text>}
                     <HStack mt={3} justify={'space-between'} flexWrap={'wrap'}>
                         <Text fontSize={'xs'} textColor={'text.muted'}>{new Date(q.createdAt).toLocaleString('en-PH')}</Text>
-                        <HStack>
+                        <HStack flexWrap={'wrap'}>
                             {['New', 'Replied', 'Closed'].map(s => (
                                 <Button key={s} size={'xs'} variant={q.status === s ? 'solid' : 'ghost'} borderWidth={1}
                                     onClick={() => setStatus(q.id, s)}>{s}</Button>

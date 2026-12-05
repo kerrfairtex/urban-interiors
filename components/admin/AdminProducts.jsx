@@ -133,7 +133,7 @@ const AdminProducts = () => {
                                 {p.updatedAt ? ` · Edited ${formatDate(p.updatedAt)}` : ''}
                             </Text>
                         </Box>
-                        <HStack spacing={2} flexShrink={0}>
+                        <HStack spacing={2} flexShrink={0} flexWrap={'wrap'} rowGap={2}>
                             <Button size={'sm'} textTransform={'none'} onClick={() => setEditing(p)}>Edit</Button>
                             <Button size={'sm'} variant={'outline'} textTransform={'none'} isLoading={busyId === p.pid}
                                 onClick={() => toggleHidden(p)}>

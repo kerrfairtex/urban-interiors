@@ -1,4 +1,4 @@
-import { Flex, Tab, TabList, TabPanel, TabPanels, Tabs, Text } from "@chakra-ui/react";
+import { Flex, Tab, TabList, TabPanel, TabPanels, Tabs, Text, useBreakpointValue } from "@chakra-ui/react";
 import AdminProducts from "../components/admin/AdminProducts"
 import Dashboard from "../components/admin/Dashboard"
 import AdminCategories from "../components/admin/AdminCategories"
@@ -23,6 +23,8 @@ const Admin = () => {
 	const isAdmin = !profile.isEmpty && profile.isAdmin
 	const TABS = ['dashboard', 'products', 'categories', 'gallery', 'orders', 'customers', 'inquiries', 'bulk', 'settings']
 	const [tab, setTab] = useState(0)
+	// Wide screens: tabs share the row. Narrower: natural widths, and the row scrolls sideways.
+	const fitted = useBreakpointValue({ base: false, xl: true })
 
 	// Signed out: the admin sign-in (no sign-up). Signed-in customers: "Admins only".
 	// The API also rejects non-admins; this just keeps the page hidden from them.
@@ -48,8 +50,8 @@ const Admin = () => {
 				Admin
 			</Text>
 
-			<Tabs variant='enclosed' isFitted index={tab} onChange={setTab} isLazy lazyBehavior='keepMounted'>
-				<TabList>
+			<Tabs variant='enclosed' isFitted={!!fitted} index={tab} onChange={setTab} isLazy lazyBehavior='keepMounted'>
+				<TabList overflowX={'auto'} overflowY={'hidden'} whiteSpace={'nowrap'} sx={{ scrollbarWidth: 'thin' }}>
 					<Tab>Dashboard</Tab>
 					<Tab>Products</Tab>
 					<Tab>Categories</Tab>

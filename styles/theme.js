@@ -78,14 +78,15 @@ export const theme = extendTheme({
     components: {
         Button: {
             variants: {
-                'solid': {
+                // Big buttons get generous padding; size sm/xs ones (admin rows, chips) stay compact.
+                'solid': ({ size }) => ({
                     borderRadius: 'md',
-                    fontSize: 'md',
+                    fontSize: size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md',
                     fontWeight: 'semibold',
                     bg: 'hsl(38, 58%, 47%)',
                     color: 'white',
-                    paddingX: 12,
-                    paddingY: 6,
+                    paddingX: size === 'xs' ? 2 : size === 'sm' ? 3 : 12,
+                    paddingY: size === 'xs' || size === 'sm' ? undefined : 6,
                     textAlign: 'center',
                     border: '1px',
                     borderColor: 'gold.500',
@@ -102,7 +103,7 @@ export const theme = extendTheme({
                     _focus: {
                         boxShadow: '0 0 1px 4px hsl(38, 58%, 47%, 0.35)'
                     }
-                },
+                }),
                 'secondary': {
                     fontWeight: 'normal',
                     fontSize: 'xs',

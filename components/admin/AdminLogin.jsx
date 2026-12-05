@@ -59,7 +59,7 @@ export const NoAdminAccess = ({ email }) => {
     return (
         <Card>
             <Heading title={'Admins only'} sub={`${email || 'This account'} doesn’t have admin access.`} />
-            <Button textTransform={'none'} onClick={leave}>Sign out and use an admin account</Button>
+            <Button textTransform={'none'} onClick={leave} whiteSpace={'normal'} height={'auto'} paddingY={3} paddingX={6}>Sign out and use an admin account</Button>
             <Button as={NextLink} href={'/'} variant={'ghost'} textTransform={'none'}>Back to the shop</Button>
         </Card>
     )
