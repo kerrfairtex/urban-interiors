@@ -40,3 +40,5 @@ next-env.d.ts
 
 # crash dumps
 core
+.pexels-key
+.pixabay-key
