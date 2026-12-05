@@ -12,7 +12,7 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
         return window.location.href.split('#')[0]
     }
 
-    const copyLink = async () => {
+    const copyLink = async (hint) => {
         const productUrl = getShareUrl()
         try {
             if (navigator.clipboard?.writeText) {
@@ -29,7 +29,7 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
                 field.remove()
                 if (!copied) throw new Error('copy failed')
             }
-            toast({ title: 'Product link copied', status: 'success', duration: 2500, isClosable: true })
+            toast({ title: 'Product link copied', description: hint, status: 'success', duration: hint ? 5000 : 2500, isClosable: true })
         } catch {
             toast({ title: 'Could not copy link', description: productUrl, status: 'error', duration: 4000, isClosable: true })
         }
@@ -46,11 +46,12 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
             try {
                 await navigator.share({ title, url: productUrl })
             } catch (error) {
-                if (error.name !== 'AbortError') copyLink()
+                if (error.name !== 'AbortError') copyLink('Paste it in Instagram or TikTok.')
             }
             return
         }
-        await copyLink()
+        // Most desktop browsers have no share menu: copy the link instead.
+        await copyLink('Paste it in your Instagram or TikTok post or message.')
     }
 
     return (
@@ -78,8 +79,9 @@ const ShareProduct = ({ url, title, onClick, floating = false }) => {
                 <MenuItem onClick={(event) => { event.stopPropagation(); openFacebookShare() }}>Facebook or a Facebook group</MenuItem>
                 <MenuItem onClick={(event) => {
                     event.stopPropagation()
+                    // Copy first: once the new tab has focus, the browser refuses to write to the clipboard.
+                    copyLink('Paste it in your Marketplace listing description.')
                     window.open(marketplaceCreate, '_blank', 'noopener,noreferrer')
-                    copyLink()
                 }}>Facebook Marketplace (copy link)</MenuItem>
                 <MenuItem onClick={(event) => { event.stopPropagation(); shareToDevice() }}>Instagram or TikTok (share menu)</MenuItem>
                 <MenuItem onClick={(event) => { event.stopPropagation(); copyLink() }}>Copy product link</MenuItem>
