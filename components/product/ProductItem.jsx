@@ -108,9 +108,8 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                 textAlign={'start'}
                 padding={2}
                 w={'full'}
-                overflow={'hidden'}
-                whiteSpace={'nowrap'}
-                textOverflow={'ellipsis'}>
+                noOfLines={3}
+                title={productTitle}>
                 {productTitle}
             </Text>
 

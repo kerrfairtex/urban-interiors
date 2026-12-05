@@ -51,9 +51,9 @@ const LoadingSkeleton = () => {
     return (
         <Grid
             gridTemplateColumns={{
-                base: 'repeat(2, 1fr)',
-                md: 'repeat(3, 1fr)',
-                lg: 'repeat(5, 1fr)'
+                base: 'repeat(2, minmax(0, 1fr))',
+                md: 'repeat(3, minmax(0, 1fr))',
+                lg: 'repeat(5, minmax(0, 1fr))'
             }}
             rowGap={{ base: 2, lg: 8 }}
             columnGap={{ base: 2, lg: 8 }}
@@ -357,9 +357,9 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                         <Grid
                             w={'full'}
                             gridTemplateColumns={{
-                                base: 'repeat(2, 1fr)',
-                                md: 'repeat(3, 1fr)',
-                                lg: 'repeat(5, 1fr)'
+                                base: 'repeat(2, minmax(0, 1fr))',
+                                md: 'repeat(3, minmax(0, 1fr))',
+                                lg: 'repeat(5, minmax(0, 1fr))'
                             }}
                             rowGap={{ base: 4, lg: 8 }}
                             columnGap={{ base: 4, lg: 8 }}

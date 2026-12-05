@@ -15,9 +15,9 @@ const LoadingSkeleton = () => {
     return (
         <Grid
             gridTemplateColumns={{
-                base: 'repeat(2, 1fr)',
-                md: 'repeat(3, 1fr)',
-                lg: 'repeat(5, 1fr)'
+                base: 'repeat(2, minmax(0, 1fr))',
+                md: 'repeat(3, minmax(0, 1fr))',
+                lg: 'repeat(5, minmax(0, 1fr))'
             }}
             rowGap={{ base: 2, lg: 8 }}
             columnGap={{ base: 2, lg: 8 }}
@@ -101,10 +101,9 @@ const FeaturedItem = ({ productId, productName, productPrice,
                 fontWeight={'normal'}
                 fontSize={'sm'}
                 textColor={'text.primary'}
-                overflow={'hidden'}
-                whiteSpace={'nowrap'}
+                noOfLines={3}
                 paddingTop={2}
-                textOverflow={'ellipsis'}>
+                title={productName}>
                 {productName}
             </Text>
 
@@ -121,6 +120,7 @@ const FeaturedItem = ({ productId, productName, productPrice,
                 variant={'secondary'}
                 rounded={'lg'}
                 paddingY={6}
+                paddingX={{ base: 3, md: 12 }}
                 w={'full'}
                 fontWeight={'bold'}
                 backgroundColor={'#291E0B'}
@@ -188,9 +188,9 @@ const ProductCollection = ({ productState }) => {
     return (
         <Grid
             gridTemplateColumns={{
-                base: 'repeat(2, 1fr)',
-                md: 'repeat(3, 1fr)',
-                lg: 'repeat(5, 1fr)'
+                base: 'repeat(2, minmax(0, 1fr))',
+                md: 'repeat(3, minmax(0, 1fr))',
+                lg: 'repeat(5, minmax(0, 1fr))'
             }}
             rowGap={{ base: 2, lg: 8 }}
             columnGap={{ base: 2, lg: 8 }}
@@ -284,10 +284,12 @@ const Featured = ({ getProductsBySubCategory }) => {
                 size={{base: 'sm', md: 'md'}}
                 onChange={(index) => fetchSubCategory(index)}>
                 <TabList
-                    paddingX={{ base: 6, lg: 0 }}>
+                    paddingX={{ base: 6, lg: 0 }}
+                    flexWrap={'wrap'}
+                    justifyContent={'center'}>
                     {
                         subCategory.map((item, index) =>
-                            <Tab key={index}>{item}</Tab>
+                            <Tab key={index} paddingX={{ base: 2.5, md: 4 }}>{item}</Tab>
                         )
                     }
                 </TabList>

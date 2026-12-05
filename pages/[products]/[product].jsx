@@ -469,15 +469,15 @@ const ProductDetail =
                                     </Button>
                                     :
                                     <Button w={'full'} variant={'solid'} isLoading={adding} leftIcon={<ShoppingCart size={18} />} onClick={handleAdd}>
-                                        {cartProduct ? `Update cart to this selection · ${peso(price)}` : `Add to cart · ${peso(price)}`}
+                                        {cartProduct ? `Update cart · ${peso(price)}` : `Add to cart · ${peso(price)}`}
                                     </Button>}
 
                                 <HStack w={'full'}>
                                     <ShareProduct title={product.productName} />
-                                    <Button flex={1} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
+                                    <Button flex={1} minW={0} paddingX={3} whiteSpace={'normal'} height={'auto'} minH={10} paddingY={2} textTransform={'none'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>
-                                    <Button as={'a'} href={`tel:${STORE_PHONE}`} flex={1} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<Phone size={18} />}>
+                                    <Button as={'a'} href={`tel:${STORE_PHONE}`} flex={1} minW={0} paddingX={3} whiteSpace={'normal'} height={'auto'} minH={10} paddingY={2} textTransform={'none'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<Phone size={18} />}>
                                         Call us
                                     </Button>
                                 </HStack>
