@@ -344,7 +344,8 @@ const ProductDetail =
                 flexDirection={'column'}
                 alignItems={'start'}>
 
-                <Meta title={product ? `${product.productName} | Ka Elton Furniture` : 'Please wait... | Ka Elton Furniture'} />
+                <Meta title={product ? `${product.productName} | Ka Elton Furniture` : 'Please wait... | Ka Elton Furniture'}
+                    {...(product?.desc ? { description: product.desc.slice(0, 160) } : {})} />
                 <ToastContainer />
 
                 <Breadcrumb

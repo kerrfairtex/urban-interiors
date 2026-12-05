@@ -17,7 +17,7 @@ Meta.defaultProps = {
     title: 'Ka Elton Furniture',
     keywords: 'furniture, dining, office chair, bedroom furniture, \
          sofa, couch, pallet, bed, wardrobe, shoe-rack, chair, table, tv stand, tv console',
-    description: ''
+    description: 'Handcrafted solid wood furniture made to order in our workshop in Ronda, Cebu: beds, sofas, dining sets, cabinets, shelves and doors.'
 }
 
 export default Meta

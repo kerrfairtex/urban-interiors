@@ -267,7 +267,8 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
             alignItems={'center'}>
 
             <ToastContainer />
-            <Meta title={`${categoryTitle(path)} | Ka Elton Furniture`} />
+            <Meta title={`${categoryTitle(path)} | Ka Elton Furniture`}
+                description={`${categoryTitle(path)} handcrafted in solid wood and made to order in Ronda, Cebu. Choose the size, finish and options you need.`} />
 
             <Flex
                 alignItems={'center'}
@@ -291,7 +292,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     </BreadcrumbItem>
 
                     <BreadcrumbItem textColor={'text.primary'} textTransform={'capitalize'} isCurrentPage>
-                        <Text>{categoryTitle(path)}</Text>
+                        <Text as={'h1'} fontSize={'inherit'} fontWeight={'inherit'}>{categoryTitle(path)}</Text>
                     </BreadcrumbItem>
                 </Breadcrumb>
 
