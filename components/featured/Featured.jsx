@@ -160,7 +160,7 @@ const ProductCollection = ({ productState }) => {
                     size={'150px'}>
                     <Image
                         src={noProduct}
-                        alt={'Not match found'}
+                        alt={''}
                         width={100}
                     />
                 </Circle>
@@ -169,7 +169,7 @@ const ProductCollection = ({ productState }) => {
                     fontWeight={'bold'}
                     fontSize={'2xl'}
                     textColor={'text.primary'}>
-                    No products found!
+                    Nothing here yet
                 </Text>
 
                 <Text
@@ -178,7 +178,7 @@ const ProductCollection = ({ productState }) => {
                     textColor={'text.primary'}
                     noOfLines={3}
                     maxW={'md'}>
-                    Unfortunately, we couldn&apos;t find any products for this collection at the moment. Please come back later for updated inventory.
+                    We&apos;re adding pieces to this collection. Have a look at all our furniture in the meantime.
                 </Text>
 
             </VStack>
@@ -215,6 +215,7 @@ const ProductCollection = ({ productState }) => {
 
 const Featured = ({ getProductsBySubCategory }) => {
     const subCategory = ['Trending', 'Featured', 'On Sale', 'New Arrival']
+    const TAB_LABELS = { 'Trending': 'Popular', 'Featured': 'Our picks', 'On Sale': 'On sale', 'New Arrival': 'New arrivals' }
 
     const productState = useSelector((state) => state.products)
 
@@ -255,7 +256,7 @@ const Featured = ({ getProductsBySubCategory }) => {
                 textAlign={'center'}
                 textColor={'text.primary'}
                 paddingX={{ base: 6, lg: 0 }}>
-                Our Products
+                Our furniture
             </Text>
             <Text
                 fontWeight={'medium'}
@@ -264,7 +265,7 @@ const Featured = ({ getProductsBySubCategory }) => {
                 marginTop={1}
                 textAlign={{ base: 'center' }}
                 paddingX={{ base: 6, lg: 0 }}>
-                Discover varieties of selected amazing products collection
+                A few favourites from our workshop. Every piece is made to order.
             </Text>
 
             <Button
@@ -273,7 +274,7 @@ const Featured = ({ getProductsBySubCategory }) => {
                 borderColor={'border.strong'}
                 onClick={() => router.push('/products')}
                 _hover={{ borderColor: 'gold.500', color: 'accent.text' }}>
-                Shop all products
+                Shop all furniture
             </Button>
 
             <Tabs
@@ -289,7 +290,7 @@ const Featured = ({ getProductsBySubCategory }) => {
                     justifyContent={'center'}>
                     {
                         subCategory.map((item, index) =>
-                            <Tab key={index} paddingX={{ base: 2.5, md: 4 }}>{item}</Tab>
+                            <Tab key={index} paddingX={{ base: 2.5, md: 4 }}>{TAB_LABELS[item] || item}</Tab>
                         )
                     }
                 </TabList>

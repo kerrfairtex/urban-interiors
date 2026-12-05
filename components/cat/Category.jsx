@@ -110,14 +110,14 @@ const Category = () => {
                     fontSize={{ base: '2xl', lg: '3xl' }}
                     textAlign={'center'}
                     textColor={'text.primary'}>
-                    Browse by Category
+                    Shop by category
                 </Text>
                 <Text
                     fontWeight={'medium'}
                     fontSize={'sm'}
                     textColor={'text.body'}
                     marginTop={1}>
-                    Choose from wide variety of items
+                    Beds, tables, cabinets, doors and more, all in solid wood
                 </Text>
             </Flex>
 

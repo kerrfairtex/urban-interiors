@@ -31,9 +31,9 @@ export const CONTENT_SECTIONS = [
     {
         key: 'home', title: 'Homepage',
         fields: [
-            { key: 'heroTitle', label: 'Headline', type: 'text', max: 80, default: 'Discover innovative ways to', required: true },
-            { key: 'heroHighlight', label: 'Highlighted last words', type: 'text', max: 40, default: 'decorate', help: 'Shown in gold italics after the headline.' },
-            { key: 'heroText', label: 'Text under the headline', type: 'textarea', max: 300, default: 'We are passionate about creating beautiful spaces that inspire and delight. Shop with us to get amazing offers.' }
+            { key: 'heroTitle', label: 'Headline', type: 'text', max: 80, default: 'Solid wood furniture, handmade in', required: true, legacy: ['Discover innovative ways to'] },
+            { key: 'heroHighlight', label: 'Highlighted last words', type: 'text', max: 40, default: 'Cebu', help: 'Shown in gold italics after the headline.', legacy: ['decorate'] },
+            { key: 'heroText', label: 'Text under the headline', type: 'textarea', max: 300, default: 'Beds, sofas, dining sets, cabinets and doors, built by our own craftsmen in Ronda and made to order in the size and finish you choose.', legacy: ['We are passionate about creating beautiful spaces that inspire and delight. Shop with us to get amazing offers.'] }
         ]
     },
     {
@@ -47,7 +47,7 @@ export const CONTENT_SECTIONS = [
     {
         key: 'footer', title: 'Footer',
         fields: [
-            { key: 'blurb', label: 'About the shop (footer text)', type: 'textarea', max: 400, default: 'Ka Elton Furniture specializes in creating high-quality, handcrafted household furniture. We also offer assembly services for IKEA products, ensuring that customers can enjoy their new furniture quickly and easily.' }
+            { key: 'blurb', label: 'About the shop (footer text)', type: 'textarea', max: 400, default: 'Ka Elton Furniture makes solid wood furniture by hand in our own workshop in Ronda, Cebu. We also assemble IKEA furniture, so your new pieces are ready to use quickly.', legacy: ['Ka Elton Furniture specializes in creating high-quality, handcrafted household furniture. We also offer assembly services for IKEA products, ensuring that customers can enjoy their new furniture quickly and easily.'] }
         ]
     }
 ]
@@ -73,7 +73,8 @@ export const cleanContent = (raw, { strict = false } = {}) => {
         out[s.key] = {}
         for (const f of s.fields) {
             const given = raw?.[s.key]?.[f.key]
-            if (given === undefined) { out[s.key][f.key] = f.default; continue }
+            // undefined, or a saved copy of an earlier default wording: use today's default
+            if (given === undefined || f.legacy?.includes(String(given).trim())) { out[s.key][f.key] = f.default; continue }
             const r = checkField(f, given)
             if (r.error) {
                 if (strict) return { error: r.error }
