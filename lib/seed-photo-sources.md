@@ -314,3 +314,107 @@ Pixabay photos: Pixabay Content License (free for commercial use, no attribution
 - all-wood/carved-portrait-panel-door.jpg: https://clevelandart.org/art/1949.417.2
 - all-wood/two-tier-wooden-display-stand.jpg: https://pixabay.com/photos/wood-book-shelf-library-furniture-248882/
 - all-wood/open-cube-bookcase.jpg: https://pixabay.com/photos/bookshelf-books-profession-read-492637/
+
+Ten-product 5-view batch (solid wood, Pexels similar-style photos):
+
+### oak-slatted-chair
+- oak-slatted-chair-front.webp: https://www.pexels.com/photo/19482917/
+- oak-slatted-chair-back.webp: https://www.pexels.com/photo/18163083/
+- oak-slatted-chair-side.webp: https://www.pexels.com/photo/4627517/
+- oak-slatted-chair-top.webp: https://www.pexels.com/photo/19344608/
+- oak-slatted-chair-detail.webp: https://www.pexels.com/photo/4627516/
+
+### oak-six-seat-dining-set
+- oak-six-seat-dining-set-front.webp: https://www.pexels.com/photo/15948527/
+- oak-six-seat-dining-set-back.webp: https://www.pexels.com/photo/7538106/
+- oak-six-seat-dining-set-side.webp: https://www.pexels.com/photo/11403827/
+- oak-six-seat-dining-set-top.webp: https://www.pexels.com/photo/38090314/
+- oak-six-seat-dining-set-detail.webp: https://www.pexels.com/photo/14320922/
+
+### walnut-nightstand
+- walnut-nightstand-front.webp: https://www.pexels.com/photo/707579/
+- walnut-nightstand-back.webp: https://www.pexels.com/photo/39364888/
+- walnut-nightstand-side.webp: https://www.pexels.com/photo/4440214/
+- walnut-nightstand-top.webp: https://www.pexels.com/photo/20035935/
+- walnut-nightstand-detail.webp: https://www.pexels.com/photo/39662136/
+
+### walnut-six-drawer-dresser
+- walnut-six-drawer-dresser-front.webp: https://www.pexels.com/photo/17960262/
+- walnut-six-drawer-dresser-back.webp: https://www.pexels.com/photo/11643074/
+- walnut-six-drawer-dresser-side.webp: https://www.pexels.com/photo/5825540/
+- walnut-six-drawer-dresser-top.webp: https://www.pexels.com/photo/5644688/
+- walnut-six-drawer-dresser-detail.webp: https://www.pexels.com/photo/38768998/
+
+### pine-two-door-wardrobe
+- pine-two-door-wardrobe-front.webp: https://www.pexels.com/photo/19962637/
+- pine-two-door-wardrobe-back.webp: https://www.pexels.com/photo/40475239/
+- pine-two-door-wardrobe-side.webp: https://www.pexels.com/photo/38697207/
+- pine-two-door-wardrobe-top.webp: https://www.pexels.com/photo/6508355/
+- pine-two-door-wardrobe-detail.webp: https://www.pexels.com/photo/5644281/
+
+### acacia-shoe-rack
+- acacia-shoe-rack-front.webp: https://www.pexels.com/photo/32761387/
+- acacia-shoe-rack-back.webp: https://www.pexels.com/photo/1556761/
+- acacia-shoe-rack-side.webp: https://www.pexels.com/photo/36738046/
+- acacia-shoe-rack-top.webp: https://www.pexels.com/photo/34558080/
+- acacia-shoe-rack-detail.webp: https://www.pexels.com/photo/813701/
+
+### walnut-tv-console
+- walnut-tv-console-front.webp: https://www.pexels.com/photo/16707770/
+- walnut-tv-console-back.webp: https://www.pexels.com/photo/6020432/
+- walnut-tv-console-side.webp: https://www.pexels.com/photo/6580225/
+- walnut-tv-console-top.webp: https://www.pexels.com/photo/7689335/
+- walnut-tv-console-detail.webp: https://www.pexels.com/photo/18499406/
+
+### teak-backless-bench
+- teak-backless-bench-front.webp: https://www.pexels.com/photo/11112741/
+- teak-backless-bench-back.webp: https://www.pexels.com/photo/34167391/
+- teak-backless-bench-side.webp: https://www.pexels.com/photo/27130289/
+- teak-backless-bench-top.webp: https://www.pexels.com/photo/289445/
+- teak-backless-bench-detail.webp: https://www.pexels.com/photo/13041128/
+
+### oak-paneled-door
+- oak-paneled-door-front.webp: https://www.pexels.com/photo/14758882/
+- oak-paneled-door-back.webp: https://www.pexels.com/photo/16550173/
+- oak-paneled-door-side.webp: https://www.pexels.com/photo/34038734/
+- oak-paneled-door-top.webp: https://www.pexels.com/photo/10118851/
+- oak-paneled-door-detail.webp: https://www.pexels.com/photo/11051736/
+
+### teak-carved-settee
+- teak-carved-settee-front.webp: https://www.pexels.com/photo/11112741/
+- teak-carved-settee-back.webp: https://www.pexels.com/photo/34167389/
+- teak-carved-settee-side.webp: https://www.pexels.com/photo/289445/
+- teak-carved-settee-top.webp: https://www.pexels.com/photo/13041128/
+- teak-carved-settee-detail.webp: https://www.pexels.com/photo/11098241/
+
+Four-product bed, coffee-table, desk and shelf batch (solid wood, Pexels similar-style photos):
+
+### walnut-platform-bed
+
+- front.webp: https://www.pexels.com/photo/17219683/
+- back.webp: https://www.pexels.com/photo/7055750/
+- side.webp: https://www.pexels.com/photo/9899843/
+- detail.webp: https://www.pexels.com/photo/15792555/
+
+### walnut-coffee-table
+
+- front.webp: https://www.pexels.com/photo/19353446/
+- back.webp: https://www.pexels.com/photo/38369498/
+- side.webp: https://www.pexels.com/photo/13949006/
+- top.webp: https://www.pexels.com/photo/29686269/
+- detail.webp: https://www.pexels.com/photo/17349093/
+
+### pine-writing-desk
+
+- front.webp: https://www.pexels.com/photo/8250983/
+- back.webp: https://www.pexels.com/photo/1143966/
+- top.webp: https://www.pexels.com/photo/5825704/
+- detail.webp: https://www.pexels.com/photo/8250965/
+
+### acacia-three-tier-shelf
+
+- front.webp: https://www.pexels.com/photo/10778101/
+- back.webp: https://www.pexels.com/photo/4503950/
+- side.webp: https://www.pexels.com/photo/39239290/
+- top.webp: https://www.pexels.com/photo/18967479/
+- detail.webp: https://www.pexels.com/photo/39239289/
