@@ -40,8 +40,8 @@ const writeClipboard = async (text) => {
 
 const Network = ({ label, icon, color, onClick }) => (
     <Flex as={'button'} type={'button'} onClick={onClick} flexDirection={'column'} alignItems={'center'} gap={1.5}
-        padding={2} rounded={'md'} _hover={{ bg: 'bg.subtle' }} _focusVisible={{ boxShadow: 'outline' }}>
-        <Flex boxSize={'48px'} rounded={'full'} bg={color} color={'white'} alignItems={'center'} justifyContent={'center'} fontSize={'22px'}>
+        paddingX={{ base: 0.5, sm: 2 }} paddingY={2} minWidth={0} rounded={'md'} _hover={{ bg: 'bg.subtle' }} _focusVisible={{ boxShadow: 'outline' }}>
+        <Flex boxSize={{ base: '44px', sm: '48px' }} flexShrink={0} rounded={'full'} bg={color} color={'white'} alignItems={'center'} justifyContent={'center'} fontSize={'22px'}>
             {icon}
         </Flex>
         <Text fontSize={'xs'} color={'text.primary'}>{label}</Text>
@@ -166,7 +166,7 @@ const ShareProduct = ({ url, title, image, price, variant = 'button' }) => {
                         </Text>
                         <InputGroup size={'md'} marginTop={1}>
                             <Input id={'share-link'} ref={linkRef} readOnly value={panel.isOpen ? link() : ''} paddingRight={'6.5rem'}
-                                fontSize={'sm'} onFocus={e => e.target.select()} />
+                                fontSize={{ base: 'md', sm: 'sm' }} onFocus={e => e.target.select()} />
                             <InputRightElement width={'6rem'} paddingRight={1}>
                                 <Button size={'sm'} width={'full'} textTransform={'none'} onClick={copy}
                                     leftIcon={copied ? <Check size={16} weight={'bold'} /> : <Copy size={16} />}
