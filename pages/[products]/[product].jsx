@@ -473,7 +473,7 @@ const ProductDetail =
                                     </Button>}
 
                                 <HStack w={'full'}>
-                                    <ShareProduct title={product.productName} />
+                                    <ShareProduct title={product.productName} image={product.images?.[0]} price={peso(price)} />
                                     <Button flex={1} minW={0} paddingX={3} whiteSpace={'normal'} height={'auto'} minH={10} paddingY={2} textTransform={'none'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>

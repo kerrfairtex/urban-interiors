@@ -30,10 +30,11 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
             }}>
 
             <ShareProduct
+                variant={'icon'}
                 title={productTitle}
                 url={`/${catPath}/${productId}`}
-                floating
-                onClick={(event) => event.stopPropagation()}
+                image={productImg}
+                price={productPrice}
             />
 
             <Box
