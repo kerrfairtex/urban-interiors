@@ -4,16 +4,20 @@ import {
     AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
     Badge, Box, Button, Flex, HStack, Image, Input, InputGroup, InputLeftElement, Select, Spinner, Stack, Text, VStack
 } from '@chakra-ui/react'
-import { MagnifyingGlass, Plus } from 'phosphor-react'
+import { CloudArrowUp, MagnifyingGlass, Plus } from 'phosphor-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 
 import ProductForm from './ProductForm'
 import { api } from '../../utils/api'
+import { copyToSupabase, isOldBlobPhoto } from '../../utils/moveOldPhoto'
 import { titleFor } from '../../utils/categories'
 import { useAdminCategories } from './useAdminCategories'
 import { formatDate } from '../../utils/orderTracking'
 import { priceLabel } from '../../utils/productOptions'
+
+// Every photo a product uses: its photos and its view photos (front, side, ...).
+const photosOf = (p) => [...new Set([...(p.images || []), ...Object.values(p.details?.views || {})])]
 
 const AdminProducts = () => {
     const CATEGORIES = useAdminCategories()
@@ -27,6 +31,7 @@ const AdminProducts = () => {
     const [editing, setEditing] = useState(null)
     const [busyId, setBusyId] = useState(null)
     const [deleting, setDeleting] = useState(null)
+    const [moving, setMoving] = useState('')
     const cancelRef = useRef()
 
     const load = () => {
@@ -49,6 +54,32 @@ const AdminProducts = () => {
         const rest = (list || []).filter(p => p.pid !== saved.pid)
         return [saved, ...rest]
     })
+
+    // Moves every old Blob photo on every product to Supabase as a smaller copy, one at a
+    // time in this browser, then points the product at the copy. A photo shared by several
+    // products is uploaded once. The Blob originals stay as a backup.
+    const moveOldPhotos = async () => {
+        const jobs = (products || []).flatMap(p => photosOf(p).filter(isOldBlobPhoto).map(url => ({ pid: p.pid, folder: p.category || 'misc', url })))
+        const copies = {}
+        let moved = 0
+        const failed = []
+        for (const [i, job] of jobs.entries()) {
+            setMoving(`Moving ${i + 1} of ${jobs.length}…`)
+            try {
+                copies[job.url] = copies[job.url] || await copyToSupabase(job.url, job.folder)
+                const { product } = await api('/api/admin/products', {
+                    method: 'PATCH', body: { id: job.pid, replaceImage: { from: job.url, to: copies[job.url] } }
+                })
+                setProducts(list => list.map(x => (x.pid === product.pid ? product : x)))
+                moved++
+            } catch (e) {
+                failed.push(e.message)
+            }
+        }
+        setMoving('')
+        if (moved) toast.info(`${moved} photo${moved === 1 ? '' : 's'} moved to Supabase and made smaller.`)
+        if (failed.length) toast.error(`${failed.length} photo${failed.length === 1 ? '' : 's'} couldn’t be moved (${failed[0]}). Try again.`)
+    }
 
     const toggleHidden = async (p) => {
         setBusyId(p.pid)
@@ -111,6 +142,28 @@ const AdminProducts = () => {
 
             {loadError && <Text color={'danger.text'} fontSize={'sm'}>{loadError} <Button size={'xs'} onClick={load}>Retry</Button></Text>}
             {!products && !loadError && <Flex justifyContent={'center'} paddingY={10}><Spinner /></Flex>}
+
+            {products && (() => {
+                const n = products.reduce((sum, p) => sum + photosOf(p).filter(isOldBlobPhoto).length, 0)
+                if (!n && !moving) return null
+                const items = products.filter(p => photosOf(p).some(isOldBlobPhoto)).length
+                return (
+                    <Box borderWidth={1} borderColor={'border.strong'} rounded={'md'} padding={4} bg={'bg.subtle'}>
+                        <Text fontSize={'sm'} fontWeight={'semibold'}>
+                            {n} older product photo{n === 1 ? ' is' : 's are'} stored on Vercel ({items} product{items === 1 ? '' : 's'})
+                        </Text>
+                        <Text fontSize={'xs'} color={'text.secondary'} marginTop={1} marginBottom={3}>
+                            Many are full camera size and load slowly on phones. Moving them saves a smaller copy in Supabase;
+                            the products stay the same otherwise. Keep this page open until it finishes.
+                        </Text>
+                        <Button size={'sm'} leftIcon={<CloudArrowUp size={16} />} textTransform={'none'}
+                            isLoading={!!moving} loadingText={moving} isDisabled={!!busyId}
+                            onClick={moveOldPhotos}>
+                            Move {n} photo{n === 1 ? '' : 's'} to Supabase
+                        </Button>
+                    </Box>
+                )
+            })()}
 
             {products &&
                 <Text fontSize={'sm'} color={'text.secondary'}>

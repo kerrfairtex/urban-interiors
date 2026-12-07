@@ -80,6 +80,25 @@ export default withUser(async (req, res) => {
             if (!rows.length) return res.status(404).json({ error: 'Product not found' })
             return res.status(200).json({ product: toProduct(rows[0]) })
         }
+        // Swapping one photo for another stored copy (e.g. an old Blob photo for its smaller
+        // Supabase copy) everywhere it's used on the product. Leaves updated_at alone so the
+        // product doesn't jump to the top of "latest changes".
+        if (Object.keys(req.body).every(k => k === 'id' || k === 'replaceImage')) {
+            const from = String(req.body.replaceImage?.from || '')
+            const to = String(req.body.replaceImage?.to || '')
+            if (!isStoredImage(to)) return res.status(400).json({ error: 'Upload the photo first' })
+            const current = await sql`SELECT * FROM products WHERE id = ${id}`
+            if (!current.length) return res.status(404).json({ error: 'Product not found' })
+            const row = current[0]
+            if (!imagesOf(row).has(from)) return res.status(400).json({ error: 'That photo is not on this product' })
+            const swap = (u) => (u === from ? to : u)
+            const images = (row.images || []).map(swap)
+            const views = Object.fromEntries(Object.entries(row.details?.views || {}).map(([k, u]) => [k, swap(u)]))
+            const details = row.details?.views ? { ...row.details, views } : row.details
+            const rows = await sql`UPDATE products SET images = ${images}, details = ${JSON.stringify(details || {})}::jsonb
+                                   WHERE id = ${id} RETURNING *`
+            return res.status(200).json({ product: toProduct(rows[0]) })
+        }
         // A full edit. Existing orders keep the price they were placed at; carts reprice automatically.
         const current = await sql`SELECT * FROM products WHERE id = ${id}`
         if (!current.length) return res.status(404).json({ error: 'Product not found' })

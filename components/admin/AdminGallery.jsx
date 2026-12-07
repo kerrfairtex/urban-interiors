@@ -13,9 +13,7 @@ import { useAdminCategories } from './useAdminCategories'
 import { api } from '../../utils/api'
 import { WORKSHOP_LABEL } from '../../utils/gallery'
 import { uploadImage } from '../../utils/uploadImage'
-
-// Photos uploaded before 2026-12-07 sit on Vercel Blob, mostly as full-size camera files.
-const isOldBlobPhoto = (url) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(url || '')
+import { copyToSupabase, isOldBlobPhoto } from '../../utils/moveOldPhoto'
 
 const AdminGallery = () => {
     const CATEGORIES = useAdminCategories()
@@ -84,11 +82,7 @@ const AdminGallery = () => {
         for (const [i, p] of old.entries()) {
             setMoving(`Moving ${i + 1} of ${old.length}…`)
             try {
-                const res = await fetch(p.url)
-                if (!res.ok) throw new Error(`download failed (${res.status})`)
-                const blob = await res.blob()
-                const name = decodeURIComponent(p.url.split('/').pop().split('?')[0]) || 'photo.jpg'
-                const url = await uploadImage(new File([blob], name, { type: blob.type || 'image/jpeg' }), 'gallery')
+                const url = await copyToSupabase(p.url, 'gallery')
                 const { photos: next } = await api('/api/admin/gallery', { method: 'PATCH', body: { id: p.id, url } })
                 setPhotos(next)
                 moved++
