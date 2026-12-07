@@ -41,6 +41,10 @@
         "node": "22.x"
     },
     "overrides": {
-        "zod": "^4.6.6"
+        "zod": "^4.6.6",
+        "next": {
+            "postcss": "$postcss"
+        },
+        "rimraf": "^6.1.4"
     }
 }
