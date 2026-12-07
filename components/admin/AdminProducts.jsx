@@ -10,7 +10,7 @@ import { toast } from 'react-toastify'
 
 import ProductForm from './ProductForm'
 import { api } from '../../utils/api'
-import { copyToSupabase, isOldBlobPhoto } from '../../utils/moveOldPhoto'
+import { copyToSupabase, isPhotoToMove } from '../../utils/moveOldPhoto'
 import { titleFor } from '../../utils/categories'
 import { useAdminCategories } from './useAdminCategories'
 import { formatDate } from '../../utils/orderTracking'
@@ -59,7 +59,7 @@ const AdminProducts = () => {
     // time in this browser, then points the product at the copy. A photo shared by several
     // products is uploaded once. The Blob originals stay as a backup.
     const moveOldPhotos = async () => {
-        const jobs = (products || []).flatMap(p => photosOf(p).filter(isOldBlobPhoto).map(url => ({ pid: p.pid, folder: p.category || 'misc', url })))
+        const jobs = (products || []).flatMap(p => photosOf(p).filter(isPhotoToMove).map(url => ({ pid: p.pid, folder: p.category || 'misc', url })))
         const copies = {}
         let moved = 0
         const failed = []
@@ -144,16 +144,17 @@ const AdminProducts = () => {
             {!products && !loadError && <Flex justifyContent={'center'} paddingY={10}><Spinner /></Flex>}
 
             {products && (() => {
-                const n = products.reduce((sum, p) => sum + photosOf(p).filter(isOldBlobPhoto).length, 0)
+                const n = products.reduce((sum, p) => sum + photosOf(p).filter(isPhotoToMove).length, 0)
                 if (!n && !moving) return null
-                const items = products.filter(p => photosOf(p).some(isOldBlobPhoto)).length
+                const items = products.filter(p => photosOf(p).some(isPhotoToMove)).length
                 return (
                     <Box borderWidth={1} borderColor={'border.strong'} rounded={'md'} padding={4} bg={'bg.subtle'}>
                         <Text fontSize={'sm'} fontWeight={'semibold'}>
-                            {n} older product photo{n === 1 ? ' is' : 's are'} stored on Vercel ({items} product{items === 1 ? '' : 's'})
+                            {n} product photo{n === 1 ? ' is' : 's are'} not in Supabase yet ({items} product{items === 1 ? '' : 's'})
                         </Text>
                         <Text fontSize={'xs'} color={'text.secondary'} marginTop={1} marginBottom={3}>
-                            Many are full camera size and load slowly on phones. Moving them saves a smaller copy in Supabase;
+                            Older uploads are full camera size and load slowly on phones; photo-album files are stored
+                            with the site’s code. Moving them saves a copy (shrunk if large) in Supabase;
                             the products stay the same otherwise. Keep this page open until it finishes.
                         </Text>
                         <Button size={'sm'} leftIcon={<CloudArrowUp size={16} />} textTransform={'none'}

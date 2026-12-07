@@ -13,7 +13,7 @@ import { useAdminCategories } from './useAdminCategories'
 import { api } from '../../utils/api'
 import { WORKSHOP_LABEL } from '../../utils/gallery'
 import { uploadImage } from '../../utils/uploadImage'
-import { copyToSupabase, isOldBlobPhoto } from '../../utils/moveOldPhoto'
+import { copyToSupabase, isPhotoToMove } from '../../utils/moveOldPhoto'
 
 const AdminGallery = () => {
     const CATEGORIES = useAdminCategories()
@@ -76,7 +76,7 @@ const AdminGallery = () => {
     // shrink (uploadImage does that), upload, then point the gallery entry at the new copy.
     // The Blob originals are left in place as a backup.
     const moveOldPhotos = async () => {
-        const old = photos.filter(p => isOldBlobPhoto(p.url))
+        const old = photos.filter(p => isPhotoToMove(p.url))
         let moved = 0
         const failed = []
         for (const [i, p] of old.entries()) {
@@ -142,16 +142,16 @@ const AdminGallery = () => {
             </Box>
 
             {(() => {
-                const n = photos.filter(p => isOldBlobPhoto(p.url)).length
+                const n = photos.filter(p => isPhotoToMove(p.url)).length
                 if (!n && !moving) return null
                 return (
                     <Box borderWidth={1} borderColor={'border.strong'} rounded={'md'} padding={4} bg={'bg.subtle'}>
                         <Text fontSize={'sm'} fontWeight={'semibold'}>
-                            {n} older photo{n === 1 ? ' is' : 's are'} stored on Vercel at full camera size
+                            {n} photo{n === 1 ? ' is' : 's are'} not in Supabase yet
                         </Text>
                         <Text fontSize={'xs'} color={'text.secondary'} marginTop={1} marginBottom={3}>
-                            Large photos load slowly on phones, so some may look missing on the gallery.
-                            Moving them saves a smaller copy in Supabase. Captions, categories and order stay the same.
+                            Older uploads are full camera size and load slowly on phones; photo-album files are
+                            stored with the site’s code. Moving them saves a copy (shrunk if large) in Supabase. Captions, categories and order stay the same.
                             Keep this page open until it finishes.
                         </Text>
                         <Button size={'sm'} leftIcon={<CloudArrowUp size={16} />} textTransform={'none'}
