@@ -172,7 +172,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                 Price (Peso)
                             </Text>
 
-                            <RangeSlider aria-label={['min', 'max']}
+                            <RangeSlider aria-label={PRICE_THUMB_LABELS}
                                 defaultValue={[0, 150000]}
                                 marginTop={2}
                                 onChange={(val) => setPriceRange(val)}
@@ -234,6 +234,9 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
     )
 }
 
+// Chakra's RangeSlider takes one label per thumb.
+const PRICE_THUMB_LABELS = ['Minimum price', 'Maximum price']
+
 const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const router = useRouter()
     const categories = useCategories()
@@ -248,8 +251,8 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
         = useSelector((state) => state.products)
 
     useEffect(() => {
-        fetchProducts(path, {}, null)
-    }, [path])
+        getProducts(path, {}, null)
+    }, [path, getProducts])
 
     if (error) return <Text>An error occurred.</Text>
 

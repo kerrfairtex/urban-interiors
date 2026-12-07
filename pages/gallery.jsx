@@ -6,7 +6,7 @@ import {
 import Image from 'next/image'
 import Link from 'next/link'
 import { CaretLeft, CaretRight } from 'phosphor-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import Meta from '../components/meta/Meta'
 import { WORKSHOP_LABEL } from '../utils/gallery'
@@ -27,7 +27,7 @@ const Gallery = ({ photos = [], categories = {} }) => {
 
     const shown = filter ? photos.filter(p => (p.category || WORKSHOP) === filter) : photos
     const current = open === null ? null : shown[open]
-    const step = (d) => setOpen(i => (i + d + shown.length) % shown.length)
+    const step = useCallback((d) => setOpen(i => (i + d + shown.length) % shown.length), [shown.length])
 
     useEffect(() => {
         if (open === null) return
@@ -37,7 +37,7 @@ const Gallery = ({ photos = [], categories = {} }) => {
         }
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [open, shown.length])
+    }, [open, step])
 
     const shopLink = current?.category && categories[current.category] && !categories[current.category].hidden
         ? { href: `/${current.category}`, label: `Shop ${categories[current.category].title}` } : null

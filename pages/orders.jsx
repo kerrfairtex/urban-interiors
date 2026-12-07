@@ -331,7 +331,7 @@ const Orders = ({ getOrders, cancel }) => {
 
     useEffect(() => {
         if (signedIn) getOrders()
-    }, [signedIn])
+    }, [signedIn, getOrders])
 
     if (!signedIn) return null // wait until we know who is signed in
 

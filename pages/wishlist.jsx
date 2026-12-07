@@ -151,7 +151,7 @@ const Wishlist = ({ addToCart, deleteFromWishlist }) => {
         fetchProductsByIds(wishlist ? wishlist : [])
             .then(products => setProduct(products))
             .catch(() => setProduct([]))
-    }, [signedIn])
+    }, [signedIn, wishlist])
 
     function deleteItem(id) {
         deleteFromWishlist(id, wishlist)

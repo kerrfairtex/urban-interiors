@@ -65,7 +65,8 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
     const [viewFiles, setViewFiles] = useState({})
     const [saving, setSaving] = useState('')
     const [error, setError] = useState('')
-    const original = useMemo(() => initialForm(product, CATEGORIES[0]?.slug), [product])
+    // Only the saved sizes are compared against this, so the default category isn't needed.
+    const original = useMemo(() => initialForm(product), [product])
 
     // Free the in-browser previews of newly chosen photos when the form closes.
     const previews = useRef([])

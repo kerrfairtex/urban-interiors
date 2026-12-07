@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { CaretRight, ChatCircleText, Heart, MessengerLogo, Minus, Phone, Plus, ShoppingCart } from 'phosphor-react'
 import { connect, useSelector } from 'react-redux'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast, ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
 
@@ -189,15 +189,23 @@ const SpecRow = ({ label, children }) => (
 const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) => {
     const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' })
     const [sending, setSending] = useState(false)
+    const prefilled = useRef(false)
 
+    // Fill in blanks once each time the form opens; later prop changes leave typed text alone.
     useEffect(() => {
-        if (isOpen) setForm(f => ({
+        if (!isOpen) {
+            prefilled.current = false
+            return
+        }
+        if (prefilled.current) return
+        prefilled.current = true
+        setForm(f => ({
             ...f,
             name: f.name || profile?.displayName || '',
             email: f.email || profile?.email || '',
             message: f.message || `Hi, I'm interested in the ${product.productName} (${describeSelection(selection)}). Is it available, and how long is delivery to my area?`
         }))
-    }, [isOpen])
+    }, [isOpen, profile?.displayName, profile?.email, product.productName, selection])
 
     const set = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
@@ -281,7 +289,7 @@ const ProductDetail =
 
         useEffect(() => {
             if (pid) getProduct(pid)
-        }, [pid])
+        }, [pid, getProduct])
 
         // The server sends the product with the page (for search engines and a fast first view);
         // the store's copy takes over once loaded.
@@ -289,9 +297,13 @@ const ProductDetail =
             (initialProduct && initialProduct.pid === pid ? initialProduct : null)
 
         // Start from what's already in the cart, otherwise the first choice of each option.
+        // Only when a different product is shown, so cart updates don't reset the shopper's choice.
+        const selectionFor = useRef(null)
         useEffect(() => {
-            if (product) setSelection(normalizeSelection(product, cartProduct?.options))
-        }, [product?.pid])
+            if (!product || selectionFor.current === product.pid) return
+            selectionFor.current = product.pid
+            setSelection(normalizeSelection(product, cartProduct?.options))
+        }, [product, cartProduct?.options])
 
         const groups = useMemo(() => (product ? getGroups(product) : []), [product])
         const sel = product ? normalizeSelection(product, selection) : {}

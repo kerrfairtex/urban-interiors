@@ -32,7 +32,8 @@ const SuccessPage = () => {
             <Confetti />
 
             <Image
-                src={success} />
+                src={success}
+                alt={''} />
 
             <Text
                 fontSize={'4xl'}

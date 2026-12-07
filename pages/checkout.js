@@ -115,7 +115,7 @@ const Checkout = () => {
     // The session may arrive after the first render; fill in the name and email then.
     useEffect(() => {
         if (uid) setUserData(data => ({ ...data, uid, email: data.email || email, fullname: data.fullname || fullname }))
-    }, [uid])
+    }, [uid, email, fullname])
 
     useEffect(() => {
         if (!signedIn) return
