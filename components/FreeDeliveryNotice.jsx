@@ -48,8 +48,11 @@ const fade = keyframes`
     10%, 85% { opacity: 1; }
 `
 
-const GOLD = 'var(--chakra-colors-gold-500)'
-const DARK = 'var(--chakra-colors-gray-900)'
+// Fixed colours (not theme variables), so the truck looks the same in light and dark mode
+// and can't lose its paint if the theme changes. Palm-green box, pine lettering, umber cab.
+const BOX = '#1E5B3C'
+const LETTERING = '#F3EADB'
+const DARK = '#2B1D14'
 
 const Wheel = ({ cx, moving }) => (
     <g style={moving ? { animation: `${spin} 0.45s linear infinite`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
@@ -70,9 +73,9 @@ const Truck = ({ moving }) => (
         <ellipse cx={180} cy={139} rx={170} ry={4} fill={'rgba(0,0,0,0.18)'} />
         <g style={moving ? { animation: `${bump} 0.3s ease-in-out infinite` } : undefined}>
             {/* cargo box */}
-            <rect x={10} y={8} width={232} height={102} rx={10} fill={GOLD} />
-            <rect x={10} y={8} width={232} height={102} rx={10} fill={'none'} stroke={'rgba(0,0,0,0.12)'} strokeWidth={2} />
-            <rect x={10} y={100} width={232} height={10} fill={'rgba(0,0,0,0.12)'} />
+            <rect x={10} y={8} width={232} height={102} rx={10} fill={BOX} />
+            <rect x={10} y={8} width={232} height={102} rx={10} fill={'none'} stroke={'rgba(0,0,0,0.25)'} strokeWidth={2} />
+            <rect x={10} y={100} width={232} height={10} fill={'rgba(0,0,0,0.22)'} />
             {/* chassis */}
             <rect x={14} y={108} width={326} height={10} rx={3} fill={DARK} />
             {/* cab */}
@@ -138,7 +141,7 @@ const FreeDeliveryNotice = () => {
                     {/* the words painted on the cargo box */}
                     <Box position={'absolute'} left={'3.5%'} top={'7%'} width={'63%'} height={'68%'}
                         display={'flex'} flexDirection={'column'} alignItems={'center'} justifyContent={'center'}
-                        textAlign={'center'} color={'gray.900'} paddingX={2}>
+                        textAlign={'center'} color={LETTERING} paddingX={2}>
                         <Text fontSize={{ base: '9px', md: '11px' }} fontWeight={'bold'} letterSpacing={'0.14em'} opacity={0.75}>
                             KA ELTON FURNITURE
                         </Text>
