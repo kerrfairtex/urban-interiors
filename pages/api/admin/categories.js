@@ -1,8 +1,8 @@
 import { db } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
+import { isStoredImage } from '../../../lib/storage'
 import { RESERVED_SLUGS, slugify } from '../../../utils/categories'
 
-const isBlobImage = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u)
 
 const list = (sql) => sql`
     SELECT c.slug, c.title, c.image, c.position, c.hidden,
@@ -28,7 +28,7 @@ export default withUser(async (req, res) => {
         if (!slug) return res.status(400).json({ error: 'Use letters or numbers in the name' })
         if (RESERVED_SLUGS.includes(slug))
             return res.status(400).json({ error: `"${slug}" is already used by a page on the site. Try another name.` })
-        const image = typeof b.image === 'string' && isBlobImage(b.image) ? b.image : null
+        const image = typeof b.image === 'string' && isStoredImage(b.image) ? b.image : null
         const rows = await sql`
             INSERT INTO categories (slug, title, image, position)
             VALUES (${slug}, ${title}, ${image}, (SELECT COALESCE(max(position), -1) + 1 FROM categories))
@@ -60,7 +60,7 @@ export default withUser(async (req, res) => {
         let image = c.image
         if (b.image === null) image = null
         else if (typeof b.image === 'string') {
-            if (!isBlobImage(b.image) && b.image !== c.image) return res.status(400).json({ error: 'Upload the photo again' })
+            if (!isStoredImage(b.image) && b.image !== c.image) return res.status(400).json({ error: 'Upload the photo again' })
             image = b.image
         }
         const hidden = b.hidden !== undefined ? !!b.hidden : c.hidden

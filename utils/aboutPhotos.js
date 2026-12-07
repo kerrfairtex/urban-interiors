@@ -10,7 +10,9 @@ export const ABOUT_PHOTO_SLOTS = [
     { key: 'delivery', label: 'Ordering and delivery', url: '/ka-elton/ka-elton-24.jpg', alt: 'Finished wooden bed frames lined up outside the workshop' }
 ]
 
+// A Supabase Storage upload, an older Vercel Blob upload, or one of the original workshop photos.
 const allowedUrl = (u) =>
+    (/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/product-images\/products\/[^\s"'<>]+$/i.test(u) && !u.includes('..')) ||
     /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/[^\s"'<>]+$/i.test(u) || /^\/ka-elton\/ka-elton-\d{2}\.jpg$/.test(u)
 
 // { slotKey: { url, alt } } with only known slots and allowed photo addresses.

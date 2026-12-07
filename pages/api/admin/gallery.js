@@ -1,7 +1,7 @@
 import { db, isUuid } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
+import { isStoredImage } from '../../../lib/storage'
 
-const isBlobImage = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u)
 const cleanCaption = (t) => String(t ?? '').trim().replace(/\s+/g, ' ').slice(0, 200)
 
 const list = (sql) => sql`SELECT id, url, caption, category, position, in_hero AS "inHero", created_at AS "createdAt"
@@ -19,7 +19,7 @@ const refreshHome = async (res) => {
     try { await res.revalidate('/') } catch (e) { console.error('Revalidate / failed:', e.message) }
 }
 
-// Admin: gallery photos - add (uploaded to Blob first), edit caption and category,
+// Admin: gallery photos - add (uploaded to storage first), edit caption and category,
 // reorder and remove.
 export default withUser(async (req, res) => {
     const sql = await db()
@@ -29,7 +29,7 @@ export default withUser(async (req, res) => {
 
     if (req.method === 'POST') {
         const photos = (Array.isArray(b.photos) ? b.photos : []).slice(0, 30)
-        if (!photos.length || photos.some(p => !isBlobImage(String(p?.url || ''))))
+        if (!photos.length || photos.some(p => !isStoredImage(String(p?.url || ''))))
             return res.status(400).json({ error: 'Upload the photos first' })
         const cat = await checkCategory(sql, b.category)
         if (cat.error) return res.status(400).json({ error: cat.error })

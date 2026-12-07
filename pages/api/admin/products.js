@@ -1,21 +1,21 @@
 import { db, isUuid, toProduct } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
+import { isStoredImage } from '../../../lib/storage'
 import { AddProductValidation } from '../../../utils/validate'
 import { sanitizeDetails } from '../../../utils/productOptions'
 
-const isBlobImage = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u)
 const SUBCATEGORIES = ['trending', 'featured', 'on sale', 'new arrival', 'none']
 
 const strings = (v, max = 40) => (Array.isArray(v) ? v : []).slice(0, max).map(s => String(s).trim()).filter(Boolean)
 
 // Every image already on the product (photos and view photos), so an edit can keep them
-// even when they are site files like /products/sofa-01.jpg rather than Blob uploads.
+// even when they are site files like /products/sofa-01.jpg rather than uploads.
 const imagesOf = (row) => new Set([...(row?.images || []), ...Object.values(row?.details?.views || {})])
 
 // Reads and checks a product from the request body. Returns { product } or { error }.
 const readProduct = (p, existingRow, categorySlugs) => {
     const existing = imagesOf(existingRow)
-    const allowImage = (u) => typeof u === 'string' && (isBlobImage(u) || existing.has(u))
+    const allowImage = (u) => typeof u === 'string' && (isStoredImage(u) || existing.has(u))
     const colorNames = strings(p.color, 12).map(s => s.slice(0, 40))
     const colorValues = (Array.isArray(p.colorValue) ? p.colorValue : []).slice(0, colorNames.length)
         .map(v => (/^#[0-9a-f]{6}$/i.test(v) ? v : '#C8955C'))
