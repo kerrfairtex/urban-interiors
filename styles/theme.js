@@ -138,6 +138,16 @@ export const theme = extendTheme({
                     _hover: { bg: 'bg.muted' },
                     _active: { transform: 'translateY(1px)' }
                 },
+                // Low-key bordered button for secondary actions in a row (wishlist, share, call…).
+                'quiet': {
+                    fontSize: 'sm',
+                    bg: 'transparent',
+                    color: 'text.primary',
+                    borderWidth: '1px',
+                    borderColor: 'border.strong',
+                    _hover: { bg: 'bg.muted', borderColor: 'text.muted' },
+                    _active: { transform: 'translateY(1px)' }
+                },
                 'ghost': {
                     fontWeight: 'bold',
                     fontSize: 'sm',

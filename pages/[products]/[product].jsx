@@ -1,14 +1,14 @@
 import {
-    Badge, Box, Breadcrumb, BreadcrumbItem, Button, Divider, Flex, FormControl, FormLabel, HStack, Input,
+    Box, Breadcrumb, BreadcrumbItem, Button, Flex, FormControl, FormLabel, Grid, HStack, Input,
     Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Skeleton,
-    Stack, Tab, Table, TabList, TabPanel, TabPanels, Tabs, Tbody, Td, Text, Textarea, Th, Tr, useDisclosure,
+    Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Textarea, useDisclosure,
     VStack, Wrap, WrapItem
 } from '@chakra-ui/react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { CaretRight, ChatCircleText, Heart, MessengerLogo, Minus, Phone, Plus, ShoppingCart } from 'phosphor-react'
+import { CaretLeft, CaretRight, ChatCircleText, Heart, MessengerLogo, Minus, Phone, Plus, ShoppingCart } from 'phosphor-react'
 import { connect, useSelector } from 'react-redux'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast, ToastContainer } from 'react-toastify'
@@ -20,6 +20,7 @@ import { getProduct } from '../../store/productReducer'
 import ShareProduct from '../../components/product/ShareProduct'
 import Meta from '../../components/meta/Meta'
 import { api } from '../../utils/api'
+import { contactLinks, useContent } from '../../utils/content'
 import { titleFor, useCategories } from '../../utils/categories'
 import { encodeMessengerRef } from '../../utils/messengerRef'
 import {
@@ -28,10 +29,9 @@ import {
 
 const Product3D = dynamic(() => import('../../components/product/Product3D'), {
     ssr: false,
-    loading: () => <Skeleton w={'full'} h={{ base: '320px', md: '440px' }} rounded={'lg'} />
+    loading: () => <Skeleton w={'full'} h={{ base: '320px', md: '440px' }} rounded={'sm'} />
 })
 
-const STORE_PHONE = '09637130812'
 // "Message us" button. With NEXT_PUBLIC_MESSENGER_PAGE set (the Facebook Page username,
 // once the Page bot is set up), m.me opens the Page chat and the bot posts the product
 // card itself. Without it, the chat opens with the owner's profile and the button copies
@@ -62,7 +62,7 @@ const copyText = (text) => {
 const LoadingSkeleton = () => (
     <Flex marginY={8} gap={10} width={'full'} flexDirection={{ base: 'column', lg: 'row' }}>
         <Stack w={{ base: 'full', lg: '55%' }} spacing={3}>
-            <Skeleton w={'full'} h={'440px'} rounded={'lg'} />
+            <Skeleton w={'full'} sx={{ aspectRatio: '4 / 3' }} rounded={'sm'} />
             <HStack>{[0, 1, 2, 3, 4].map(i => <Skeleton key={i} boxSize={'72px'} rounded={'md'} />)}</HStack>
         </Stack>
         <Stack w={{ base: 'full', lg: '45%' }} spacing={3}>
@@ -91,51 +91,99 @@ const buildPhotos = (product) => {
     return photos
 }
 
+// Main photo, square-cut, with a caption strip under it (which view, where you are,
+// previous/next) and the thumbnails below. On phones it runs to the screen edges.
+const stepButtonProps = {
+    minWidth: 10, height: 10, padding: 0, rounded: 'md', color: 'text.primary', background: 'transparent',
+    borderWidth: '1.5px', borderColor: 'border.strong',
+    _hover: { background: 'bg.surface', borderColor: 'text.primary' },
+    _active: { transform: 'translateY(1px)' }
+}
+
 const PhotoGallery = ({ product, photos }) => {
     const [index, setIndex] = useState(0)
-    const current = photos[Math.min(index, photos.length - 1)]
+    const touchStartX = useRef(null)
+    const total = photos.length
+    const at = Math.min(index, total - 1)
+    const current = photos[at]
     if (!current) return null
+    const show = (i) => setIndex((i + total) % total)
     return (
         <Box w={'full'}>
-            <Box position={'relative'} w={'full'} h={{ base: '320px', md: '440px' }} rounded={'lg'} overflow={'hidden'} bgColor={'bg.subtle'}>
-                <Image
-                    src={current.src}
-                    alt={`${product.productName}: ${current.label}`}
-                    fill
-                    sizes={'(max-width: 992px) 100vw, 55vw'}
-                    style={{ objectFit: 'contain' }}
-                    priority
-                />
-                <Badge position={'absolute'} top={3} left={3} bgColor={'blackAlpha.700'} textColor={'white'} px={2} py={1} rounded={'md'}>
-                    {current.label}
-                </Badge>
+            <Box marginX={{ base: -5, md: 0 }}>
+                <Box
+                    position={'relative'}
+                    w={'full'}
+                    overflow={'hidden'}
+                    rounded={{ base: 'none', md: 'sm' }}
+                    roundedBottom={'none'}
+                    bgColor={'bg.subtle'}
+                    sx={{ aspectRatio: '4 / 3' }}
+                    style={{ touchAction: 'pan-y' }}
+                    onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX }}
+                    onTouchEnd={(e) => {
+                        if (touchStartX.current === null || total < 2) return
+                        const distance = e.changedTouches[0].clientX - touchStartX.current
+                        touchStartX.current = null
+                        if (distance > 40) show(at - 1)
+                        if (distance < -40) show(at + 1)
+                    }}>
+                    <Image
+                        src={current.src}
+                        alt={`${product.productName}: ${current.label}`}
+                        fill
+                        sizes={'(max-width: 992px) 100vw, 58vw'}
+                        style={{ objectFit: 'contain' }}
+                        priority
+                    />
+                </Box>
+                <Flex alignItems={'center'} gap={3} paddingX={{ base: 5, md: 4 }} paddingY={2.5} bg={'bg.pine'}
+                    roundedBottom={{ base: 'none', md: 'sm' }} borderTopWidth={'1px'} borderColor={'border.strong'}>
+                    <Text flex={1} fontSize={'sm'} fontWeight={'bold'} color={'text.primary'} noOfLines={1}>{current.label}</Text>
+                    {total > 1 && <>
+                        <Text fontSize={'sm'} color={'text.secondary'} whiteSpace={'nowrap'} sx={{ fontVariantNumeric: 'tabular-nums' }}>
+                            {at + 1} of {total}
+                        </Text>
+                        <Button type={'button'} aria-label={'Previous photo'} onClick={() => show(at - 1)} {...stepButtonProps}>
+                            <CaretLeft size={20} weight={'bold'} aria-hidden />
+                        </Button>
+                        <Button type={'button'} aria-label={'Next photo'} onClick={() => show(at + 1)} {...stepButtonProps}>
+                            <CaretRight size={20} weight={'bold'} aria-hidden />
+                        </Button>
+                    </>}
+                </Flex>
             </Box>
-            <Wrap mt={3} spacing={2}>
-                {photos.map((p, i) => (
-                    <WrapItem key={p.src + i}>
-                        <VStack spacing={1} as={'button'} onClick={() => setIndex(i)} aria-label={`Show ${p.label}`}>
-                            <Box
-                                position={'relative'}
-                                boxSize={{ base: '60px', md: '72px' }}
-                                rounded={'md'}
-                                overflow={'hidden'}
-                                borderWidth={2}
-                                borderColor={i === index ? 'accent.solid' : 'border.default'}>
-                                <Image src={p.src} alt={''} fill sizes={'72px'} style={{ objectFit: 'cover' }} />
-                            </Box>
-                            <Text fontSize={'2xs'} textColor={'text.secondary'}>{p.label}</Text>
-                        </VStack>
-                    </WrapItem>
-                ))}
-            </Wrap>
+            {total > 1 &&
+                <Wrap mt={3} spacing={2}>
+                    {photos.map((p, i) => (
+                        <WrapItem key={p.src + i}>
+                            <VStack spacing={1} as={'button'} type={'button'} onClick={() => setIndex(i)} aria-label={`Show ${p.label}`}
+                                aria-current={i === at ? 'true' : undefined} rounded={'sm'}>
+                                <Box
+                                    position={'relative'}
+                                    boxSize={{ base: '60px', md: '72px' }}
+                                    rounded={'sm'}
+                                    overflow={'hidden'}
+                                    bg={'bg.subtle'}
+                                    borderWidth={2}
+                                    borderColor={i === at ? 'accent.solid' : 'border.default'}>
+                                    <Image src={p.src} alt={''} fill sizes={'72px'} style={{ objectFit: 'cover' }} />
+                                </Box>
+                                <Text fontSize={'2xs'} color={i === at ? 'accent.text' : 'text.secondary'} fontWeight={i === at ? 'bold' : 'normal'}>
+                                    {p.label}
+                                </Text>
+                            </VStack>
+                        </WrapItem>
+                    ))}
+                </Wrap>}
         </Box>
     )
 }
 
 const OptionGroup = ({ group, value, onChange }) => (
     <Box w={'full'}>
-        <Text fontWeight={'semibold'} fontSize={'sm'} textColor={'text.primary'} mb={2}>
-            {group.label}: <Text as={'span'} fontWeight={'normal'}>{value}</Text>
+        <Text fontWeight={'bold'} fontSize={'sm'} color={'text.primary'} mb={2}>
+            {group.label}: <Text as={'span'} fontWeight={'normal'} color={'text.body'}>{value}</Text>
         </Text>
         <Wrap spacing={2}>
             {group.choices.map(choice => {
@@ -148,17 +196,19 @@ const OptionGroup = ({ group, value, onChange }) => (
                             minH={'36px'}
                             py={2}
                             variant={'ghost'}
+                            rounded={'md'}
                             borderWidth={active ? 2 : 1}
-                            borderColor={active ? 'accent.solid' : 'border.default'}
-                            bgColor={active ? 'orange.50' : 'white'}
-                            fontWeight={active ? 'semibold' : 'normal'}
-                            textTransform={'none'}
+                            borderColor={active ? 'accent.solid' : 'border.strong'}
+                            bgColor={active ? 'accent.subtle' : 'bg.surface'}
+                            color={'text.primary'}
+                            fontWeight={active ? 'bold' : 'normal'}
+                            _hover={{ borderColor: active ? 'accent.solid' : 'text.muted', color: 'text.primary' }}
                             whiteSpace={'normal'}
                             title={choice.note || undefined}
                             aria-pressed={active}
                             onClick={() => onChange(group.key, choice.name)}
                             leftIcon={choice.swatch ? (
-                                <Box boxSize={'18px'} rounded={'full'} bgColor={choice.swatch} borderWidth={1} borderColor={'blackAlpha.400'} />
+                                <Box boxSize={'18px'} rounded={'full'} bgColor={choice.swatch} borderWidth={1} borderColor={'blackAlpha.400'} _dark={{ borderColor: 'whiteAlpha.500' }} />
                             ) : undefined}>
                             <Text as={'span'} textTransform={'capitalize'}>{choice.name}</Text>
                             {Number(choice.price) !== 0 &&
@@ -178,12 +228,11 @@ const OptionGroup = ({ group, value, onChange }) => (
 const chosenNote = (group, value) => group.choices.find(c => c.name === value)?.note
 
 const SpecRow = ({ label, children }) => (
-    <Tr>
-        <Th px={0} py={2} fontSize={'xs'} textTransform={'none'} letterSpacing={'normal'} textColor={'text.secondary'} w={'40%'} verticalAlign={'top'}>
-            {label}
-        </Th>
-        <Td px={0} py={2} fontSize={'sm'} textColor={'text.primary'}>{children}</Td>
-    </Tr>
+    <Grid as={'div'} gridTemplateColumns={'minmax(0, 2fr) minmax(0, 3fr)'} gap={3} paddingY={2.5}
+        borderTopWidth={'1px'} borderColor={'border.strong'} _first={{ borderTopWidth: 0 }}>
+        <Text as={'dt'} fontSize={'sm'} color={'text.secondary'}>{label}</Text>
+        <Box as={'dd'} fontSize={'sm'} color={'text.primary'}>{children}</Box>
+    </Grid>
 )
 
 const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) => {
@@ -229,11 +278,11 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
         <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
             <ModalOverlay />
             <ModalContent mx={4}>
-                <ModalHeader>Send an inquiry</ModalHeader>
+                <ModalHeader fontFamily={'heading'} fontSize={'2xl'}>Send an inquiry</ModalHeader>
                 <ModalCloseButton />
                 <ModalBody>
-                    <Box bgColor={'bg.subtle'} rounded={'md'} p={3} mb={4}>
-                        <Text fontWeight={'semibold'} fontSize={'sm'}>{product.productName}</Text>
+                    <Box bgColor={'bg.pine'} rounded={'sm'} p={3} mb={4}>
+                        <Text fontWeight={'bold'} fontSize={'sm'}>{product.productName}</Text>
                         <Text fontSize={'xs'} textColor={'text.body'}>{describeSelection(selection)}</Text>
                         <Text fontSize={'sm'} mt={1}>Quoted price: <b>{peso(price)}</b></Text>
                     </Box>
@@ -259,7 +308,7 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
                     </Stack>
                 </ModalBody>
                 <ModalFooter gap={2}>
-                    <Button variant={'ghost'} borderWidth={1} onClick={onClose}>Cancel</Button>
+                    <Button variant={'quiet'} onClick={onClose}>Cancel</Button>
                     <Button variant={'solid'} isLoading={sending} onClick={send}>Send inquiry</Button>
                 </ModalFooter>
             </ModalContent>
@@ -283,6 +332,7 @@ const ProductDetail =
         const wishlist = profile.wishlist
         const cartProduct = cart?.items?.[pid]
 
+        const biz = contactLinks(useContent())
         const inquiry = useDisclosure()
         const [selection, setSelection] = useState({})
         const [adding, setAdding] = useState(false)
@@ -351,8 +401,8 @@ const ProductDetail =
         return (
             <Flex
                 as={'section'}
-                paddingX={{ base: 4, lg: 12 }}
-                paddingY={{ base: 4, lg: 8 }}
+                paddingX={{ base: 5, md: 8, lg: 12 }}
+                paddingY={{ base: 4, lg: 6 }}
                 flexDirection={'column'}
                 alignItems={'start'}>
 
@@ -363,12 +413,13 @@ const ProductDetail =
                 <Breadcrumb
                     spacing={2}
                     separator={<CaretRight color={'currentColor'} weight={'bold'} size={14} />}
-                    fontWeight={'medium'}
-                    fontSize={'sm'}>
+                    fontSize={'sm'}
+                    maxWidth={'full'}
+                    color={'text.secondary'}>
                     <BreadcrumbItem textColor={'text.secondary'} _hover={{ color: 'accent.text' }}>
                         <Link href='/'>Home</Link>
                     </BreadcrumbItem>
-                    <BreadcrumbItem textColor={'text.secondary'} textTransform={'capitalize'} _hover={{ color: 'accent.text' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} _hover={{ color: 'accent.text' }}>
                         <Link href={`/${router.query.products || ''}`}>{categoryTitle(router.query.products || '')}</Link>
                     </BreadcrumbItem>
                     <BreadcrumbItem textColor={'text.primary'} isCurrentPage>
@@ -381,21 +432,28 @@ const ProductDetail =
 
                 {product &&
                     <Flex
-                        marginY={{ base: 4, lg: 8 }}
-                        gap={{ base: 8, lg: 12 }}
+                        marginTop={{ base: 3, lg: 6 }}
+                        marginBottom={{ base: 10, lg: 16 }}
+                        gap={{ base: 6, lg: 14 }}
                         alignItems={'start'}
                         width={'full'}
                         flexDirection={{ base: 'column', lg: 'row' }}>
 
                         {/* Media: labelled photos and the interactive 3D model */}
-                        <Box w={{ base: 'full', lg: '55%' }} position={{ lg: 'sticky' }} top={{ lg: 4 }}>
-                            <Tabs variant={'soft-rounded'} colorScheme={'brand'} size={'sm'} isLazy>
-                                <TabList mb={3} gap={2}>
-                                    <Tab>Photos ({photos.length})</Tab>
-                                    {model3d && <Tab>3D model · 360°</Tab>}
-                                </TabList>
+                        {/* Sits below the sticky site header while the details scroll past. */}
+                        <Box w={{ base: 'full', lg: '58%' }} position={{ lg: 'sticky' }} top={{ lg: '136px' }}>
+                            <Tabs variant={'line'} size={'sm'} isLazy>
+                                {model3d &&
+                                    <TabList mb={3} borderColor={'border.default'}>
+                                        {[`Photos (${photos.length})`, '3D model, turn it around'].map(label => (
+                                            <Tab key={label} fontWeight={'bold'} color={'text.secondary'} paddingX={3}
+                                                _selected={{ color: 'accent.text', borderColor: 'accent.solid' }}>
+                                                {label}
+                                            </Tab>
+                                        ))}
+                                    </TabList>}
                                 <TabPanels>
-                                    <TabPanel p={0}>
+                                    <TabPanel p={0} borderTopWidth={0}>
                                         <PhotoGallery product={product} photos={photos} />
                                         {details.imageNote &&
                                             <Text fontSize={'xs'} textColor={'text.secondary'} mt={2}>
@@ -415,31 +473,30 @@ const ProductDetail =
                         </Box>
 
                         {/* Info, options, price and actions */}
-                        <VStack w={{ base: 'full', lg: '45%' }} alignItems={'start'} spacing={5}>
+                        <VStack w={{ base: 'full', lg: '42%' }} alignItems={'start'} spacing={6}>
                             <Box>
-                                <Badge colorScheme={'brand'} variant={'subtle'} mb={2} textTransform={'none'}>
-                                    {categoryTitle(product.category)}
-                                </Badge>
-                                <Text as={'h1'} fontWeight={'bold'} fontSize={{ base: '2xl', lg: '3xl' }} textColor={'text.primary'} lineHeight={'short'}>
+                                <Text as={'h1'} fontSize={{ base: '3xl', lg: '4xl' }} color={'text.primary'} lineHeight={1.08} sx={{ textWrap: 'balance' }}>
                                     {product.productName}
                                 </Text>
-                                <Text fontWeight={'bold'} fontSize={'2xl'} textColor={'text.primary'} mt={2} aria-live={'polite'}>
+                                <Text fontWeight={'bold'} fontSize={{ base: '2xl', lg: '3xl' }} color={'text.primary'} mt={3} aria-live={'polite'}
+                                    sx={{ fontVariantNumeric: 'tabular-nums' }}>
                                     {peso(price)}
                                 </Text>
-                                {groups.length > 0 &&
-                                    <Text fontSize={'xs'} textColor={'text.secondary'}>Price updates with the options you choose</Text>}
+                                <Text fontSize={'sm'} color={'text.secondary'} mt={0.5}>
+                                    {groups.length > 0 ? 'Made to order. The price changes with the options you choose.' : 'Made to order in our workshop in Ronda.'}
+                                </Text>
                             </Box>
 
-                            <Text textColor={'text.primary'}>{product.desc}</Text>
+                            {product.desc &&
+                                <Text color={'text.body'} lineHeight={1.7} maxWidth={'60ch'} whiteSpace={'pre-line'}>{product.desc}</Text>}
 
                             {groups.map(group => (
                                 <OptionGroup key={group.key} group={group} value={sel[group.key]} onChange={onPick} />
                             ))}
 
-                            <Box w={'full'}>
-                                <Text fontWeight={'semibold'} fontSize={'md'} textColor={'text.primary'} mb={1}>Specifications</Text>
-                                <Table size={'sm'} variant={'simple'}>
-                                    <Tbody>
+                            <Box w={'full'} bg={'bg.pine'} rounded={'sm'} paddingX={{ base: 4, md: 5 }} paddingTop={4} paddingBottom={2}>
+                                <Text as={'h2'} fontSize={'xl'} color={'text.primary'} mb={1}>Size and wood</Text>
+                                <Box as={'dl'}>
                                         <SpecRow label={'Width'}>{dims.width} cm ({(dims.width / 2.54).toFixed(0)} in)</SpecRow>
                                         <SpecRow label={'Depth'}>{dims.depth} cm ({(dims.depth / 2.54).toFixed(0)} in)</SpecRow>
                                         <SpecRow label={'Height'}>{dims.height} cm ({(dims.height / 2.54).toFixed(0)} in)</SpecRow>
@@ -452,23 +509,20 @@ const ProductDetail =
                                                     {details.wood.construction.map(c => <li key={c}>{c}</li>)}
                                                 </Box>
                                             </SpecRow>}
-                                    </Tbody>
-                                </Table>
+                                </Box>
                             </Box>
-
-                            <Divider />
 
                             <VStack w={'full'} spacing={3}>
                                 {cartProduct &&
-                                    <HStack w={'full'} justifyContent={'space-between'} bgColor={'bg.subtle'} rounded={'md'} px={3} py={2}>
-                                        <Text fontSize={'sm'}>In your cart</Text>
+                                    <HStack w={'full'} justifyContent={'space-between'} bgColor={'bg.muted'} rounded={'md'} px={3} py={2}>
+                                        <Text fontSize={'sm'} fontWeight={'bold'}>In your cart</Text>
                                         <HStack spacing={4}>
-                                            <Button size={'sm'} variant={'ghost'} borderWidth={1} aria-label={'Decrease quantity'}
+                                            <Button size={'sm'} variant={'quiet'} bg={'bg.surface'} aria-label={'Decrease quantity'}
                                                 onClick={() => cartProduct.quantity > 1 && decreaseItemQuantity(pid, cart)}>
                                                 <Minus size={14} weight={'bold'} />
                                             </Button>
-                                            <Text fontWeight={'semibold'}>{cartProduct.quantity}</Text>
-                                            <Button size={'sm'} variant={'ghost'} borderWidth={1} aria-label={'Increase quantity'}
+                                            <Text fontWeight={'bold'} sx={{ fontVariantNumeric: 'tabular-nums' }}>{cartProduct.quantity}</Text>
+                                            <Button size={'sm'} variant={'quiet'} bg={'bg.surface'} aria-label={'Increase quantity'}
                                                 onClick={() => increaseItemQuantity(pid, cart)}>
                                                 <Plus size={14} weight={'bold'} />
                                             </Button>
@@ -476,23 +530,20 @@ const ProductDetail =
                                     </HStack>}
 
                                 {cartProduct && sameAsCart ?
-                                    <Button w={'full'} variant={'solid'} leftIcon={<ShoppingCart size={18} />} onClick={() => router.push('/cart')}>
+                                    <Button w={'full'} size={'lg'} leftIcon={<ShoppingCart size={20} weight={'bold'} />} onClick={() => router.push('/cart')}>
                                         Go to cart
                                     </Button>
                                     :
-                                    <Button w={'full'} variant={'solid'} isLoading={adding} leftIcon={<ShoppingCart size={18} />} onClick={handleAdd}>
-                                        {cartProduct ? `Update cart · ${peso(price)}` : `Add to cart · ${peso(price)}`}
+                                    <Button w={'full'} size={'lg'} isLoading={adding} onClick={handleAdd}>
+                                        {/* Price at the end, so it's in view next to the button after scrolling the options */}
+                                        <Flex as={'span'} w={'full'} justifyContent={'space-between'} alignItems={'center'} gap={3}>
+                                            <Flex as={'span'} alignItems={'center'} gap={2}>
+                                                <ShoppingCart size={20} weight={'bold'} aria-hidden />
+                                                {cartProduct ? 'Update cart' : 'Add to cart'}
+                                            </Flex>
+                                            <Text as={'span'} sx={{ fontVariantNumeric: 'tabular-nums' }}>{peso(price)}</Text>
+                                        </Flex>
                                     </Button>}
-
-                                <HStack w={'full'}>
-                                    <ShareProduct title={product.productName} image={product.images?.[0]} price={peso(price)} />
-                                    <Button flex={1} minW={0} paddingX={3} whiteSpace={'normal'} height={'auto'} minH={10} paddingY={2} textTransform={'none'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<ChatCircleText size={18} />} onClick={inquiry.onOpen}>
-                                        Send inquiry
-                                    </Button>
-                                    <Button as={'a'} href={`tel:${STORE_PHONE}`} flex={1} minW={0} paddingX={3} whiteSpace={'normal'} height={'auto'} minH={10} paddingY={2} textTransform={'none'} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} leftIcon={<Phone size={18} />}>
-                                        Call us
-                                    </Button>
-                                </HStack>
 
                                 <Button
                                     as={'a'}
@@ -509,25 +560,35 @@ const ProductDetail =
                                     target={'_blank'}
                                     rel={'noopener noreferrer'}
                                     w={'full'}
-                                    color={'white'}
-                                    bgColor={'#0866FF'}
-                                    _hover={{ bgColor: '#0757D9' }}
-                                    _active={{ bgColor: '#0649B5' }}
-                                    leftIcon={<MessengerLogo size={20} weight={'fill'} />}>
-                                    Message us on Messenger
+                                    size={'lg'}
+                                    fontSize={'md'}
+                                    variant={'secondary'}
+                                    leftIcon={<Box as={'span'} color={'#0866FF'} _dark={{ color: '#4A9BFF' }} display={'inline-flex'}><MessengerLogo size={22} weight={'fill'} /></Box>}>
+                                    Ask about it on Messenger
                                 </Button>
 
-                                <Button
-                                    w={'full'}
-                                    variant={'ghost'}
-                                    borderWidth={1}
-                                    borderColor={'border.strong'}
-                                    leftIcon={<Heart size={16} color={wishlist?.includes(pid) ? '#E53E3E' : '#B4BABE'} weight={'fill'} />}
-                                    onClick={() => (hasNotAuth ? router.push('/signup') : addToWishlist(pid, wishlist))}>
-                                    {wishlist?.includes(pid) ? 'In your wishlist' : 'Add to wishlist'}
-                                </Button>
+                                <Grid w={'full'} gridTemplateColumns={'repeat(2, minmax(0, 1fr))'} gap={2} paddingTop={1}>
+                                    <Button
+                                        variant={'quiet'}
+                                        height={11}
+                                        paddingX={3}
+                                        aria-pressed={!!wishlist?.includes(pid)}
+                                        leftIcon={wishlist?.includes(pid)
+                                            ? <Box as={'span'} color={'danger.text'} display={'inline-flex'}><Heart size={18} weight={'fill'} /></Box>
+                                            : <Heart size={18} weight={'bold'} />}
+                                        onClick={() => (hasNotAuth ? router.push('/signup') : addToWishlist(pid, wishlist))}>
+                                        {wishlist?.includes(pid) ? 'Saved' : 'Save'}
+                                    </Button>
+                                    <ShareProduct title={product.productName} image={product.images?.[0]} price={peso(price)} />
+                                    <Button variant={'quiet'} height={11} paddingX={3} leftIcon={<ChatCircleText size={18} weight={'bold'} />} onClick={inquiry.onOpen}>
+                                        Send inquiry
+                                    </Button>
+                                    <Button as={'a'} href={biz.tel} variant={'quiet'} height={11} paddingX={3} leftIcon={<Phone size={18} weight={'bold'} />}>
+                                        Call us
+                                    </Button>
+                                </Grid>
 
-                                <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'}>
+                                <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'} paddingTop={2}>
                                     Need 10 or more for a business?{' '}
                                     <Link href={`/bulk-orders?product=${pid}`}>
                                         <Text as={'span'} color={'accent.text'} textDecoration={'underline'}>Request a bulk quote</Text>

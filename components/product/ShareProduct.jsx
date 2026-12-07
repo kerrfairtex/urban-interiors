@@ -138,8 +138,8 @@ const ShareProduct = ({ url, title, image, price, variant = 'button' }) => {
                         _hover={{ bgColor: 'accent.solid', color: 'white' }}
                         onClick={start} />
                 </Tooltip>
-                : <Button size={'sm'} height={10} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} textTransform={'none'}
-                    leftIcon={<ShareNetwork size={18} />} aria-label={`Share ${title}`} onClick={start}>
+                : <Button variant={'quiet'} height={11} paddingX={3} flex={1} minWidth={0}
+                    leftIcon={<ShareNetwork size={18} weight={'bold'} />} aria-label={`Share ${title}`} onClick={start}>
                     Share
                 </Button>}
 
