@@ -1,12 +1,21 @@
-// Browser only: uploads an image straight to Vercel Blob (the server just signs the
-// upload for admins), so large photos skip the serverless request-size limit.
-import { upload } from '@vercel/blob/client'
-
+// Browser only: uploads a photo straight to Supabase Storage. The server only signs
+// the upload (admins only), so large photos skip the serverless request-size limit.
+// Returns the photo's public URL.
 export const uploadImage = async (file, folder) => {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-')
-    const blob = await upload(`products/${folder}/${safeName}`, file, {
-        access: 'public',
-        handleUploadUrl: '/api/admin/upload'
+    const signRes = await fetch('/api/admin/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ folder, name: file.name, type: file.type, size: file.size })
     })
-    return blob.url
+    const signed = await signRes.json().catch(() => ({}))
+    if (!signRes.ok) throw new Error(signed.error || `Upload failed (${signRes.status})`)
+
+    const put = await fetch(signed.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type, 'x-upsert': 'false' },
+        body: file
+    })
+    if (!put.ok) throw new Error(`Upload of ${file.name} failed (${put.status}). Try again.`)
+    return signed.publicUrl
 }
