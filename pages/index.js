@@ -7,7 +7,7 @@ import RecentWork from "../components/home/RecentWork";
 export default function Home({ recentWork = [], heroPhotos = [] }) {
   return (
     <Box
-      bgColor={'bg.subtle'}>
+      bgColor={'bg.canvas'}>
       <Hero photos={heroPhotos} />
       <Category />
       <RecentWork photos={recentWork} />

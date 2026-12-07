@@ -150,7 +150,7 @@ const OrderItem = ({ order }) => {
                 variant={'ghost'}
                 fontWeight={'semibold'}
                 textTransform={'none'}
-                color={'accent.500'}
+                color={'accent.text'}
                 p={0}
                 onClick={() => {
                     localStorage.setItem('PRODUCT_REF', order.pid)

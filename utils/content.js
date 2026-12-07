@@ -32,7 +32,7 @@ export const CONTENT_SECTIONS = [
         key: 'home', title: 'Homepage',
         fields: [
             { key: 'heroTitle', label: 'Headline', type: 'text', max: 80, default: 'Solid wood furniture, handmade in', required: true, legacy: ['Discover innovative ways to'] },
-            { key: 'heroHighlight', label: 'Highlighted last words', type: 'text', max: 40, default: 'Cebu', help: 'Shown in gold italics after the headline.', legacy: ['decorate'] },
+            { key: 'heroHighlight', label: 'Last words of the headline', type: 'text', max: 40, default: 'Cebu', help: 'Shown on a line of their own at the end of the headline, e.g. the place name.', legacy: ['decorate'] },
             { key: 'heroText', label: 'Text under the headline', type: 'textarea', max: 300, default: 'Beds, sofas, dining sets, cabinets and doors, built by our own craftsmen in Ronda and made to order in the size and finish you choose.', legacy: ['We are passionate about creating beautiful spaces that inspire and delight. Shop with us to get amazing offers.'] }
         ]
     },

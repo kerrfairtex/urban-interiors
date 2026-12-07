@@ -56,7 +56,7 @@ const ForgotPassword = () => {
                 <FormControl isInvalid={!!error}>
                     <FormLabel fontSize={'sm'}>Email</FormLabel>
                     <Input type={'email'} autoComplete={'email'} autoFocus value={email} onChange={e => setEmail(e.target.value)}
-                        placeholder={'you@mail.com'} focusBorderColor={'gold.500'} />
+                        placeholder={'you@mail.com'} focusBorderColor={'accent.solid'} />
                     <FormErrorMessage>{error}</FormErrorMessage>
                 </FormControl>
                 <Button type={'submit'} isLoading={loading} loadingText={'Sending…'} textTransform={'none'}>Send reset link</Button>

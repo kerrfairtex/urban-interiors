@@ -65,7 +65,7 @@ const AdminContent = () => {
             </Box>
 
             {CONTENT_SECTIONS.map(s => (
-                <Box key={s.key} borderWidth={1} rounded={'md'} padding={{ base: 4, md: 6 }} bg={sectionChanged(s) ? 'gold.50' : 'white'}>
+                <Box key={s.key} borderWidth={1} rounded={'md'} padding={{ base: 4, md: 6 }} bg={sectionChanged(s) ? 'accent.subtle' : 'white'}>
                     <Flex justifyContent={'space-between'} alignItems={'start'} gap={3}>
                         <Box>
                             <Text fontWeight={'semibold'}>{s.title}</Text>

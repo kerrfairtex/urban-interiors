@@ -205,7 +205,7 @@ const AdminCustomers = () => {
                     <Box minWidth={0}>
                         <HStack spacing={2} flexWrap={'wrap'}>
                             <Text fontWeight={'semibold'}>{c.fullname}</Text>
-                            {c.isAdmin && <Badge colorScheme={'yellow'} display={'inline-flex'} alignItems={'center'} gap={1}><ShieldCheck size={12} weight={'bold'} />Admin</Badge>}
+                            {c.isAdmin && <Badge colorScheme={'brand'} display={'inline-flex'} alignItems={'center'} gap={1}><ShieldCheck size={12} weight={'bold'} />Admin</Badge>}
                             {c.id === me && <Badge>You</Badge>}
                         </HStack>
                         <Text fontSize={'sm'} wordBreak={'break-all'}>

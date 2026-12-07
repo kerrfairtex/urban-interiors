@@ -79,8 +79,6 @@ const WishlistItem = ({ item, onDelete }) => {
                 <Button
                     variant={'solid'}
                     marginTop={6}
-                    textTransform={'uppercase'}
-                    letterSpacing={'wide'}
                     paddingX={4}
                     fontSize={'sm'}
                     onClick={() => {
@@ -113,8 +111,6 @@ const WishlistItem = ({ item, onDelete }) => {
                 <Button
                     variant={'solid'}
                     marginTop={6}
-                    textTransform={'uppercase'}
-                    letterSpacing={'wide'}
                     paddingX={4}
                     fontSize={'sm'}
                     onClick={() => {

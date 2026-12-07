@@ -135,7 +135,7 @@ const ShareProduct = ({ url, title, image, price, variant = 'button' }) => {
                         shadow={'md'}
                         bgColor={'bg.surface'}
                         icon={<ShareNetwork size={20} />}
-                        _hover={{ bgColor: 'gold.500', color: 'white' }}
+                        _hover={{ bgColor: 'accent.solid', color: 'white' }}
                         onClick={start} />
                 </Tooltip>
                 : <Button size={'sm'} height={10} variant={'ghost'} borderWidth={1} borderColor={'border.strong'} textTransform={'none'}
@@ -161,7 +161,7 @@ const ShareProduct = ({ url, title, image, price, variant = 'button' }) => {
                             {networks.map(n => <Network key={n.label} label={n.label} icon={n.icon} color={n.color} onClick={n.go} />)}
                         </SimpleGrid>
 
-                        <Text as={'label'} htmlFor={'share-link'} fontSize={'xs'} fontWeight={'semibold'} color={'text.secondary'} textTransform={'uppercase'} letterSpacing={'wide'}>
+                        <Text as={'label'} htmlFor={'share-link'} fontSize={'sm'} fontWeight={'bold'} color={'text.secondary'}>
                             Product link
                         </Text>
                         <InputGroup size={'md'} marginTop={1}>

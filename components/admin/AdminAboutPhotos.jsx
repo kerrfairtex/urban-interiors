@@ -54,7 +54,7 @@ const PhotoPicker = ({ slot, onClose, onPick }) => {
                         : <SimpleGrid columns={{ base: 2, sm: 3, md: 4 }} spacing={2}>
                             {gallery.map(g => (
                                 <Box key={g.id} as={'button'} type={'button'} rounded={'md'} overflow={'hidden'} borderWidth={2}
-                                    borderColor={'transparent'} _hover={{ borderColor: 'gold.500' }} _focusVisible={{ borderColor: 'gold.500' }}
+                                    borderColor={'transparent'} _hover={{ borderColor: 'accent.solid' }} _focusVisible={{ borderColor: 'accent.solid' }}
                                     onClick={() => onPick({ url: g.url, alt: g.caption })} aria-label={g.caption || 'Gallery photo'}
                                     style={{ aspectRatio: '1 / 1' }} bg={'bg.muted'}>
                                     <Image src={g.url} alt={''} width={'100%'} height={'100%'} objectFit={'cover'} loading={'lazy'} />
@@ -119,7 +119,7 @@ const AdminAboutPhotos = () => {
                         <VStack key={slot.key} alignItems={'stretch'} spacing={2} opacity={saving === slot.key ? 0.6 : 1}>
                             <Box position={'relative'} rounded={'md'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: '4 / 3' }}>
                                 <Image src={current.url} alt={current.alt} width={'100%'} height={'100%'} objectFit={'cover'} />
-                                {changed && <Badge position={'absolute'} top={2} left={2} colorScheme={'yellow'} variant={'solid'} fontSize={'2xs'}>Changed</Badge>}
+                                {changed && <Badge position={'absolute'} top={2} left={2} colorScheme={'brand'} variant={'solid'} fontSize={'2xs'}>Changed</Badge>}
                             </Box>
                             <Text fontSize={'xs'} fontWeight={'semibold'}>{slot.label}</Text>
                             <Flex gap={1} flexWrap={'wrap'}>

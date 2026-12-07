@@ -131,7 +131,7 @@ const FreeDeliveryNotice = () => {
                 height={{ base: '108px', md: '142px' }}
                 animation={reduceMotion ? `${fade} ${DURATION}s ease forwards` : `${drive} ${DURATION}s cubic-bezier(.45,.05,.35,1) forwards`}
                 style={reduceMotion ? { transform: 'translateX(calc(50vw - 50%))' } : undefined}
-                _focusVisible={{ outline: '3px solid', outlineColor: 'gold.300', outlineOffset: '2px', borderRadius: 'md' }}>
+                _focusVisible={{ outline: '3px solid', outlineColor: 'accent.solid', outlineOffset: '2px', borderRadius: 'md' }}>
                 <Box position={'relative'} width={'full'} height={'full'}
                     animation={reduceMotion ? undefined : `${lean} ${DURATION}s linear forwards`} transformOrigin={'bottom center'}>
                     <Truck moving={!reduceMotion} />
@@ -142,7 +142,7 @@ const FreeDeliveryNotice = () => {
                         <Text fontSize={{ base: '9px', md: '11px' }} fontWeight={'bold'} letterSpacing={'0.14em'} opacity={0.75}>
                             KA ELTON FURNITURE
                         </Text>
-                        <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight={'black'} lineHeight={1.05} textTransform={'uppercase'}>
+                        <Text fontFamily={'heading'} fontSize={{ base: 'xl', md: '2xl' }} fontWeight={700} lineHeight={1.05} textTransform={'uppercase'}>
                             {promo.title}
                         </Text>
                         {sub && <Text fontSize={{ base: '10px', md: 'xs' }} fontWeight={'semibold'} marginTop={0.5} noOfLines={2}>{sub}</Text>}

@@ -15,7 +15,7 @@ const Tile = ({ icon, label, value, note, onClick, highlight }) => (
         onClick={onClick}
         textAlign={'left'}
         borderWidth={1}
-        borderColor={highlight ? 'gold.500' : 'gray.200'}
+        borderColor={highlight ? 'accent.solid' : 'border.default'}
         rounded={'md'}
         padding={4}
         _hover={onClick ? { boxShadow: 'md' } : undefined}
@@ -120,7 +120,7 @@ const Dashboard = ({ onOpenTab }) => {
                 <Button size={'xs'} variant={'ghost'} textTransform={'none'} onClick={() => onOpenTab('orders')}>Manage orders</Button>}>
                 <Grid templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }} gap={3}>
                     {[...ORDER_STEPS, { status: CANCELLED, label: 'Cancelled' }].map(s => (
-                        <Box key={s.status} borderStartWidth={3} borderColor={s.status === CANCELLED ? 'gray.300' : 'gold.500'} paddingStart={3}>
+                        <Box key={s.status} borderStartWidth={3} borderColor={s.status === CANCELLED ? 'gray.300' : 'accent.text'} paddingStart={3}>
                             <Text fontSize={'xl'} fontWeight={'bold'}>{o[s.status] || 0}</Text>
                             <Text fontSize={'xs'} color={'text.secondary'}>{s.label}</Text>
                         </Box>

@@ -1,15 +1,11 @@
 import { ChakraProvider } from '@chakra-ui/react'
 import Layout from '../components/Layout'
-// Headings and the name: Playfair Display, a classic serif. Everything else: Source Sans 3.
-import '@fontsource/playfair-display/latin-500.css'
-import '@fontsource/playfair-display/latin-600.css'
-import '@fontsource/playfair-display/latin-700.css'
-import '@fontsource/playfair-display/latin-600-italic.css'
-import '@fontsource/source-sans-3/latin-300.css'
-import '@fontsource/source-sans-3/latin-400.css'
-import '@fontsource/source-sans-3/latin-500.css'
-import '@fontsource/source-sans-3/latin-600.css'
-import '@fontsource/source-sans-3/latin-700.css'
+// Headings and the name: Zilla Slab. Everything else: Atkinson Hyperlegible.
+import '@fontsource/zilla-slab/latin-600.css'
+import '@fontsource/zilla-slab/latin-700.css'
+import '@fontsource/atkinson-hyperlegible/latin-400.css'
+import '@fontsource/atkinson-hyperlegible/latin-400-italic.css'
+import '@fontsource/atkinson-hyperlegible/latin-700.css'
 
 import '../styles/globals.css'
 

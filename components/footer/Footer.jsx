@@ -1,9 +1,35 @@
-import { Divider, Flex, HStack, Icon, IconButton, Text, VStack } from '@chakra-ui/react';
+import { Box, Flex, Grid, HStack, Icon, IconButton, Text, VStack } from '@chakra-ui/react';
 import Link from 'next/link'
 import { At, Clock, FacebookLogo, InstagramLogo, MapPinLine, Phone, TiktokLogo } from 'phosphor-react';
 
 import { useSelector } from 'react-redux';
 import { contactLinks, useContent } from '../../utils/content';
+
+// Footer link: light text on the umber band, palm green with an underline on hover.
+const FooterLink = ({ href, children }) => (
+    <Text
+        as={Link}
+        href={href}
+        fontSize={'sm'}
+        color={'text.onInverse'}
+        paddingY={0.5}
+        _hover={{ color: 'accent.onInverse', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+        {children}
+    </Text>
+)
+
+const ColumnTitle = ({ children }) => (
+    <Text as={'h2'} fontFamily={'heading'} fontWeight={600} fontSize={'lg'} color={'text.onInverse'} marginBottom={2}>
+        {children}
+    </Text>
+)
+
+const ContactRow = ({ icon, children, alignItems = 'center' }) => (
+    <HStack alignItems={alignItems} spacing={2.5}>
+        <Icon as={icon} color={'text.onInverseMuted'} boxSize={5} weight={'bold'} flexShrink={0} aria-hidden />
+        {children}
+    </HStack>
+)
 
 const Footer = () => {
     const auth = useSelector(state => state.session.profile)
@@ -16,305 +42,86 @@ const Footer = () => {
     ].filter(([url]) => url)
 
     return (
-        <Flex
-            py={8}
+        <Box
             bgColor={'bg.inverse'}
-            flexDir={'column'}>
+            color={'text.onInverse'}
+            paddingX={{ base: 5, md: 8, lg: 12 }}
+            paddingTop={{ base: 10, lg: 14 }}
+            paddingBottom={6}>
 
-            <Flex
-                flexDirection={{ base: 'column', lg: 'row' }}
-                justifyContent={'space-between'}
-                alignItems={{ base: 'center', lg: 'start' }}
-                w={'full'}
-                px={12}>
-                <Flex
-                    flexDirection={'column'}
-                    justifyContent={'space-between'}
-                    alignItems={{base: 'center', lg: 'start'}}
-                    flexGrow={1}>
-                    <Text
-                        fontFamily={'heading'}
-                        fontWeight={'semibold'}
-                        fontSize={{base: 'xl', lg: '3xl'}}
-                        letterSpacing={'wide'}
-                        textColor={'white'}>
+            <Grid
+                gridTemplateColumns={{ base: '1fr', md: 'repeat(2, minmax(0, 1fr))', lg: 'minmax(0, 2fr) repeat(3, minmax(0, 1fr))' }}
+                columnGap={{ base: 8, lg: 12 }}
+                rowGap={10}>
+                <Box>
+                    <Text fontFamily={'heading'} fontWeight={700} fontSize={{ base: '2xl', lg: '3xl' }} lineHeight={1.1} letterSpacing={'-0.01em'}>
                         Ka Elton Furniture
                     </Text>
-
-                    <Text
-                        fontWeight={'light'}
-                        fontSize={'sm'}
-                        textColor={'white'}
-                        maxWidth={'md'}
-                        mt={5}
-                        textAlign={{base: 'center', lg: 'start'}}>
+                    <Text fontSize={'sm'} lineHeight={1.7} color={'text.onInverseMuted'} maxWidth={'42ch'} marginTop={4}>
                         {content.footer.blurb}
                     </Text>
+                </Box>
 
-                </Flex>
-
-                <VStack
-                    alignItems={{ base: 'center', lg: 'start' }}
-                    mt={{base: 8, lg: 0}}>
-                    <Text
-                        color={'white'}
-                        fontWeight={'semibold'}
-                        fontSize={'xl'}>
-                        Company
-                    </Text>
-
-                    <Link href={'/'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Home
-                        </Text>
-
-                    </Link>
-                    <Link href={'/about'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            About Us
-                        </Text>
-                    </Link>
-                    <Link href={'/gallery'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Gallery
-                        </Text>
-                    </Link>
-                    <Link href={'/bulk-orders'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Bulk orders
-                        </Text>
-                    </Link>
-                    <Link href={'/contact'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Contact Us
-                        </Text>
-                    </Link>
-                    <Link href={'/terms'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Terms and Conditions
-                        </Text>
-                    </Link>
-                    <Link href={'/privacy'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Privacy Policy
-                        </Text>
-                    </Link>
+                <VStack as={'nav'} aria-label={'Company'} alignItems={'start'} spacing={1}>
+                    <ColumnTitle>Company</ColumnTitle>
+                    <FooterLink href={'/'}>Home</FooterLink>
+                    <FooterLink href={'/about'}>About us</FooterLink>
+                    <FooterLink href={'/gallery'}>Gallery</FooterLink>
+                    <FooterLink href={'/bulk-orders'}>Bulk orders</FooterLink>
+                    <FooterLink href={'/contact'}>Contact us</FooterLink>
+                    <FooterLink href={'/terms'}>Terms and conditions</FooterLink>
+                    <FooterLink href={'/privacy'}>Privacy policy</FooterLink>
                 </VStack>
 
-                <VStack
-                    alignItems={{ base: 'center', lg: 'start' }}
-                    ml={{base: 0, lg: 20}}
-                    mt={{base: 8, lg: 0}}>
-                    <Text
-                        color={'white'}
-                        fontWeight={'semibold'}
-                        fontSize={'xl'}>
-                        My Account
-                    </Text>
-
-                    {auth.isEmpty &&
-                        <Link href={'/login'}>
-                            <Text
-                                color={'white'}
-                                fontWeight={'normal'}
-                                fontSize={'sm'}
-                                transition={'all 0.4s ease 0s'}
-                                _hover={{
-                                    color: 'gold.500',
-                                    transition: 'all .4s',
-                                    transform: 'translateX(6px)',
-                                    transitionProperty: ''
-                                }}>
-                                Login
-                            </Text>
-
-                        </Link>
-                    }
-                    <Link href={'/cart'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Cart
-                        </Text>
-                    </Link>
-                    <Link href={'/wishlist'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Wishlist
-                        </Text>
-                    </Link>
-                    <Link href={'/orders'}>
-                        <Text
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            transition={'all 0.4s ease 0s'}
-                            _hover={{
-                                color: 'gold.500',
-                                transition: 'all .4s',
-                                transform: 'translateX(6px)'
-                            }}>
-                            Orders
-                        </Text>
-                    </Link>
+                <VStack as={'nav'} aria-label={'My account'} alignItems={'start'} spacing={1}>
+                    <ColumnTitle>My account</ColumnTitle>
+                    {auth.isEmpty && <FooterLink href={'/login'}>Log in</FooterLink>}
+                    <FooterLink href={'/cart'}>Cart</FooterLink>
+                    <FooterLink href={'/wishlist'}>Wishlist</FooterLink>
+                    <FooterLink href={'/orders'}>Orders</FooterLink>
                 </VStack>
 
-                <VStack
-                    alignItems={{base: 'center', lg: 'start'}}
-                    ml={{base: 0, lg: 20}}
-                    mt={{base: 8, lg: 0}}>
-                    <Text
-                        color={'white'}
-                        fontWeight={'semibold'}
-                        fontSize={'xl'}>
-                        Contact Us
-                    </Text>
-
-                    <HStack>
-                        <Icon
-                            as={MapPinLine}
-                            color={'white'}
-                            boxSize={5}
-                            weight={'duotone'}
-                        />
-                        <Text
-                            as={'address'}
-                            fontStyle={'normal'}
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}>
-                            {biz.address}
-                        </Text>
-                    </HStack>
-                    <HStack>
-                        <Icon
-                            as={Phone}
-                            color={'white'}
-                            boxSize={5}
-                            weight={'duotone'}
-                        />
-                        <Text
-                            as={'a'}
-                            href={biz.tel}
-                            color={'white'}
-                            fontWeight={'normal'}
-                            fontSize={'sm'}
-                            _hover={{ color: 'gold.500' }}>
-                            {biz.phone}
-                        </Text>
-                    </HStack>
+                <VStack alignItems={'start'} spacing={2.5}>
+                    <ColumnTitle>Visit or call</ColumnTitle>
+                    <ContactRow icon={MapPinLine}>
+                        <Text as={'address'} fontStyle={'normal'} fontSize={'sm'}>{biz.address}</Text>
+                    </ContactRow>
+                    <ContactRow icon={Phone}>
+                        <Text as={'a'} href={biz.tel} fontSize={'sm'} _hover={{ color: 'accent.onInverse' }}>{biz.phone}</Text>
+                    </ContactRow>
                     {biz.email &&
-                        <HStack>
-                            <Icon as={At} color={'white'} boxSize={5} weight={'duotone'} />
-                            <Text as={'a'} href={`mailto:${biz.email}`} color={'white'} fontSize={'sm'} _hover={{ color: 'gold.500' }}>
-                                {biz.email}
-                            </Text>
-                        </HStack>}
+                        <ContactRow icon={At}>
+                            <Text as={'a'} href={`mailto:${biz.email}`} fontSize={'sm'} _hover={{ color: 'accent.onInverse' }}>{biz.email}</Text>
+                        </ContactRow>}
                     {biz.hours &&
-                        <HStack alignItems={'start'}>
-                            <Icon as={Clock} color={'white'} boxSize={5} weight={'duotone'} />
-                            <Text color={'white'} fontSize={'sm'} whiteSpace={'pre-line'}>{biz.hours}</Text>
-                        </HStack>}
+                        <ContactRow icon={Clock} alignItems={'start'}>
+                            <Text fontSize={'sm'} whiteSpace={'pre-line'}>{biz.hours}</Text>
+                        </ContactRow>}
                     {socials.length > 0 &&
-                        <HStack spacing={3} paddingTop={1}>
+                        <HStack spacing={2} paddingTop={1}>
                             {socials.map(([url, icon, name]) => (
                                 <IconButton key={name} as={'a'} href={url} target={'_blank'} rel={'noreferrer'} aria-label={`Ka Elton Furniture on ${name}`}
-                                    icon={<Icon as={icon} boxSize={6} weight={'fill'} />} color={'white'} bgColor={'whiteAlpha.200'}
-                                    variant={'ghost'} _hover={{ color: 'gold.500' }} />
+                                    icon={<Icon as={icon} boxSize={5} weight={'fill'} />} color={'text.onInverse'} bgColor={'whiteAlpha.100'}
+                                    variant={'ghost'} rounded={'md'} _hover={{ color: 'accent.onInverse', bgColor: 'whiteAlpha.200' }} />
                             ))}
                         </HStack>}
                 </VStack>
+            </Grid>
+
+            <Flex
+                marginTop={{ base: 10, lg: 14 }}
+                paddingTop={5}
+                borderTopWidth={'1px'}
+                borderColor={'whiteAlpha.200'}
+                justifyContent={'space-between'}
+                flexWrap={'wrap'}
+                gap={2}
+                fontSize={'xs'}
+                color={'text.onInverseMuted'}>
+                <Text>&copy; {new Date().getFullYear()} Ka Elton Furniture</Text>
+                <Text>Made by hand in Ronda, Cebu</Text>
             </Flex>
-
-            <Divider mt={8} mb={4} orientation={'horizontal'} bgColor={'whiteAlpha.500'} />
-
-            <Text
-                color={'white'}
-                fontWeight={'light'}
-                textAlign={'center'}
-                fontSize={'sm'}>
-                Copyright &copy; {new Date().getFullYear()} Ka Elton Furniture. All rights reserved.
-            </Text>
-
-        </Flex>
+        </Box>
     )
 }
 

@@ -76,7 +76,7 @@ const ResetPassword = () => {
                     <FormLabel fontSize={'sm'}>New password</FormLabel>
                     <InputGroup>
                         <Input type={show ? 'text' : 'password'} autoComplete={'new-password'} autoFocus value={password}
-                            onChange={e => setPassword(e.target.value)} focusBorderColor={'gold.500'} />
+                            onChange={e => setPassword(e.target.value)} focusBorderColor={'accent.solid'} />
                         <InputRightElement>
                             <IconButton size={'sm'} variant={'ghost'} aria-label={show ? 'Hide password' : 'Show password'}
                                 icon={show ? <EyeClosed size={18} /> : <Eye size={18} />} onClick={() => setShow(s => !s)} />
@@ -87,7 +87,7 @@ const ResetPassword = () => {
                 <FormControl isInvalid={!!error}>
                     <FormLabel fontSize={'sm'}>Type it again</FormLabel>
                     <Input type={show ? 'text' : 'password'} autoComplete={'new-password'} value={confirm}
-                        onChange={e => setConfirm(e.target.value)} focusBorderColor={'gold.500'} />
+                        onChange={e => setConfirm(e.target.value)} focusBorderColor={'accent.solid'} />
                     <FormErrorMessage>{error}</FormErrorMessage>
                 </FormControl>
                 <Button type={'submit'} isLoading={loading} textTransform={'none'}>Save new password</Button>

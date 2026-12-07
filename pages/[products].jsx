@@ -116,7 +116,7 @@ const FilterAccordionItem = ({ accordionTitle, cat, filterByColor, items, lastVi
                                         <Radio
                                             key={i}
                                             value={item}
-                                            colorScheme={'orange'}
+                                            colorScheme={'brand'}
                                             onChange={e => filterByColor(cat, e.currentTarget.value.toLowerCase(), lastVisible)}>
                                             {item}
                                         </Radio>
@@ -180,7 +180,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                 max={150000}
                                 step={500}>
                                 <RangeSliderTrack>
-                                    <RangeSliderFilledTrack bgColor={'gold.500'} />
+                                    <RangeSliderFilledTrack bgColor={'accent.solid'} />
                                 </RangeSliderTrack>
 
                                 <RangeSliderThumb boxSize={5} index={0} bgColor={'bg.muted'} />
@@ -211,8 +211,6 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                     paddingX={18}
                                     paddingY={2}
                                     mr={3}
-                                    textTransform={'uppercase'}
-                                    _hover={{ bgColor: 'blackAlpha.100', color: 'gold.500' }}
                                     onClick={() => filterByPrice(cat, priceRange[0], priceRange[1], lastVisible)}>
                                     Apply
                                 </Button>
@@ -221,7 +219,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                     borderWidth={1}
                                     paddingX={18}
                                     paddingY={2}
-                                    _hover={{ bgColor: 'blackAlpha.100', color: 'gold.500' }}
+                                    _hover={{ bgColor: 'blackAlpha.100', color: 'accent.text' }}
                                     onClick={() => fetchProducts(cat)}>
                                     clear
                                 </Button>
@@ -283,7 +281,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     onClick={onOpen}
                     marginEnd={{ base: 3, md: 8 }}
                     icon={<FunnelSimple size={24} weight={'regular'} />}
-                    _hover={{ background: 'bg.muted', color: 'gold.500' }} />
+                    _hover={{ background: 'bg.muted', color: 'accent.text' }} />
 
                 <Breadcrumb
                     spacing={2}
@@ -291,7 +289,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                     fontWeight={'medium'}
                     fontSize={'sm'}
                     textDecoration={'none'}>
-                    <BreadcrumbItem textColor={'text.secondary'} transition={'all .2s'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} transition={'all .2s'} _hover={{ color: 'accent.text' }}>
                         <Link href='/'>Home</Link>
                     </BreadcrumbItem>
 

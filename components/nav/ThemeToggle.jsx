@@ -9,10 +9,10 @@ const ThemeToggle = (props) => {
         <Tooltip hasArrow label={'Light or dark mode'} placement={'bottom'}>
             <IconButton
                 aria-label={'Switch between light and dark mode'}
-                bg={'accent.subtle'}
+                bg={'bg.muted'}
                 color={'text.primary'}
                 variant={'ghost'}
-                _hover={{ color: 'gold.500' }}
+                _hover={{ color: 'accent.text' }}
                 onClick={toggleColorMode}
                 icon={<>
                     <Box as={'span'} display={'inline-flex'} _dark={{ display: 'none' }}><Moon size={22} /></Box>

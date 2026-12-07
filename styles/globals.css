@@ -6,7 +6,7 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 a {
@@ -23,3 +23,8 @@ a {
 html[data-theme='dark'] {
   color-scheme: dark;
 }
+
+/* Page-change bar: palm green instead of the library's blue. */
+#nprogress .bar { background: #1E5B3C; height: 3px; }
+#nprogress .peg { box-shadow: 0 0 10px #1E5B3C, 0 0 5px #1E5B3C; }
+#nprogress .spinner-icon { border-top-color: #1E5B3C; border-left-color: #1E5B3C; }

@@ -47,10 +47,7 @@ const Gallery = ({ photos = [], categories = {} }) => {
             <Meta title={'Gallery | Ka Elton Furniture'}
                 description={'Photos of solid wood beds, doors, cabinets and shoe racks made in the Ka Elton Furniture workshop in Ronda, Cebu.'} />
 
-            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
-                Made in our workshop
-            </Text>
-            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'} marginTop={0}>
                 Gallery
             </Text>
             <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>

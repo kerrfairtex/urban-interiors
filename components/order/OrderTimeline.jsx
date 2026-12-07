@@ -50,9 +50,9 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                             <Flex flexDirection={'column'} alignItems={'center'}>
                                 <Circle
                                     size={'26px'}
-                                    bgColor={done ? 'gold.500' : 'white'}
+                                    bgColor={done ? 'accent.solid' : 'bg.surface'}
                                     borderWidth={2}
-                                    borderColor={done ? 'gold.500' : 'gray.300'}
+                                    borderColor={done ? 'accent.solid' : 'border.default'}
                                     color={'white'}>
                                     {done && <Check size={14} weight={'bold'} />}
                                 </Circle>
@@ -61,7 +61,7 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                                         width={'2px'}
                                         flex={1}
                                         minHeight={compact ? '18px' : '28px'}
-                                        bgColor={!cancelled && i < current ? 'gold.500' : 'gray.200'} />}
+                                        bgColor={!cancelled && i < current ? 'accent.solid' : 'border.default'} />}
                             </Flex>
                             <Box paddingBottom={last ? 0 : 3} marginTop={'2px'}>
                                 <Text
@@ -89,7 +89,7 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                     </Text>
                     <VStack alignItems={'stretch'} spacing={2}>
                         {notes.map((e, i) => (
-                            <Box key={i} borderStartWidth={3} borderColor={'gold.500'} paddingStart={3}>
+                            <Box key={i} borderStartWidth={3} borderColor={'accent.solid'} paddingStart={3}>
                                 <Text fontSize={'sm'} whiteSpace={'pre-wrap'}>{e.note}</Text>
                                 <Text fontSize={'xs'} color={'text.muted'}>{formatDate(e.at, true)} · {e.status}</Text>
                             </Box>

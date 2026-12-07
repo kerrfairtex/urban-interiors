@@ -1,9 +1,9 @@
-import { Box, Button, Flex, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Flex, Grid, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { CaretLeft, CaretRight } from "phosphor-react";
+import { CaretLeft, CaretRight, MapPin, MessengerLogo } from "phosphor-react";
 import { useEffect, useRef, useState } from "react";
-import { useContent } from "../../utils/content";
+import { contactLinks, useContent } from "../../utils/content";
 
 import kaElton01 from "../../public/ka-elton/ka-elton-01.jpg";
 import kaElton02 from "../../public/ka-elton/ka-elton-02.jpg";
@@ -78,18 +78,18 @@ const toSlides = (photos) => {
 const SLIDE_INTERVAL_MS = 5000;
 const SWIPE_THRESHOLD_PX = 40;
 
-const arrowButtonProps = {
-    position: "absolute",
-    top: "50%",
-    transform: "translateY(-50%)",
+// Square prev/next buttons in the caption strip under the photo.
+const stepButtonProps = {
     minWidth: 10,
     height: 10,
     padding: 0,
-    rounded: "full",
-    color: "white",
-    background: "blackAlpha.500",
-    _hover: { background: "blackAlpha.700" },
-    _active: { background: "blackAlpha.800" },
+    rounded: "md",
+    color: "text.primary",
+    background: "transparent",
+    borderWidth: "1.5px",
+    borderColor: "border.strong",
+    _hover: { background: "bg.surface", borderColor: "text.primary" },
+    _active: { transform: "translateY(1px)" },
 };
 
 const HeroSlideshow = ({ photos }) => {
@@ -125,16 +125,13 @@ const HeroSlideshow = ({ photos }) => {
     const showNext = () => setCurrent((current + 1) % total);
 
     return (
-        <Box
-            position="relative"
+        <Flex
+            flexDirection="column"
             width="full"
-            maxWidth={{ base: "360px", md: "420px", lg: "480px" }}
-            overflow="hidden"
-            rounded="2xl"
-            boxShadow="xl"
+            height={{ lg: "full" }}
             role="region"
             aria-roledescription="carousel"
-            aria-label="Featured furniture"
+            aria-label="Photos from our workshop"
             // Pointer events let us ignore the fake "hover" a tap creates on touch screens.
             onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setIsHovered(true);
@@ -152,183 +149,156 @@ const HeroSlideshow = ({ photos }) => {
                 if (event.key === "ArrowLeft") showPrevious();
                 if (event.key === "ArrowRight") showNext();
             }}
-            onTouchStart={(event) => {
-                touchStartX.current = event.touches[0].clientX;
-            }}
-            onTouchEnd={(event) => {
-                if (touchStartX.current === null) return;
-                const distance = event.changedTouches[0].clientX - touchStartX.current;
-                touchStartX.current = null;
-                if (distance > SWIPE_THRESHOLD_PX) showPrevious();
-                if (distance < -SWIPE_THRESHOLD_PX) showNext();
-            }}
-            style={{ aspectRatio: "3 / 4", touchAction: "pan-y" }}
         >
-            {heroPhotos.map((photo, index) => (
-                <Box
-                    key={`${index}-${typeof photo.src === "string" ? photo.src : photo.src.src}`}
-                    as={motion.div}
-                    position="absolute"
-                    inset={0}
-                    initial={false}
-                    animate={{
-                        opacity: index === current ? 1 : 0,
-                        scale: index === current || prefersReducedMotion ? 1 : 1.08,
-                    }}
-                    transition={{ duration: prefersReducedMotion ? 0.2 : 1.2, ease: "easeInOut" }}
-                    aria-hidden={index !== current}
-                >
-                    <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 768px) 360px, (max-width: 992px) 420px, 480px"
-                        style={{ objectFit: "cover" }}
-                        placeholder={photo.blur === false ? "empty" : "blur"}
-                        priority={index === 0}
-                    />
-                </Box>
-            ))}
-
-            <Button
-                type="button"
-                aria-label="Previous photo"
-                onClick={showPrevious}
-                left={3}
-                {...arrowButtonProps}
+            {/* The photo: square-cut, running to the edge of the screen. */}
+            <Box
+                position="relative"
+                flex={{ lg: 1 }}
+                minHeight={{ lg: "480px" }}
+                overflow="hidden"
+                bg="bg.inverse"
+                sx={{ aspectRatio: { base: "4 / 3", md: "16 / 10", lg: "auto" } }}
+                style={{ touchAction: "pan-y" }}
+                onTouchStart={(event) => {
+                    touchStartX.current = event.touches[0].clientX;
+                }}
+                onTouchEnd={(event) => {
+                    if (touchStartX.current === null) return;
+                    const distance = event.changedTouches[0].clientX - touchStartX.current;
+                    touchStartX.current = null;
+                    if (distance > SWIPE_THRESHOLD_PX) showPrevious();
+                    if (distance < -SWIPE_THRESHOLD_PX) showNext();
+                }}
             >
-                <CaretLeft size={22} weight="bold" aria-hidden />
-            </Button>
-            <Button
-                type="button"
-                aria-label="Next photo"
-                onClick={showNext}
-                right={3}
-                {...arrowButtonProps}
-            >
-                <CaretRight size={22} weight="bold" aria-hidden />
-            </Button>
+                {heroPhotos.map((photo, index) => (
+                    <Box
+                        key={`${index}-${typeof photo.src === "string" ? photo.src : photo.src.src}`}
+                        as={motion.div}
+                        position="absolute"
+                        inset={0}
+                        initial={false}
+                        animate={{
+                            opacity: index === current ? 1 : 0,
+                            scale: index === current || prefersReducedMotion ? 1 : 1.06,
+                        }}
+                        transition={{ duration: prefersReducedMotion ? 0.2 : 1.2, ease: "easeInOut" }}
+                        aria-hidden={index !== current}
+                    >
+                        <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            sizes="(max-width: 992px) 100vw, 60vw"
+                            style={{ objectFit: "cover" }}
+                            placeholder={photo.blur === false ? "empty" : "blur"}
+                            priority={index === 0}
+                        />
+                    </Box>
+                ))}
+            </Box>
 
+            {/* Caption strip: what you're looking at, where you are, and the controls. */}
             <Flex
-                position="absolute"
-                bottom={2}
-                left={0}
-                right={0}
-                justifyContent="center"
                 alignItems="center"
+                gap={3}
+                paddingX={{ base: 5, lg: 6 }}
+                paddingY={3}
+                bg="bg.pine"
+                borderTopWidth="1px"
+                borderColor="border.strong"
             >
-                <Text
-                    paddingX={3}
-                    paddingY={1}
-                    rounded="full"
-                    background="blackAlpha.600"
-                    color="white"
-                    fontSize="xs"
-                    fontWeight="semibold"
-                >
-                    {current + 1} / {total}
+                <Text flex={1} fontSize="sm" color="text.body" noOfLines={2} minHeight="2.5em" display="flex" alignItems="center">
+                    {heroPhotos[current].alt}
                 </Text>
+                <Text fontSize="sm" fontWeight="bold" color="text.secondary" whiteSpace="nowrap" sx={{ fontVariantNumeric: "tabular-nums" }}>
+                    {current + 1} of {total}
+                </Text>
+                <Button type="button" aria-label="Previous photo" onClick={showPrevious} {...stepButtonProps}>
+                    <CaretLeft size={20} weight="bold" aria-hidden />
+                </Button>
+                <Button type="button" aria-label="Next photo" onClick={showNext} {...stepButtonProps}>
+                    <CaretRight size={20} weight="bold" aria-hidden />
+                </Button>
             </Flex>
-        </Box>
+        </Flex>
     );
 };
 
-const slideLeftVariant = {
-    fromLeft: { x: "-50vw" },
-    toRight: {
-        x: 0,
-        transition: {
-            delay: 0.6,
-            type: "spring",
-            stiffness: 85,
-            when: "beforeChildren",
-        },
-    },
-};
-
-const slideRightVariant = {
-    fromRight: { x: "100vw" },
-    toLeft: {
-        x: 0,
-        transition: { delay: 1, type: "spring", stiffness: 85 },
-    },
-};
-
-const fadeInVariant = {
-    hidden: { opacity: 0, y: 10 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { type: "tween", duration: 1 },
-    },
-};
-
 const Hero = ({ photos }) => {
-    const { home } = useContent();
+    const content = useContent();
+    const { home } = content;
+    const biz = contactLinks(content);
     return (
-        <Flex
+        <Grid
             as="section"
-            minHeight={{ base: "70vh", lg: "85vh" }}
-            paddingX={{ base: 6, lg: 12 }}
-            justifyContent={{ base: "start", lg: "space-between" }}
-            alignItems="center"
-            flexDirection={{ base: "column-reverse", lg: "row" }}
+            aria-labelledby="hero-title"
+            bg="bg.pine"
+            borderBottomWidth="1px"
+            borderColor="border.strong"
+            gridTemplateColumns={{ base: "1fr", lg: "minmax(0, 5fr) minmax(0, 7fr)" }}
+            minHeight={{ lg: "min(82vh, 760px)" }}
         >
-            <VStack
-                as={motion.div}
+            <Flex
+                order={{ base: 2, lg: 1 }}
                 flexDirection="column"
+                justifyContent="center"
                 alignItems="start"
-                justifyContent="space-evenly"
-                mt={{ base: 8, lg: 0 }}
-                maxWidth={{ base: "100%", lg: "45%" }}
-                spacing={8}
-                variants={slideLeftVariant}
-                initial="fromLeft"
-                animate="toRight"
+                gap={{ base: 5, lg: 7 }}
+                paddingX={{ base: 5, md: 8, lg: 12 }}
+                paddingY={{ base: 8, lg: 16 }}
             >
                 <Text
                     as="h1"
-                    fontWeight="semibold"
-                    fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-                    textColor="text.primary"
-                    lineHeight="shorter"
+                    id="hero-title"
+                    fontSize={{ base: "2.5rem", md: "3.25rem", xl: "4.25rem" }}
+                    lineHeight={1.02}
+                    color="text.primary"
+                    maxWidth="14ch"
+                    sx={{ textWrap: "balance" }}
                 >
-                    {home.heroTitle}{home.heroHighlight && <> <Text as="span" color="accent.500" fontStyle="italic">{home.heroHighlight}</Text></>}
+                    {home.heroTitle}
+                    {home.heroHighlight && <Box as="span" display="block">{home.heroHighlight}</Box>}
                 </Text>
 
-                <Text textColor="text.body" maxWidth="md" fontWeight="medium">
+                <Text color="text.body" fontSize={{ base: "md", lg: "lg" }} lineHeight={1.6} maxWidth="38ch">
                     {home.heroText}
                 </Text>
 
-                <Button
-                    as={motion.button}
-                    type="button"
-                    variants={fadeInVariant}
-                    initial="hidden"
-                    animate="visible"
-                    variant="solid"
-                    onClick={() => {
-                        const element = document.getElementById("products");
-                        element?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                >
-                    Start shopping
-                </Button>
-            </VStack>
+                <Flex gap={3} flexWrap="wrap">
+                    <Button
+                        type="button"
+                        size="lg"
+                        onClick={() => {
+                            const element = document.getElementById("products");
+                            element?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                    >
+                        Shop furniture
+                    </Button>
+                    <Button
+                        as="a"
+                        href={biz.messengerLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        size="lg"
+                        variant="secondary"
+                        fontSize="md"
+                        leftIcon={<MessengerLogo size={20} weight="bold" aria-hidden />}
+                    >
+                        Message us
+                    </Button>
+                </Flex>
 
-            <Flex
-                as={motion.div}
-                minW="55%"
-                w={{ base: "full", lg: "auto" }}
-                mt={{ base: 4, lg: 0 }}
-                justifyContent={{ base: "center", lg: "end" }}
-                variants={slideRightVariant}
-                initial="fromRight"
-                animate="toLeft"
-            >
-                <HeroSlideshow photos={photos} />
+                <Flex as="address" fontStyle="normal" alignItems="center" gap={2} fontSize="sm" color="text.secondary">
+                    <MapPin size={18} weight="bold" aria-hidden />
+                    Workshop in {biz.address}
+                </Flex>
             </Flex>
-        </Flex>
+
+            <Box order={{ base: 1, lg: 2 }} minWidth={0}>
+                <HeroSlideshow photos={photos} />
+            </Box>
+        </Grid>
     );
 };
 

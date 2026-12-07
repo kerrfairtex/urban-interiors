@@ -41,8 +41,8 @@ const ViewInquiries = () => {
                     </HStack>
                     <Text mt={3} fontSize={'sm'}>
                         <b>{q.name}</b>
-                        {q.phone && <> · <Link href={`tel:${q.phone}`} color={'gold.500'}>{q.phone}</Link></>}
-                        {q.email && <> · <Link href={`mailto:${q.email}`} color={'gold.500'}>{q.email}</Link></>}
+                        {q.phone && <> · <Link href={`tel:${q.phone}`} color={'accent.text'}>{q.phone}</Link></>}
+                        {q.email && <> · <Link href={`mailto:${q.email}`} color={'accent.text'}>{q.email}</Link></>}
                     </Text>
                     {q.message && <Text mt={2} fontSize={'sm'} whiteSpace={'pre-wrap'}>{q.message}</Text>}
                     <HStack mt={3} justify={'space-between'} flexWrap={'wrap'}>

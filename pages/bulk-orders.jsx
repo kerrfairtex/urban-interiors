@@ -82,10 +82,10 @@ const BulkOrders = ({ catalog = [] }) => {
             <Meta title={'Bulk & business orders | Ka Elton Furniture'}
                 description={'Get a quote for furniture in quantity: beds, tables, chairs, cabinets and doors for resorts, offices, schools and developers, made in Ronda, Cebu.'} />
 
-            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
+            <Text color={'accent.text'} fontSize={'sm'} fontWeight={'bold'}>
                 Bulk & business orders
             </Text>
-            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'} marginTop={2}>
                 Furnish a whole place
             </Text>
             <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>

@@ -40,8 +40,8 @@ const POINTS = [
 
 const SectionTitle = ({ eyebrow, children }) => (
     <Box>
-        <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>{eyebrow}</Text>
-        <Text as={'h2'} color={'text.primary'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
+        <Text color={'accent.text'} fontSize={'sm'} fontWeight={'bold'}>{eyebrow}</Text>
+        <Text as={'h2'} color={'text.primary'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'} marginTop={2}>
             {children}
         </Text>
     </Box>
@@ -70,8 +70,8 @@ const About = ({ aboutPhotos = {} }) => {
         <Grid templateColumns={{ base: '1fr', lg: '1.1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
             paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 10, md: 16 }}>
             <Box>
-                <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>About us</Text>
-                <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'}
+                <Text color={'accent.text'} fontSize={'sm'} fontWeight={'bold'}>About us</Text>
+                <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'}
                     lineHeight={1.1} marginTop={2}>
                     {about.title}
                 </Text>
@@ -126,14 +126,14 @@ const About = ({ aboutPhotos = {} }) => {
         <Grid templateColumns={{ base: '1fr', lg: '1fr 1fr' }} gap={{ base: 8, lg: 14 }} alignItems={'center'}
             bg={'bg.inverse'} color={'white'} paddingX={{ base: 5, md: 10, lg: 16 }} paddingY={{ base: 12, md: 16 }}>
             <Box>
-                <Text color={'gold.300'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>Ordering</Text>
-                <Text as={'h2'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.03em'} marginTop={2}>
+                <Text color={'accent.text'} fontSize={'sm'} fontWeight={'bold'}>Ordering</Text>
+                <Text as={'h2'} fontSize={{ base: '2xl', md: '3xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'} marginTop={2}>
                     From our workshop to your home
                 </Text>
                 <VStack alignItems={'stretch'} spacing={5} marginTop={8}>
                     {ORDER_STEPS.map((s, i) => (
                         <Flex key={s.status} gap={4}>
-                            <Flex boxSize={8} rounded={'full'} borderWidth={1} borderColor={'gold.300'} color={'gold.300'}
+                            <Flex boxSize={8} rounded={'full'} borderWidth={1} borderColor={'accent.solid'} color={'accent.text'}
                                 alignItems={'center'} justifyContent={'center'} fontSize={'sm'} fontWeight={'bold'} flexShrink={0}>
                                 {i + 1}
                             </Flex>
@@ -146,7 +146,7 @@ const About = ({ aboutPhotos = {} }) => {
                 </VStack>
                 <Text fontSize={'sm'} color={'whiteAlpha.800'} marginTop={6}>
                     Each order gets a reference number, and you can follow its progress in{' '}
-                    <Link href={'/orders'}><Text as={'span'} color={'gold.300'} textDecoration={'underline'}>My Orders</Text></Link>.
+                    <Link href={'/orders'}><Text as={'span'} color={'accent.text'} textDecoration={'underline'}>My Orders</Text></Link>.
                 </Text>
             </Box>
             <Photo photos={aboutPhotos} slot={'delivery'} ratio={'4 / 3'} sizes={'(min-width: 62em) 45vw, 100vw'} />

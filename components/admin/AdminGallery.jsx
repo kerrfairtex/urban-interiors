@@ -133,7 +133,7 @@ const AdminGallery = () => {
                         opacity={busy === p.id ? 0.6 : 1}>
                         <Box position={'relative'} rounded={'md'} overflow={'hidden'} bg={'bg.muted'} style={{ aspectRatio: '4 / 3' }}>
                             <Image src={p.url} alt={p.caption} width={'100%'} height={'100%'} objectFit={'cover'} />
-                            {p.inHero && <Badge position={'absolute'} top={2} left={2} colorScheme={'yellow'} variant={'solid'} fontSize={'2xs'}>Banner</Badge>}
+                            {p.inHero && <Badge position={'absolute'} top={2} left={2} colorScheme={'brand'} variant={'solid'} fontSize={'2xs'}>Banner</Badge>}
                         </Box>
                         <Input size={'sm'} placeholder={'Caption, e.g. Narra bed frame with slatted headboard'} maxLength={200}
                             aria-label={'Caption'} value={captions[p.id] ?? p.caption}
@@ -146,7 +146,7 @@ const AdminGallery = () => {
                         </Select>
                         <Flex as={'label'} alignItems={'center'} justifyContent={'space-between'} fontSize={'sm'} cursor={'pointer'} paddingX={1}>
                             Show in home banner
-                            <Switch size={'sm'} colorScheme={'yellow'} isChecked={!!p.inHero} isDisabled={!!busy}
+                            <Switch size={'sm'} colorScheme={'brand'} isChecked={!!p.inHero} isDisabled={!!busy}
                                 onChange={e => run(p.id, 'PATCH', { id: p.id, inHero: e.target.checked },
                                     e.target.checked ? 'Added to the home page banner' : 'Removed from the home page banner')} />
                         </Flex>

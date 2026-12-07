@@ -1,6 +1,6 @@
-import { Badge, Box, Button, Circle, Flex, Grid, Skeleton, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Circle, Flex, Grid, Skeleton, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
 import Image from 'next/image'
-import { useRouter } from 'next/router'
+import NextLink from 'next/link'
 import { useEffect } from 'react'
 import { connect, useSelector } from 'react-redux'
 import { ToastContainer } from 'react-toastify'
@@ -10,6 +10,7 @@ import noProduct from '../../public/no_product.png'
 
 import { getProductsBySubCategory } from '../../store/productsReducer'
 import { priceLabel } from '../../utils/productOptions'
+import { titleFor, useCategories } from '../../utils/categories'
 
 const LoadingSkeleton = () => {
     return (
@@ -19,10 +20,8 @@ const LoadingSkeleton = () => {
                 md: 'repeat(3, minmax(0, 1fr))',
                 lg: 'repeat(5, minmax(0, 1fr))'
             }}
-            rowGap={{ base: 2, lg: 8 }}
-            columnGap={{ base: 2, lg: 8 }}
-            paddingX={{ base: 1, lg: 0 }}
-            placeItems={'center'}
+            rowGap={{ base: 6, lg: 10 }}
+            columnGap={{ base: 3, lg: 6 }}
             marginY={8}>
             {
                 [...Array(10).keys()].map(item => (
@@ -31,9 +30,9 @@ const LoadingSkeleton = () => {
                         justifyContent={'start'}
                         alignItems={'start'}>
                         <Skeleton
-                            width={{ base: '160px', md: '220px' }}
-                            height={{ base: '180px', md: '220px' }}
-                            rounded={'lg'}
+                            width={'full'}
+                            sx={{ aspectRatio: '1 / 1' }}
+                            rounded={'sm'}
                             fadeDuration={2}
                         />
                         <Skeleton
@@ -55,92 +54,48 @@ const LoadingSkeleton = () => {
     )
 }
 
+// A product: square photo, then name and price. The whole card opens the product.
 const FeaturedItem = ({ productId, productName, productPrice,
-    productImg, productCat }) => {
+    productImg, productCat, catTitle }) => (
+    <Box
+        as={NextLink}
+        href={`/${productCat}/${productId}`}
+        onClick={() => localStorage.setItem('PRODUCT_REF', productId)}
+        display={'flex'}
+        flexDirection={'column'}
+        role={'group'}
+        rounded={'sm'}
+        _focusVisible={{ outline: '2px solid', outlineColor: 'accent.solid', outlineOffset: '3px' }}>
+        <Box position={'relative'} width={'full'} rounded={'sm'} overflow={'hidden'} bg={'bg.muted'} sx={{ aspectRatio: '1 / 1' }}>
+            <Image
+                src={productImg}
+                fill
+                sizes={'(min-width: 62em) 18vw, (min-width: 48em) 30vw, 48vw'}
+                style={{ objectFit: 'cover' }}
+                alt={productName} />
+        </Box>
 
-    const router = useRouter()
-
-    return (
-        <Flex
-            rounded={'lg'}
-            boxShadow={'lg'}
-            overflow={'hidden'}
-            flexDirection={'column'}
-            justifyContent={'center'}
-            transition={'all'}
-            p={{base: 1, md: 2}}
-            bgColor={'blackAlpha.200'}
-            position={'relative'}
-            _hover={{ shadow: 'md' }}>
-
-            <Badge
-                top={2}
-                right={2}
-                colorScheme={'orange'}
-                fontSize={'xs'}
-                px={2}
-                variant={'subtle'}
-                zIndex={'docked'}
-                position={'absolute'}>
-                {productCat}
-            </Badge>
-
-            <Box
-                boxSize={{ base: '150px', md: '200px' }}
-                rounded={'lg'}
-                alignSelf={'center'}
-                position={'relative'}>
-                <Image
-                    src={productImg}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    alt={productName} />
-            </Box>
-
-            <Text
-                fontWeight={'normal'}
-                fontSize={'sm'}
-                textColor={'text.primary'}
-                noOfLines={3}
-                paddingTop={2}
-                title={productName}>
-                {productName}
-            </Text>
-
-            <Text
-                fontWeight={'semibold'}
-                fontSize={'md'}
-                textColor={'text.primary'}
-                paddingStart={2}
-                paddingBottom={2}>
-                {productPrice}
-            </Text>
-
-            <Button
-                variant={'secondary'}
-                rounded={'lg'}
-                paddingY={6}
-                paddingX={{ base: 3, md: 6 }}
-                w={'full'}
-                fontWeight={'bold'}
-                backgroundColor={'#291E0B'}
-                textTransform={'uppercase'}
-                letterSpacing={'wider'}
-                _hover={{
-                    bgColor: '#827A6E'
-                }}
-                onClick={() => {
-                    localStorage.setItem('PRODUCT_REF', productId)
-                    router.push(`/${productCat}/${productId}`)
-                }}>
-                View item
-            </Button>
-
-        </Flex>
-    )
-}
+        <Text fontSize={'xs'} color={'text.muted'} marginTop={3} noOfLines={1}>
+            {catTitle}
+        </Text>
+        <Text
+            fontSize={{ base: 'sm', md: 'md' }}
+            color={'text.primary'}
+            lineHeight={1.35}
+            noOfLines={2}
+            marginTop={0.5}
+            title={productName}
+            _groupHover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            {productName}
+        </Text>
+        <Text fontWeight={'bold'} fontSize={{ base: 'sm', md: 'md' }} color={'text.primary'} marginTop={1}>
+            {productPrice}
+        </Text>
+    </Box>
+)
 
 const ProductCollection = ({ productState }) => {
+    const categories = useCategories()
     const { isLoading, isFetching, isLoaded, error, data }
         = productState
 
@@ -192,10 +147,10 @@ const ProductCollection = ({ productState }) => {
                 md: 'repeat(3, minmax(0, 1fr))',
                 lg: 'repeat(5, minmax(0, 1fr))'
             }}
-            rowGap={{ base: 2, lg: 8 }}
-            columnGap={{ base: 2, lg: 8 }}
-            paddingX={{ base: 1, lg: 0 }}
-            marginTop={8}>
+            rowGap={{ base: 6, lg: 10 }}
+            columnGap={{ base: 3, lg: 6 }}
+            marginTop={8}
+            textAlign={'start'}>
 
             {
                 Object.values(data).map((product, index) => (
@@ -206,6 +161,7 @@ const ProductCollection = ({ productState }) => {
                         productPrice={priceLabel(product)}
                         productImg={product.images[0]}
                         productCat={product.category}
+                        catTitle={titleFor(categories, product.category)}
                     />
                 ))
             }
@@ -228,63 +184,46 @@ const Featured = ({ getProductsBySubCategory }) => {
     }, [getProductsBySubCategory])
 
     return (
-        <Flex
+        <Box
             as={'section'}
-            paddingX={{ base: 0, lg: 12 }}
-            paddingY={{ base: 8, lg: 16 }}
-            flexDirection={'column'}
-            justifyContent={'center'}
-            alignItems={'center'}>
+            aria-labelledby={'featured-title'}
+            paddingX={{ base: 5, md: 8, lg: 12 }}
+            paddingY={{ base: 10, lg: 16 }}>
             <ToastContainer />
 
-            <Text
-                fontWeight={'bold'}
-                fontSize={{ base: '2xl', lg: '3xl' }}
-                textAlign={'center'}
-                textColor={'text.primary'}
-                paddingX={{ base: 6, lg: 0 }}>
-                Our furniture
-            </Text>
-            <Text
-                fontWeight={'medium'}
-                fontSize={'sm'}
-                textColor={'text.body'}
-                marginTop={1}
-                textAlign={{ base: 'center' }}
-                paddingX={{ base: 6, lg: 0 }}>
-                A few favourites from our workshop. Every piece is made to order.
-            </Text>
-
-            <Button
-                mt={5}
-                variant={'outline'}
-                borderColor={'border.strong'}
-                onClick={() => router.push('/products')}
-                _hover={{ borderColor: 'gold.500', color: 'accent.text' }}>
-                Shop all furniture
-            </Button>
+            <Flex justifyContent={'space-between'} alignItems={'end'} gap={4} flexWrap={'wrap'}>
+                <Box>
+                    <Text id={'featured-title'} as={'h2'} fontSize={{ base: '2xl', lg: '4xl' }} color={'text.primary'}>
+                        Our furniture
+                    </Text>
+                    <Text fontSize={{ base: 'sm', md: 'md' }} color={'text.body'} marginTop={1}>
+                        A few favourites from our workshop. Every piece is made to order.
+                    </Text>
+                </Box>
+                <Button as={NextLink} href={'/products'} variant={'secondary'}>
+                    Shop all furniture
+                </Button>
+            </Flex>
 
             <Tabs
-                align={'center'}
-                marginTop={4}
-                colorScheme={'orange'}
-                variant={{base: 'line', md: 'soft-rounded'}}
-                size={{base: 'sm', md: 'md'}}
+                marginTop={6}
+                variant={'line'}
+                size={{ base: 'sm', md: 'md' }}
                 onChange={(index) => fetchSubCategory(index)}>
-                <TabList
-                    paddingX={{ base: 6, lg: 0 }}
-                    flexWrap={'wrap'}
-                    justifyContent={'center'}>
+                <TabList overflowX={'auto'} overflowY={'hidden'} borderColor={'border.default'}>
                     {
                         subCategory.map((item, index) =>
-                            <Tab key={index} paddingX={{ base: 2.5, md: 4 }}>{TAB_LABELS[item] || item}</Tab>
+                            <Tab key={index} paddingX={{ base: 3, md: 4 }} fontWeight={'bold'} color={'text.secondary'} whiteSpace={'nowrap'}
+                                _selected={{ color: 'accent.text', borderColor: 'accent.solid' }}>
+                                {TAB_LABELS[item] || item}
+                            </Tab>
                         )
                     }
                 </TabList>
                 <TabPanels>
                     {
                         subCategory.map((item, index) =>
-                            <TabPanel key={index}>
+                            <TabPanel key={index} paddingX={0}>
                                 <ProductCollection
                                     productState={productState}
                                 />
@@ -292,7 +231,7 @@ const Featured = ({ getProductsBySubCategory }) => {
                         )}
                 </TabPanels>
             </Tabs>
-        </Flex>
+        </Box>
     )
 }
 

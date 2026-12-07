@@ -159,7 +159,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                     {editing && <Text fontSize={'sm'} color={'text.secondary'}>{product.productName}</Text>}
                 </Box>
                 <HStack>
-                    <Switch id={'shown'} colorScheme={'yellow'} isChecked={!form.hidden} onChange={e => set('hidden', !e.target.checked)} />
+                    <Switch id={'shown'} colorScheme={'brand'} isChecked={!form.hidden} onChange={e => set('hidden', !e.target.checked)} />
                     <FormLabel htmlFor={'shown'} margin={0} fontSize={'sm'}>{form.hidden ? 'Hidden from shop' : 'Shown in shop'}</FormLabel>
                 </HStack>
             </Flex>
@@ -193,7 +193,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                             set('subcategory', picked.length ? picked : ['none'])
                         }}>
                             <Wrap spacing={4}>
-                                {SUBCATEGORIES.map(s => <Checkbox key={s.value} value={s.value} colorScheme={'yellow'}>{s.label}</Checkbox>)}
+                                {SUBCATEGORIES.map(s => <Checkbox key={s.value} value={s.value} colorScheme={'brand'}>{s.label}</Checkbox>)}
                             </Wrap>
                         </CheckboxGroup>
                     </Field>
@@ -234,9 +234,9 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                 <Wrap spacing={3}>
                     {photos.map((p, i) => (
                         <Box key={p.url || p.preview} position={'relative'} borderWidth={i === 0 ? 2 : 1}
-                            borderColor={i === 0 ? 'gold.500' : 'gray.200'} rounded={'md'} overflow={'hidden'}>
+                            borderColor={i === 0 ? 'accent.solid' : 'border.default'} rounded={'md'} overflow={'hidden'}>
                             <Image src={p.url || p.preview} alt={`Photo ${i + 1}`} boxSize={'110px'} objectFit={'cover'} />
-                            {i === 0 && <Text position={'absolute'} top={1} left={1} fontSize={'2xs'} bg={'gold.500'} color={'white'} px={1} rounded={'sm'}>Cover</Text>}
+                            {i === 0 && <Text position={'absolute'} top={1} left={1} fontSize={'2xs'} bg={'accent.solid'} color={'white'} px={1} rounded={'sm'}>Cover</Text>}
                             {!p.url && <Text position={'absolute'} bottom={7} left={1} fontSize={'2xs'} bg={'blackAlpha.700'} color={'white'} px={1} rounded={'sm'}>New</Text>}
                             <IconButton size={'xs'} position={'absolute'} top={1} right={1} rounded={'full'} colorScheme={'red'}
                                 aria-label={`Remove photo ${i + 1}`} icon={<X size={10} weight={'bold'} />}
@@ -251,7 +251,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                     ))}
                     <Flex as={'label'} boxSize={'110px'} borderWidth={2} borderStyle={'dashed'} borderColor={'border.strong'} rounded={'md'}
                         alignItems={'center'} justifyContent={'center'} flexDirection={'column'} cursor={'pointer'}
-                        _hover={{ borderColor: 'gold.500' }} fontSize={'xs'} color={'text.secondary'} textAlign={'center'}>
+                        _hover={{ borderColor: 'accent.solid' }} fontSize={'xs'} color={'text.secondary'} textAlign={'center'}>
                         <Plus size={20} />
                         Add photos
                         <Input type={'file'} multiple accept={'image/png, image/jpeg, image/webp'} display={'none'}

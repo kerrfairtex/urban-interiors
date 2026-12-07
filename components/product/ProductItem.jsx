@@ -1,5 +1,6 @@
 import { Box, Flex, IconButton, Text, Tooltip } from '@chakra-ui/react'
 import Image from 'next/image'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import { Heart, Trash } from 'phosphor-react'
 import { connect, useSelector } from 'react-redux'
@@ -15,15 +16,10 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
 
     return (
         <Flex
-            rounded={'lg'}
-            boxShadow={'lg'}
-            overflow={'hidden'}
             flexDirection={'column'}
-            justifyContent={'center'}
-            transition={'all'}
-            bgColor={'blackAlpha.200'}
             position={'relative'}
-            _hover={{ shadow: 'md', cursor: 'pointer' }}
+            role={'group'}
+            cursor={'pointer'}
             onClick={(e) => {
                 localStorage.setItem('PRODUCT_REF', productId)
                 router.push(`${catPath}/${productId}`)
@@ -38,13 +34,16 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
             />
 
             <Box
-                boxSize={{ base: '150px', md: '200px' }}
-                rounded={'lg'}
-                alignSelf={'center'}
-                position={'relative'}>
+                width={'full'}
+                rounded={'sm'}
+                overflow={'hidden'}
+                bg={'bg.muted'}
+                position={'relative'}
+                sx={{ aspectRatio: '1 / 1' }}>
                 <Image
                     src={productImg}
                     fill
+                    sizes={'(min-width: 62em) 22vw, (min-width: 48em) 30vw, 48vw'}
                     style={{ objectFit: 'cover' }}
                     alt={productTitle} />
             </Box>
@@ -56,7 +55,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                             aria-label={'Remove from wishlist'}
                             variant={'ghost'}
                             position={'absolute'}
-                            shadow={'md'}
+                            shadow={'sm'}
                             top={2}
                             right={2}
                             bgColor={'bg.surface'}
@@ -69,7 +68,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                                 deleteFromWishlist(productId, wishlist)
                             }}
                             _hover={{
-                                bgColor: 'gold.500',
+                                bgColor: 'accent.solid',
                                 color: 'white'
                             }}
                         />
@@ -80,7 +79,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                             aria-label={'Add to wishlist'}
                             variant={'ghost'}
                             position={'absolute'}
-                            shadow={'md'}
+                            shadow={'sm'}
                             top={2}
                             right={2}
                             bgColor={'bg.surface'}
@@ -95,32 +94,36 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                                 else addToWishlist(productId, wishlist)
                             }}
                             _hover={{
-                                bgColor: 'gold.500',
+                                bgColor: 'accent.solid',
                                 color: 'white'
                             }}
                         />
                     </Tooltip>
             }
 
+            {/* The name is a real link, so the card can be reached with the keyboard. */}
             <Text
-                fontWeight={'normal'}
-                fontSize={'sm'}
-                textColor={'text.primary'}
-                textAlign={'start'}
-                padding={2}
-                w={'full'}
-                noOfLines={3}
-                title={productTitle}>
+                as={NextLink}
+                href={`/${catPath}/${productId}`}
+                onClick={(e) => {
+                    e.stopPropagation()
+                    localStorage.setItem('PRODUCT_REF', productId)
+                }}
+                fontSize={{ base: 'sm', md: 'md' }}
+                color={'text.primary'}
+                lineHeight={1.35}
+                marginTop={3}
+                noOfLines={2}
+                title={productTitle}
+                _groupHover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
                 {productTitle}
             </Text>
 
             <Text
-                fontWeight={'medium'}
-                fontSize={'md'}
-                textAlign={'start'}
-                textColor={'text.primary'}
-                paddingStart={2}
-                paddingBottom={4}>
+                fontWeight={'bold'}
+                fontSize={{ base: 'sm', md: 'md' }}
+                color={'text.primary'}
+                marginTop={1}>
                 {productPrice}
             </Text>
         </Flex>

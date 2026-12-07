@@ -90,7 +90,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         aria-label={'Decrease quantity'}
                         variant={'solid'}
                         rounded={'md'}
-                        bgColor={'transparent'}
+                        bgColor={'transparent'} color={'accent.text'}
                         p={1}
                         _hover={{
                             bgColor: 'none'
@@ -102,7 +102,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                             if (cartProduct.quantity > 1)
                                 dispatch(decreaseQuantity(item.pid, item.productPrice, cart))
                         }}>
-                        <Minus color={'hsl(38, 58%, 47%)'} size={16} weight={'bold'} alt={'decrease item'} />
+                        <Minus size={16} weight={'bold'} alt={'decrease item'} />
                     </Button>
                     <Text
                         fontWeight={'semibold'}>
@@ -112,7 +112,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         aria-label={'Increase quantity'}
                         variant={'solid'}
                         rounded={'md'}
-                        bgColor={'transparent'}
+                        bgColor={'transparent'} color={'accent.text'}
                         borderWidth={1}
                         p={2}
                         _hover={{
@@ -122,7 +122,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                             bgColor: 'none'
                         }}
                         onClick={() => dispatch(increaseQuantity(item.pid, item.productPrice, cart))}>
-                        <Plus color={'hsl(38, 58%, 47%)'} size={16} weight={'bold'} alt={'increase item'} />
+                        <Plus size={16} weight={'bold'} alt={'increase item'} />
                     </Button>
                 </HStack>
 
@@ -151,7 +151,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         aria-label={'Decrease quantity'}
                         variant={'solid'}
                         rounded={'md'}
-                        bgColor={'transparent'}
+                        bgColor={'transparent'} color={'accent.text'}
                         p={1}
                         _hover={{
                             bgColor: 'none'
@@ -163,7 +163,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                             if (cartProduct.quantity > 1)
                                 dispatch(decreaseQuantity(item.pid, item.productPrice, cart))
                         }}>
-                        <Minus color={'hsl(38, 58%, 47%)'} size={16} weight={'bold'} alt={'decrease item'} />
+                        <Minus size={16} weight={'bold'} alt={'decrease item'} />
                     </Button>
                     <Text
                         fontWeight={'semibold'}>
@@ -173,7 +173,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         aria-label={'Increase quantity'}
                         variant={'solid'}
                         rounded={'md'}
-                        bgColor={'transparent'}
+                        bgColor={'transparent'} color={'accent.text'}
                         borderWidth={1}
                         p={2}
                         _hover={{
@@ -183,7 +183,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                             bgColor: 'none'
                         }}
                         onClick={() => dispatch(increaseQuantity(item.pid, item.productPrice, cart))}>
-                        <Plus color={'hsl(38, 58%, 47%)'} size={16} weight={'bold'} alt={'increase item'} />
+                        <Plus size={16} weight={'bold'} alt={'increase item'} />
                     </Button>
                 </HStack>
 
@@ -410,7 +410,6 @@ const Cart = () => {
                                 variant={'solid'}
                                 w={'full'}
                                 marginY={10}
-                                textTransform={'uppercase'}
                                 onClick={() => router.push('/checkout')}>
                                 Checkout
                             </Button>
@@ -420,7 +419,6 @@ const Cart = () => {
                                 borderColor={'border.strong'}
                                 w={'full'}
                                 paddingY={6}
-                                textTransform={'uppercase'}
                                 onClick={() => router.push('/')}>
                                 Continue shopping
                             </Button>

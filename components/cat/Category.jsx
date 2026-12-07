@@ -1,4 +1,4 @@
-import { Box, Circle, Flex, Grid, Image as ChakraImage, Stack, keyframes, Text } from '@chakra-ui/react'
+import { Box, Flex, Grid, Image as ChakraImage, Text } from '@chakra-ui/react'
 
 import couch from '../../public/couch.png'
 import console from '../../public/console.png'
@@ -18,17 +18,6 @@ import diningSet from '../../public/dining_set.png'
 import Link from 'next/link'
 import { useCategories } from '../../utils/categories'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-
-const rotateKeyFrames = keyframes`
-    from { 
-        transform: rotate(0deg)
-    }
-    to {
-        transform: rotate(360deg)
-    }
-`
-const rotateAnimation = `${rotateKeyFrames} 10s ease-in-out infinite`
 
 const icons = {
     'sofa': couch, 'bed': bed, 'nightstand': nightstand, 'dresser': dresser,
@@ -37,118 +26,78 @@ const icons = {
     'desk': desk, 'bench': bench, 'doors': door
 }
 
-const CategoryItem = ({ catImg, cover, catTitle, slug }) => {
-    return (
-        <Link
-            href={`/${slug}`}>
-            <Circle
-                size={{ base: '140px', md: '150px' }}
-                position={'relative'}>
-                <Box
-                    as={motion.div}
-                    borderWidth={'2px'}
-                    borderColor={'border.strong'}
-                    borderStyle={'solid'}
-                    _hover={{
-                        borderStyle: 'dashed',
-                        borderColor: 'accent.500',
-                        animation: rotateAnimation,
-                        animationTimingFunction: 'linear'
-                    }}
-                    transition={'all .6s'}
-                    inset={0}
-                    borderRadius={'50%'}
-                    position={'absolute'}></Box>
-                <Flex
-                    flexDirection={'column'}
-                    alignItems={'center'}
-                    justifyContent={'center'}
-                    _active={{
-                        shadow: 'inner'
-                    }}>
-
-                    {/* A cover photo set in admin, else the built-in icon for the category */}
-                    {cover
-                        ? <ChakraImage src={cover} alt={''} boxSize={'64px'} rounded={'full'} objectFit={'cover'} />
-                        : catImg && <Image src={catImg} alt={''} width={60} className={'line-icon'} />}
-
-                    <Text
-                        fontWeight={'semibold'}
-                        fontSize={'xs'}
-                        maxWidth={'110px'}
-                        textColor={'text.primary'}
-                        textAlign={'center'}
-                        textTransform={'uppercase'}
-                        letterSpacing={'wider'}
-                        marginTop={2}>
-                        {catTitle}
-                    </Text>
-
-                </Flex>
-            </Circle>
-        </Link>
-    )
-}
+// One category: its cover photo (set in admin) or, without one, the line-drawn icon on a
+// shaving-coloured board. Name underneath in the slab.
+const CategoryItem = ({ catImg, cover, catTitle, slug }) => (
+    <Box as={'li'} listStyleType={'none'}>
+        <Box
+            as={Link}
+            href={`/${slug}`}
+            display={'block'}
+            role={'group'}
+            rounded={'sm'}
+            _focusVisible={{ outline: '2px solid', outlineColor: 'accent.solid', outlineOffset: '3px' }}>
+            <Flex
+                position={'relative'}
+                overflow={'hidden'}
+                rounded={'sm'}
+                bg={'bg.muted'}
+                alignItems={'center'}
+                justifyContent={'center'}
+                sx={{ aspectRatio: '4 / 3' }}>
+                {cover
+                    ? <ChakraImage src={cover} alt={''} position={'absolute'} inset={0} boxSize={'full'} objectFit={'cover'}
+                        transition={'transform .5s ease'} _groupHover={{ transform: 'scale(1.04)' }}
+                        sx={{ '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+                    : catImg && <Image src={catImg} alt={''} width={72} className={'line-icon'} />}
+            </Flex>
+            <Text
+                marginTop={2}
+                fontFamily={'heading'}
+                fontWeight={600}
+                fontSize={{ base: 'md', md: 'lg' }}
+                lineHeight={1.2}
+                color={'text.primary'}
+                _groupHover={{ color: 'accent.text', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                {catTitle}
+            </Text>
+        </Box>
+    </Box>
+)
 
 const Category = () => {
     const CATEGORIES = useCategories()
     return (
-        <Flex
+        <Box
             id={'products'}
             as={'section'}
-            flexDirection={'column'}
-            paddingX={{ base: 6, lg: 12 }}
-            paddingY={{base: 8, lg: 16}}
-            justifyContent={'space-between'}
-            alignItems={'center'}>
+            aria-labelledby={'categories-title'}
+            paddingX={{ base: 5, md: 8, lg: 12 }}
+            paddingY={{ base: 10, lg: 16 }}
+            sx={{ scrollMarginTop: '80px' }}>
 
-            <Flex
-                flexDirection={'column'}
-                alignItems={'center'}>
-                <Text
-                    fontWeight={'bold'}
-                    fontSize={{ base: '2xl', lg: '3xl' }}
-                    textAlign={'center'}
-                    textColor={'text.primary'}>
-                    Shop by category
-                </Text>
-                <Text
-                    fontWeight={'medium'}
-                    fontSize={'sm'}
-                    textColor={'text.body'}
-                    marginTop={1}>
-                    Beds, tables, cabinets, doors and more, all in solid wood
-                </Text>
-            </Flex>
-
-            <Stack
-                display={{ base: 'none', lg: 'flex' }}
-                direction={'row'}
-                marginTop={8}
-                spacing={0}
-                gap={5}
-                flexWrap={'wrap'}
-                justifyContent={'center'}>
-                {CATEGORIES.map(c => (
-                    <CategoryItem key={c.slug} catImg={icons[c.slug]} cover={c.image} catTitle={c.title} slug={c.slug} />
-                ))}
-            </Stack>
+            <Text id={'categories-title'} as={'h2'} fontSize={{ base: '2xl', lg: '4xl' }} color={'text.primary'}>
+                Shop by category
+            </Text>
+            <Text fontSize={{ base: 'sm', md: 'md' }} color={'text.body'} marginTop={1}>
+                Beds, tables, cabinets, doors and more, all in solid wood
+            </Text>
 
             <Grid
-                display={{ base: 'grid', lg: 'none' }}
-                marginTop={8}
-                gap={4}
+                as={'ul'}
+                marginTop={{ base: 6, lg: 8 }}
+                columnGap={{ base: 3, md: 5 }}
+                rowGap={{ base: 5, md: 7 }}
                 gridTemplateColumns={{
-                    base: 'repeat(2, 1fr)',
-                    md: 'repeat(3, 1fr)'
+                    base: 'repeat(2, minmax(0, 1fr))',
+                    md: 'repeat(3, minmax(0, 1fr))',
+                    lg: 'repeat(5, minmax(0, 1fr))'
                 }}>
                 {CATEGORIES.map(c => (
                     <CategoryItem key={c.slug} catImg={icons[c.slug]} cover={c.image} catTitle={c.title} slug={c.slug} />
                 ))}
             </Grid>
-
-
-        </Flex>
+        </Box>
     )
 }
 

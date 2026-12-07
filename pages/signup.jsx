@@ -77,7 +77,7 @@ const Login = () => {
             <Flex
                 w={'60%'}
                 h={'100vh'}
-                bgColor={'gold.500'}
+                bgColor={'accent.solid'}
                 display={{base: 'none', lg: 'flex'}}>
 
                 <Flex
@@ -162,7 +162,7 @@ const Login = () => {
                             placeholder={'Awesome User'}
                             value={userData.fullname}
                             _placeholder={{ fontSize: 'sm' }}
-                            focusBorderColor={'gold.500'}
+                            focusBorderColor={'accent.solid'}
                             _focus={{ transform: 'scale(1.01)' }}
                             size={'md'}
                             onChange={handleFormChange} />
@@ -194,7 +194,7 @@ const Login = () => {
                             placeholder={'user@mail.com'}
                             _placeholder={{ fontSize: 'sm' }}
                             value={userData.email}
-                            focusBorderColor={'gold.500'}
+                            focusBorderColor={'accent.solid'}
                             _focus={{ transform: 'scale(1.01)' }}
                             size={'md'}
                             onChange={handleFormChange} />
@@ -228,7 +228,7 @@ const Login = () => {
                                 placeholder={'Password (min 8 characters)'}
                                 _placeholder={{ fontSize: 'sm' }}
                                 value={userData.password}
-                                focusBorderColor={'gold.500'}
+                                focusBorderColor={'accent.solid'}
                                 type={show ? 'text' : 'password'}
                                 onChange={handleFormChange}
                                 _focus={{ transform: 'scale(1.01)' }}
@@ -291,7 +291,7 @@ const Login = () => {
                         {"Already have an account? "}
                         <Text
                             as={'button'}
-                            color={'gold.500'}
+                            color={'accent.text'}
                             fontWeight={'medium'}
                             variant={'ghost'}
                             textTransform={'none'}

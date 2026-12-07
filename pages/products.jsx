@@ -27,14 +27,11 @@ const ProductsPage = ({ getProducts }) => {
 
             <Flex direction={{ base: 'column', md: 'row' }} align={{ base: 'stretch', md: 'end' }} justify="space-between" gap={6}>
                 <Box>
-                    <Text color="accent.text" fontSize="xs" fontWeight="bold" letterSpacing="0.2em" textTransform="uppercase">
-                        Made for your home
-                    </Text>
-                    <Text as="h1" color="text.primary" fontSize={{ base: '3xl', md: '5xl' }} fontWeight="semibold" letterSpacing="-0.04em" mt={2}>
+                    <Text as="h1" color="text.primary" fontSize={{ base: '3xl', md: '5xl' }} fontWeight="semibold" letterSpacing="-0.015em">
                         Shop all furniture
                     </Text>
                     <Text color="text.secondary" fontSize={{ base: 'sm', md: 'md' }} mt={3} maxW="xl">
-                        Thoughtful pieces, crafted to bring warmth and character to every room.
+                        Beds, tables, cabinets and doors in solid wood, made to order in Ronda.
                     </Text>
                 </Box>
 
@@ -45,7 +42,7 @@ const ProductsPage = ({ getProducts }) => {
                     maxW={{ base: 'full', md: '260px' }}
                     bg="bg.surface"
                     borderColor="border.strong"
-                    focusBorderColor="gold.500"
+                    focusBorderColor="accent.solid"
                 >
                     <option value="">All categories</option>
                     {CATEGORIES.map((item) => (
@@ -96,7 +93,7 @@ const ProductsPage = ({ getProducts }) => {
                                 borderColor="border.strong"
                                 isLoading={isFetching}
                                 onClick={() => getProducts(category, data, lastVisible)}
-                                _hover={{ borderColor: 'gold.500', color: 'accent.text' }}
+                                _hover={{ borderColor: 'accent.solid', color: 'accent.text' }}
                             >
                                 Load more
                             </Button>

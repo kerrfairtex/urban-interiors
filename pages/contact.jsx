@@ -16,7 +16,7 @@ export const SUBJECTS = ['General question', 'Custom furniture', 'IKEA assembly'
 const Channel = ({ icon, title, detail, href, external }) => (
     <Flex as={'a'} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
         gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'bg.surface'}
-        transition={'all .3s'} _hover={{ borderColor: 'gold.500', boxShadow: 'sm' }}>
+        transition={'all .3s'} _hover={{ borderColor: 'accent.solid', boxShadow: 'sm' }}>
         <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
             <Icon as={icon} boxSize={6} weight={'duotone'} />
         </Flex>
@@ -64,10 +64,7 @@ const Contact = () => {
             <Meta title={'Contact us | Ka Elton Furniture'}
                 description={`Call, text or message Ka Elton Furniture, or visit the workshop in ${biz.address}.`} />
 
-            <Text color={'accent.text'} fontSize={'xs'} fontWeight={'bold'} letterSpacing={'0.2em'} textTransform={'uppercase'}>
-                We’re happy to help
-            </Text>
-            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.04em'} marginTop={2}>
+            <Text as={'h1'} color={'text.primary'} fontSize={{ base: '3xl', md: '5xl' }} fontWeight={'semibold'} letterSpacing={'-0.015em'} marginTop={0}>
                 Contact us
             </Text>
             <Text color={'text.secondary'} fontSize={{ base: 'sm', md: 'md' }} marginTop={3} maxWidth={'2xl'}>
@@ -129,30 +126,30 @@ const Contact = () => {
                             <Text fontWeight={'semibold'} fontSize={'lg'}>Send us a message</Text>
                             <FormControl isRequired>
                                 <FormLabel fontSize={'sm'}>Your name</FormLabel>
-                                <Input name={'name'} value={form.name} onChange={set} maxLength={100} autoComplete={'name'} focusBorderColor={'gold.500'} />
+                                <Input name={'name'} value={form.name} onChange={set} maxLength={100} autoComplete={'name'} focusBorderColor={'accent.solid'} />
                             </FormControl>
                             <Stack direction={{ base: 'column', md: 'row' }} spacing={4}>
                                 <FormControl>
                                     <FormLabel fontSize={'sm'}>Phone</FormLabel>
                                     <Input name={'phone'} type={'tel'} value={form.phone} onChange={set} maxLength={40} autoComplete={'tel'}
-                                        placeholder={'09xx xxx xxxx'} focusBorderColor={'gold.500'} />
+                                        placeholder={'09xx xxx xxxx'} focusBorderColor={'accent.solid'} />
                                 </FormControl>
                                 <FormControl>
                                     <FormLabel fontSize={'sm'}>Email</FormLabel>
                                     <Input name={'email'} type={'email'} value={form.email} onChange={set} maxLength={200} autoComplete={'email'}
-                                        focusBorderColor={'gold.500'} />
+                                        focusBorderColor={'accent.solid'} />
                                 </FormControl>
                             </Stack>
                             <Text fontSize={'xs'} color={'text.muted'} marginTop={-2}>A phone number or email, so we can reply.</Text>
                             <FormControl>
                                 <FormLabel fontSize={'sm'}>Topic</FormLabel>
-                                <Select name={'subject'} value={form.subject} onChange={set} focusBorderColor={'gold.500'}>
+                                <Select name={'subject'} value={form.subject} onChange={set} focusBorderColor={'accent.solid'}>
                                     {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                                 </Select>
                             </FormControl>
                             <FormControl isRequired>
                                 <FormLabel fontSize={'sm'}>Message</FormLabel>
-                                <Textarea name={'message'} rows={5} value={form.message} onChange={set} maxLength={2000} focusBorderColor={'gold.500'}
+                                <Textarea name={'message'} rows={5} value={form.message} onChange={set} maxLength={2000} focusBorderColor={'accent.solid'}
                                     placeholder={'What would you like to know? For custom pieces, include the size, wood and finish you have in mind.'} />
                                 <FormHelperText fontSize={'xs'}>For order updates, have your order reference (KE-…) ready.</FormHelperText>
                             </FormControl>

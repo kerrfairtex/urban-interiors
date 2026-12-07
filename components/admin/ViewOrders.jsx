@@ -119,7 +119,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
                                         <Td>{new Date(item.date).toDateString().replace(' ', ', ')}</Td>
                                         <Td>{`₱${new Intl.NumberFormat().format(item.totalPrice)}`}</Td>
                                         <Td>
-                                            <Text color={item.status === CANCELLED ? 'red.500' : 'gold.500'} fontWeight={'medium'}>
+                                            <Text color={item.status === CANCELLED ? 'red.500' : 'accent.text'} fontWeight={'medium'}>
                                                 {item.status}
                                             </Text>
                                             {lastNote &&

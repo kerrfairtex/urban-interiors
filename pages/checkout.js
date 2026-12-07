@@ -154,7 +154,7 @@ const Checkout = () => {
             <ToastContainer />
 
             <Text
-                color={'gold.500'}
+                color={'accent.text'}
                 fontSize={'xl'}
                 fontWeight={'semibold'}>
                 Checkout
@@ -191,7 +191,7 @@ const Checkout = () => {
                             placeholder={'Awesome User'}
                             _placeholder={{ fontSize: 'sm' }}
                             value={userData.fullname}
-                            focusBorderColor={'gold.500'}
+                            focusBorderColor={'accent.solid'}
                             _focus={{ transform: 'scale(1.01)' }}
                             size={'md'}
                             onChange={handleFormChange}
@@ -224,7 +224,7 @@ const Checkout = () => {
                             placeholder={'+2348123456789'}
                             _placeholder={{ fontSize: 'sm' }}
                             value={userData.phone}
-                            focusBorderColor={'gold.500'}
+                            focusBorderColor={'accent.solid'}
                             _focus={{ transform: 'scale(1.01)' }}
                             size={'md'}
                             onChange={handleFormChange}
@@ -260,7 +260,7 @@ const Checkout = () => {
                                 placeholder={'e.g. Cebu'}
                                 _placeholder={{ fontSize: 'sm' }}
                                 value={userData.state}
-                                focusBorderColor={'gold.500'}
+                                focusBorderColor={'accent.solid'}
                                 _focus={{ transform: 'scale(1.01)' }}
                                 size={'md'}
                                 onChange={handleFormChange}
@@ -294,7 +294,7 @@ const Checkout = () => {
                                 autoComplete={'address-level2'}
                                 _placeholder={{ fontSize: 'sm' }}
                                 value={userData.city}
-                                focusBorderColor={'gold.500'}
+                                focusBorderColor={'accent.solid'}
                                 _focus={{ transform: 'scale(1.01)' }}
                                 size={'md'}
                                 onChange={handleFormChange}
@@ -335,7 +335,7 @@ const Checkout = () => {
                             placeholder={'street number, name, landmark, etc'}
                             _placeholder={{ fontSize: 'sm' }}
                             value={userData.address}
-                            focusBorderColor={'gold.500'}
+                            focusBorderColor={'accent.solid'}
                             _focus={{ transform: 'scale(1.01)' }}
                             size={'md'}
                             onChange={handleFormChange}

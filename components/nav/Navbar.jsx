@@ -28,9 +28,10 @@ const Navbar = ({ search }) => {
     return (
         <Flex
             as={'nav'}
-            paddingX={{ base: 6, lg: 12 }}
-            paddingY={4}
-            boxShadow={'sm'}
+            paddingX={{ base: 5, md: 8, lg: 12 }}
+            paddingY={{ base: 3, lg: 4 }}
+            borderBottomWidth={'1px'}
+            borderColor={'border.default'}
             flexDirection={'column'}>
             <Flex
                 justifyContent={'space-between'}
@@ -45,12 +46,13 @@ const Navbar = ({ search }) => {
                     onClick={() => router.replace('/')}>
                     <Text
                         fontFamily={'heading'}
-                        fontWeight={'semibold'}
-                        fontSize={{ base: 'lg', md: 'xl' }}
-                        letterSpacing={'wide'}
+                        fontWeight={700}
+                        fontSize={{ base: 'xl', md: '2xl' }}
+                        letterSpacing={'-0.01em'}
+                        lineHeight={1}
                         textColor={'text.primary'}
-                        transition={'all .4s'}
-                        _groupHover={{ color: 'gold.500' }}>
+                        transition={'color .2s'}
+                        _groupHover={{ color: 'accent.text' }}>
                         Ka Elton Furniture
                     </Text>
                 </HStack>
@@ -72,7 +74,7 @@ const Navbar = ({ search }) => {
                         placeholder={'Search entire store here'}
                         fontSize={'sm'}
                         _placeholder={{ fontSize: 'sm' }}
-                        focusBorderColor={'gold.500'}
+                        focusBorderColor={'accent.solid'}
                         variant={'filled'}
                         value={searchTerm}
                         onFocus={(e) => setShowHint(true)}
@@ -169,29 +171,18 @@ const Navbar = ({ search }) => {
                     {
                         auth.isEmpty ?
                             <HStack spacing={4}>
-                                <Button variant={'ghost'}
-                                    fontWeight={'medium'}
-                                    shadow={'sm'}
-                                    borderWidth={1}
-                                    borderColor={'border.strong'}
-                                    transition={'all .5s'}
-                                    _hover={{
-                                        boxShadow: 'lg',
-                                        backgroundColor: 'gold.500',
-                                        borderColor: 'gold.500',
-                                        color: 'white',
-                                        transform: 'scale(1.05)'
-                                    }}
-                                    onClick={() => router.push('/signup')}>
-                                    Signup
-                                </Button>
                                 <Button
                                     variant={'ghost'}
-                                    padding={0}
-                                    transition={'all .5s'}
-                                    fontWeight={'medium'}
+                                    paddingX={2}
                                     onClick={() => router.push('/login')}>
-                                    login
+                                    Log in
+                                </Button>
+                                <Button
+                                    variant={'secondary'}
+                                    size={'sm'}
+                                    height={10}
+                                    onClick={() => router.push('/signup')}>
+                                    Sign up
                                 </Button>
                             </HStack>
                             :
@@ -199,7 +190,7 @@ const Navbar = ({ search }) => {
                                 {auth.isAdmin &&
                                     <IconButton
                                         aria-label={'admin'}
-                                        bg={'accent.subtle'}
+                                        bg={'bg.muted'}
                                         color={'text.primary'}
                                         variant={'ghost'}
                                         icon={
@@ -213,14 +204,14 @@ const Navbar = ({ search }) => {
                                             </Tooltip>
                                         }
                                         _hover={{
-                                            color: 'gold.500'
+                                            color: 'accent.text'
                                         }}
                                         onClick={() => router.push('/admin')} />
                                 }
 
                                 <IconButton
                                     aria-label={'account'}
-                                    bg={'accent.subtle'}
+                                    bg={'bg.muted'}
                                     color={'text.primary'}
                                     variant={'ghost'}
                                     icon={
@@ -234,7 +225,7 @@ const Navbar = ({ search }) => {
                                         </Tooltip>
                                     }
                                     _hover={{
-                                        color: 'gold.500'
+                                        color: 'accent.text'
                                     }}
                                     onClick={onOpen} />
                             </>
@@ -246,7 +237,7 @@ const Navbar = ({ search }) => {
                         position={'relative'}>
                         <IconButton
                             aria-label={'shopping cart'}
-                            bg={'accent.subtle'}
+                            bg={'bg.muted'}
                             color={'text.primary'}
                             variant={'ghost'}
                             icon={
@@ -260,7 +251,7 @@ const Navbar = ({ search }) => {
                                 </Tooltip>
                             }
                             _hover={{
-                                color: 'gold.500'
+                                color: 'accent.text'
                             }}
                             onClick={() => router.push('/cart')} />
 
@@ -268,7 +259,7 @@ const Navbar = ({ search }) => {
                             cart && cart.totalItems > 0 &&
                             <Circle
                                 size='16px'
-                                bg='gold.500'
+                                bg='accent.solid'
                                 color='white'
                                 position={'absolute'}
                                 top={1}
@@ -292,7 +283,7 @@ const Navbar = ({ search }) => {
                     <DrawerOverlay />
                     <DrawerContent>
                         <DrawerCloseButton />
-                        <DrawerHeader fontFamily={'heading'} fontWeight={'semibold'}>Ka Elton Furniture</DrawerHeader>
+                        <DrawerHeader fontFamily={'heading'} fontWeight={700}>Ka Elton Furniture</DrawerHeader>
 
                         <DrawerBody>
                             {
@@ -302,37 +293,24 @@ const Navbar = ({ search }) => {
                                         h={'full'}
                                         justifyContent={'center'}>
                                         <Text
+                                            fontFamily={'heading'}
                                             fontSize={'3xl'}
-                                            fontWeight={'bold'}>
+                                            fontWeight={700}>
                                             Get started
                                         </Text>
                                         <Button
-                                            variant={'solid'}
                                             w={'100%'}
                                             mt={8}
-                                            fontWeight={'medium'}
-                                            shadow={'lg'}
-                                            transition={'all .5s'}
-                                            textTransform={'uppercase'}
-                                            _hover={{
-                                                boxShadow: 'lg',
-                                                backgroundColor: 'gold.500',
-                                                borderColor: 'gold.500',
-                                                color: 'white',
-                                                transform: 'scale(1.05)'
-                                            }}
                                             onClick={() => router.push('/signup')}>
-                                            Signup
+                                            Sign up
                                         </Button>
                                         <Button
-                                            variant={'ghost'}
-                                            borderWidth={1}
-                                            borderColor={'border.strong'}
+                                            variant={'secondary'}
                                             w={'100%'}
-                                            transition={'all .5s'}
-                                            fontWeight={'medium'}
+                                            py={6}
+                                            fontSize={'md'}
                                             onClick={() => router.push('/login')}>
-                                            login
+                                            Log in
                                         </Button>
                                     </VStack>
                                     :
@@ -411,15 +389,10 @@ const Navbar = ({ search }) => {
                                                     </VStack>
 
                                                     <Button
-                                                        variant={'solid'}
                                                         w={'100%'}
                                                         mt={8}
-                                                        fontWeight={'medium'}
-                                                        shadow={'lg'}
                                                         py={5}
                                                         display={{ base: 'inline-flex', lg: 'none' }}
-                                                        transition={'all .5s'}
-                                                        textTransform={'uppercase'}
                                                         onClick={() => {
                                                             onClose()
                                                             router.push('/cart')
@@ -432,19 +405,15 @@ const Navbar = ({ search }) => {
                                                         w={'100%'}
                                                         mt={4}
                                                         py={5}
-                                                        fontWeight={'medium'}
-                                                        shadow={'sm'}
                                                         textColor={'danger.text'}
                                                         borderWidth={'1px'}
                                                         borderColor={'border.default'}
-                                                        transition={'all .5s'}
-                                                        textTransform={'uppercase'}
-                                                        leftIcon={<SignOut size={24} />}
+                                                        leftIcon={<SignOut size={22} />}
                                                         onClick={() => {
                                                             dispatch(signOut())
                                                             router.replace('/')
                                                         }}>
-                                                        logout
+                                                        Log out
                                                     </Button>
                                                 </AccordionPanel>
                                             </AccordionItem>
@@ -464,14 +433,14 @@ const Navbar = ({ search }) => {
                     display={{ base: 'flex', lg: 'none' }}>
                     <ThemeToggle size={'sm'} />
                     <IconButton
-                        aria-label={'mobile menu'}
+                        aria-label={'Open menu'}
                         color={'text.primary'}
                         variant={'ghost'}
                         justifyContent={'end'}
                         icon={
                             <Tooltip
                                 hasArrow
-                                label={'Cart'}
+                                label={'Menu'}
                                 placement={'bottom'}
                                 textColor={'white'}
                                 bgColor={'bg.inverse'}>
@@ -484,7 +453,7 @@ const Navbar = ({ search }) => {
                         cart && cart.totalItems > 0 &&
                         <Circle
                             size='20px'
-                            bg='gold.500'
+                            bg='accent.solid'
                             color='white'
                             position={'absolute'}
                             top={0}
@@ -502,12 +471,12 @@ const Navbar = ({ search }) => {
 
             {/* Main pages: a row under the logo; scrolls sideways on small screens. */}
             <HStack as={'ul'} listStyleType={'none'} spacing={{ base: 5, md: 7 }} mt={{ base: 3, lg: 4 }} overflowX={'auto'}
-                fontSize={'sm'} fontWeight={'medium'} whiteSpace={'nowrap'} aria-label={'Main pages'}>
+                fontSize={'sm'} fontWeight={'bold'} whiteSpace={'nowrap'} aria-label={'Main pages'}>
                 {[['/products', 'Shop'], ['/gallery', 'Gallery'], ['/about', 'About'], ['/contact', 'Contact']].map(([href, label]) => (
                     <Box as={'li'} key={href}>
                         <Link as={NextLink} href={href} paddingY={1} display={'inline-block'}
-                            color={router.pathname === href ? 'gold.600' : 'gray.700'}
-                            borderBottomWidth={2} borderColor={router.pathname === href ? 'gold.500' : 'transparent'}
+                            color={router.pathname === href ? 'accent.text' : 'text.secondary'}
+                            borderBottomWidth={2} borderColor={router.pathname === href ? 'accent.solid' : 'transparent'}
                             aria-current={router.pathname === href ? 'page' : undefined}
                             _hover={{ color: 'accent.text', textDecoration: 'none' }}>
                             {label}
@@ -529,7 +498,7 @@ const Navbar = ({ search }) => {
                     placeholder={'Search entire store here'}
                     fontSize={'sm'}
                     _placeholder={{ fontSize: 'sm' }}
-                    focusBorderColor={'gold.500'}
+                    focusBorderColor={'accent.solid'}
                     variant={'filled'}
                     value={searchTerm}
                     onFocus={(e) => setShowHint(true)}

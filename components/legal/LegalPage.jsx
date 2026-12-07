@@ -39,7 +39,7 @@ const LegalPage = ({ title, description, updated, intro, sections, other }) => (
                 <Text fontSize={'sm'} color={'text.secondary'} marginTop={1}>Last updated {updated}</Text>
             </Box>
             {intro}
-            <Box as={'nav'} aria-label={'On this page'} borderLeftWidth={3} borderColor={'gold.500'} paddingLeft={4}>
+            <Box as={'nav'} aria-label={'On this page'} borderLeftWidth={3} borderColor={'accent.solid'} paddingLeft={4}>
                 <Text fontSize={'sm'} fontWeight={'semibold'} marginBottom={1}>On this page</Text>
                 <OrderedList fontSize={'sm'} spacing={0.5}>
                     {sections.map(s => <ListItem key={s.title}><Link href={`#${slug(s.title)}`} color={'accent.text'}>{s.title}</Link></ListItem>)}

@@ -1,4 +1,4 @@
-import { extendTheme } from '@chakra-ui/react';
+import { extendTheme, theme as base } from '@chakra-ui/react';
 
 // Light or dark follows the visitor's phone/computer setting until they pick one with
 // the sun/moon button in the navbar (remembered in the browser).
@@ -9,34 +9,46 @@ const config = {
 
 // Colours by role, each with a light and a dark value. Pages use these names instead of
 // fixed colours, so they work in both modes.
+//
+// The palette comes from the Ronda workshop itself: planed pine and shavings for the
+// light surfaces, varnish umber for text, and the green of the palms around the yard
+// for anything you can press. Dark mode is the shade under the corrugated roof.
 const semanticTokens = {
     colors: {
-        'bg.canvas': { default: 'white', _dark: '#111318' },
-        'bg.surface': { default: 'white', _dark: '#1a1d24' },
-        'bg.subtle': { default: 'gray.50', _dark: '#15181e' },
-        'bg.muted': { default: 'gray.100', _dark: '#242832' },
-        'bg.emphasis': { default: 'gray.200', _dark: '#2e333e' },
+        'bg.canvas': { default: 'white', _dark: '#17110C' },
+        'bg.surface': { default: 'white', _dark: '#211912' },
+        'bg.subtle': { default: '#FBF8F2', _dark: '#1C150F' },
+        'bg.muted': { default: '#F3ECDF', _dark: '#2C221A' },
+        'bg.emphasis': { default: '#E9DFCC', _dark: '#3A2E24' },
+        // The planed-pine band behind the home page banner.
+        'bg.pine': { default: '#F1E4CC', _dark: '#211912' },
         // Light circles behind the black line-drawn empty-state pictures, in both modes.
-        'bg.illustration': { default: 'gray.200', _dark: 'gray.300' },
+        'bg.illustration': { default: '#EDE3D1', _dark: '#D9CDB8' },
         // Dark bands (footer, announcement bar) stay dark in both modes.
-        'bg.inverse': { default: 'gray.900', _dark: '#08090c' },
-        'text.primary': { default: 'gray.900', _dark: 'gray.50' },
-        'text.body': { default: 'gray.700', _dark: 'gray.200' },
-        'text.secondary': { default: 'gray.600', _dark: 'gray.300' },
-        'text.muted': { default: 'gray.500', _dark: 'gray.400' },
-        'accent.text': { default: 'gold.600', _dark: 'gold.300' },
-        'accent.subtle': { default: 'gold.100', _dark: 'rgba(189, 138, 50, 0.2)' },
+        'bg.inverse': { default: '#2B1D14', _dark: '#0F0B07' },
+        'text.primary': { default: '#2B1D14', _dark: '#F3EADB' },
+        'text.body': { default: '#5A4636', _dark: '#DDD0BC' },
+        'text.secondary': { default: '#6E5A49', _dark: '#C7B8A2' },
+        'text.muted': { default: '#86725F', _dark: '#A8987F' },
+        'text.onInverse': { default: '#F3EADB', _dark: '#F3EADB' },
+        'text.onInverseMuted': { default: '#C7B8A2', _dark: '#A8987F' },
+        // Palm green: buttons, links, focus rings, the selected tab.
+        'accent.solid': { default: 'brand.600', _dark: 'brand.500' },
+        'accent.solidHover': { default: 'brand.700', _dark: 'brand.400' },
+        'accent.text': { default: 'brand.600', _dark: 'brand.200' },
+        'accent.onInverse': { default: 'brand.200', _dark: 'brand.200' },
+        'accent.subtle': { default: 'brand.50', _dark: 'rgba(124, 198, 154, 0.14)' },
         'success.text': { default: 'green.700', _dark: 'green.300' },
         'danger.text': { default: 'red.600', _dark: 'red.300' },
         'danger.subtle': { default: 'red.50', _dark: 'rgba(245, 101, 101, 0.12)' },
         'danger.border': { default: 'red.200', _dark: 'red.800' },
-        'border.default': { default: 'gray.200', _dark: 'whiteAlpha.200' },
-        'border.strong': { default: 'gray.300', _dark: 'whiteAlpha.300' },
+        'border.default': { default: '#E8DDCB', _dark: 'whiteAlpha.200' },
+        'border.strong': { default: '#D6C6AB', _dark: 'whiteAlpha.300' },
         // Chakra's own defaults (page background, text, borders) follow the same palette.
-        'chakra-body-bg': { default: 'white', _dark: '#111318' },
-        'chakra-body-text': { default: 'gray.800', _dark: 'gray.50' },
-        'chakra-border-color': { default: 'gray.200', _dark: 'whiteAlpha.200' },
-        'chakra-placeholder-color': { default: 'gray.500', _dark: 'gray.400' }
+        'chakra-body-bg': { default: 'white', _dark: '#17110C' },
+        'chakra-body-text': { default: '#2B1D14', _dark: '#F3EADB' },
+        'chakra-border-color': { default: '#E8DDCB', _dark: 'whiteAlpha.200' },
+        'chakra-placeholder-color': { default: '#86725F', _dark: '#A8987F' }
     }
 }
 
@@ -48,89 +60,89 @@ export const theme = extendTheme({
             body: { bg: 'bg.canvas', color: 'text.primary' },
             // Black line-drawn category icons turn light in dark mode.
             '.chakra-ui-dark .line-icon': { filter: 'invert(1) brightness(0.9)' },
-            // Page and section headings use the serif; product names and labels stay in the body font.
-            'h1, h2': { fontFamily: 'heading', letterSpacing: '-0.01em' }
+            // Page and section headings use the slab; product names and labels stay in the text face.
+            'h1, h2': { fontFamily: 'heading', fontWeight: 700, letterSpacing: '-0.015em', lineHeight: 1.1 },
+            // One clear focus ring for everything you can tab to.
+            // (Text fields show focus with their own green border instead.)
+            ':focus-visible:not(input, textarea, select)': { outline: '2px solid var(--chakra-colors-accent-solid)', outlineOffset: '2px' },
+            '::selection': { background: 'var(--chakra-colors-brand-100)', color: '#2B1D14' }
         }
     },
     fonts: {
-        heading: `'Playfair Display', Georgia, 'Times New Roman', serif`,
-        body: `'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`,
+        // Zilla Slab: slab letters like the stamps on sawn lumber and painted shop signs.
+        heading: `'Zilla Slab', Rockwell, 'Roboto Slab', Georgia, serif`,
+        // Atkinson Hyperlegible: stays clear on small phones in bright light.
+        body: `'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`,
+    },
+    // Square-cut photos, slightly rounded controls, round chips.
+    radii: {
+        sm: '2px',
+        md: '6px',
+        lg: '8px',
+        xl: '10px',
+        '2xl': '12px'
     },
     colors: {
-        // Brand gold. 500 is the original; the other steps were missing, so gold.100/600 etc.
-        // used around the site rendered without colour. 600+ pass contrast for text on white.
-        gold: {
-            50: 'hsl(38, 60%, 96%)',
-            100: 'hsl(38, 60%, 90%)',
-            200: 'hsl(38, 58%, 80%)',
-            300: 'hsl(38, 58%, 68%)',
-            400: 'hsl(38, 58%, 57%)',
-            500: 'hsl(38, 58%, 47%)',
-            600: 'hsl(38, 62%, 36%)',
-            700: 'hsl(38, 62%, 30%)',
-            800: 'hsl(38, 64%, 24%)',
-            900: 'hsl(38, 66%, 18%)'
-        },
-        accent: {
-            500: '#3265BD'
+        // Palm green. 600 is the brand colour on light surfaces (white text on it passes AA);
+        // 200 is for text on the dark footer and in dark mode.
+        brand: {
+            50: '#EAF3EC',
+            100: '#CFE5D6',
+            200: '#9FD0B0',
+            300: '#6FB78A',
+            400: '#4A9A6A',
+            500: '#2F7A52',
+            600: '#1E5B3C',
+            700: '#164A30',
+            800: '#103924',
+            900: '#0A2718'
         }
     },
     components: {
         Button: {
+            baseStyle: {
+                fontWeight: 'bold',
+                borderRadius: 'md',
+                _focusVisible: { boxShadow: 'none', outline: '2px solid', outlineColor: 'accent.solid', outlineOffset: '2px' }
+            },
             variants: {
-                // Big buttons get generous padding; size sm/xs ones (admin rows, chips) stay compact.
-                'solid': ({ size }) => ({
-                    borderRadius: 'md',
-                    fontSize: size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md',
-                    fontWeight: 'semibold',
-                    bg: 'hsl(38, 58%, 47%)',
-                    color: 'white',
-                    paddingX: size === 'xs' ? 2 : size === 'sm' ? 3 : 12,
-                    paddingY: size === 'xs' || size === 'sm' ? undefined : 6,
-                    textAlign: 'center',
-                    border: '1px',
-                    borderColor: 'gold.500',
-                    shadow: 'lg',
-                    _hover: {
-                        cursor: 'pointer',
-                        bg: 'transparent',
-                        color: 'gold.500',
-                    },
-                    _active: {
-                        bg: 'bg.subtle',
-                        transform: 'scale(0.95)'
-                    },
-                    _focus: {
-                        boxShadow: '0 0 1px 4px hsl(38, 58%, 47%, 0.35)'
-                    }
-                }),
-                'secondary': {
-                    fontWeight: 'normal',
-                    fontSize: 'xs',
-                    bg: 'hsla(38, 58%, 47%, 0.95)',
-                    color: 'white',
-                    paddingX: 12,
-                    borderColor: 'hsla(38, 58%, 47%)',
-                    textAlign: 'center',
-                    _hover: {
-                        cursor: 'pointer',
-                        bg: 'transparent',
-                        color: 'text.primary',
-                        border: '1px',
-                        borderColor: 'hsla(38, 58%, 47%)'
-                    },
-                    _active: {
-                        transform: 'scale(0.95)'
+                // The brand button. Big ones get generous padding; size sm/xs ones (admin rows,
+                // chips) stay compact. A button given its own colorScheme (red for delete, …)
+                // keeps Chakra's look in that colour.
+                'solid': (props) => {
+                    const { size, colorScheme } = props
+                    if (colorScheme && colorScheme !== 'gray') return base.components.Button.variants.solid(props)
+                    return {
+                        fontSize: size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md',
+                        bg: 'accent.solid',
+                        color: 'white',
+                        paddingX: size === 'xs' ? 2 : size === 'sm' ? 3 : 8,
+                        paddingY: size === 'xs' || size === 'sm' ? undefined : 6,
+                        textAlign: 'center',
+                        _hover: {
+                            bg: 'accent.solidHover',
+                            _disabled: { bg: 'accent.solid' }
+                        },
+                        _active: { bg: 'accent.solidHover', transform: 'translateY(1px)' }
                     }
                 },
-                'ghost': {
-                    fontWeight: 'medium',
+                // Quieter companion to solid: an umber outline.
+                'secondary': {
                     fontSize: 'sm',
-                    textTransform: 'uppercase',
-                    transition: 'all .2s',
+                    bg: 'transparent',
+                    color: 'text.primary',
+                    border: '1.5px solid',
+                    borderColor: 'text.primary',
+                    paddingX: 6,
+                    textAlign: 'center',
+                    _hover: { bg: 'bg.muted' },
+                    _active: { transform: 'translateY(1px)' }
+                },
+                'ghost': {
+                    fontWeight: 'bold',
+                    fontSize: 'sm',
                     _hover: {
-                        cursor: 'pointer',
-                        color: 'gold.500',
+                        color: 'accent.text',
                         bg: 'transparent'
                     },
                     _active: {
@@ -138,6 +150,30 @@ export const theme = extendTheme({
                     }
                 }
             }
+        },
+        Tabs: {
+            defaultProps: { colorScheme: 'brand' }
+        },
+        Input: {
+            defaultProps: { focusBorderColor: 'accent.solid' }
+        },
+        Textarea: {
+            defaultProps: { focusBorderColor: 'accent.solid' }
+        },
+        Select: {
+            defaultProps: { focusBorderColor: 'accent.solid' }
+        },
+        Checkbox: {
+            defaultProps: { colorScheme: 'brand' }
+        },
+        Switch: {
+            defaultProps: { colorScheme: 'brand' }
+        },
+        Radio: {
+            defaultProps: { colorScheme: 'brand' }
+        },
+        Heading: {
+            baseStyle: { fontWeight: 700, color: 'text.primary' }
         }
     }
 })

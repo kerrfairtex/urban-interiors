@@ -120,7 +120,7 @@ const PhotoGallery = ({ product, photos }) => {
                                 rounded={'md'}
                                 overflow={'hidden'}
                                 borderWidth={2}
-                                borderColor={i === index ? 'gold.500' : 'gray.100'}>
+                                borderColor={i === index ? 'accent.solid' : 'border.default'}>
                                 <Image src={p.src} alt={''} fill sizes={'72px'} style={{ objectFit: 'cover' }} />
                             </Box>
                             <Text fontSize={'2xs'} textColor={'text.secondary'}>{p.label}</Text>
@@ -149,7 +149,7 @@ const OptionGroup = ({ group, value, onChange }) => (
                             py={2}
                             variant={'ghost'}
                             borderWidth={active ? 2 : 1}
-                            borderColor={active ? 'gold.500' : 'gray.300'}
+                            borderColor={active ? 'accent.solid' : 'border.default'}
                             bgColor={active ? 'orange.50' : 'white'}
                             fontWeight={active ? 'semibold' : 'normal'}
                             textTransform={'none'}
@@ -240,21 +240,21 @@ const InquiryModal = ({ isOpen, onClose, product, selection, price, profile }) =
                     <Stack spacing={3}>
                         <FormControl isRequired>
                             <FormLabel fontSize={'sm'}>Your name</FormLabel>
-                            <Input name={'name'} value={form.name} onChange={set} focusBorderColor={'gold.500'} />
+                            <Input name={'name'} value={form.name} onChange={set} focusBorderColor={'accent.solid'} />
                         </FormControl>
                         <HStack align={'start'}>
                             <FormControl>
                                 <FormLabel fontSize={'sm'}>Phone</FormLabel>
-                                <Input name={'phone'} type={'tel'} value={form.phone} onChange={set} placeholder={'09XX XXX XXXX'} focusBorderColor={'gold.500'} />
+                                <Input name={'phone'} type={'tel'} value={form.phone} onChange={set} placeholder={'09XX XXX XXXX'} focusBorderColor={'accent.solid'} />
                             </FormControl>
                             <FormControl>
                                 <FormLabel fontSize={'sm'}>Email</FormLabel>
-                                <Input name={'email'} type={'email'} value={form.email} onChange={set} focusBorderColor={'gold.500'} />
+                                <Input name={'email'} type={'email'} value={form.email} onChange={set} focusBorderColor={'accent.solid'} />
                             </FormControl>
                         </HStack>
                         <FormControl>
                             <FormLabel fontSize={'sm'}>Message</FormLabel>
-                            <Textarea name={'message'} rows={4} value={form.message} onChange={set} focusBorderColor={'gold.500'} />
+                            <Textarea name={'message'} rows={4} value={form.message} onChange={set} focusBorderColor={'accent.solid'} />
                         </FormControl>
                     </Stack>
                 </ModalBody>
@@ -365,10 +365,10 @@ const ProductDetail =
                     separator={<CaretRight color={'currentColor'} weight={'bold'} size={14} />}
                     fontWeight={'medium'}
                     fontSize={'sm'}>
-                    <BreadcrumbItem textColor={'text.secondary'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} _hover={{ color: 'accent.text' }}>
                         <Link href='/'>Home</Link>
                     </BreadcrumbItem>
-                    <BreadcrumbItem textColor={'text.secondary'} textTransform={'capitalize'} _hover={{ color: 'gold.500' }}>
+                    <BreadcrumbItem textColor={'text.secondary'} textTransform={'capitalize'} _hover={{ color: 'accent.text' }}>
                         <Link href={`/${router.query.products || ''}`}>{categoryTitle(router.query.products || '')}</Link>
                     </BreadcrumbItem>
                     <BreadcrumbItem textColor={'text.primary'} isCurrentPage>
@@ -389,7 +389,7 @@ const ProductDetail =
 
                         {/* Media: labelled photos and the interactive 3D model */}
                         <Box w={{ base: 'full', lg: '55%' }} position={{ lg: 'sticky' }} top={{ lg: 4 }}>
-                            <Tabs variant={'soft-rounded'} colorScheme={'orange'} size={'sm'} isLazy>
+                            <Tabs variant={'soft-rounded'} colorScheme={'brand'} size={'sm'} isLazy>
                                 <TabList mb={3} gap={2}>
                                     <Tab>Photos ({photos.length})</Tab>
                                     {model3d && <Tab>3D model · 360°</Tab>}
@@ -417,7 +417,7 @@ const ProductDetail =
                         {/* Info, options, price and actions */}
                         <VStack w={{ base: 'full', lg: '45%' }} alignItems={'start'} spacing={5}>
                             <Box>
-                                <Badge colorScheme={'orange'} variant={'subtle'} mb={2} textTransform={'none'}>
+                                <Badge colorScheme={'brand'} variant={'subtle'} mb={2} textTransform={'none'}>
                                     {categoryTitle(product.category)}
                                 </Badge>
                                 <Text as={'h1'} fontWeight={'bold'} fontSize={{ base: '2xl', lg: '3xl' }} textColor={'text.primary'} lineHeight={'short'}>
