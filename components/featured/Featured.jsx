@@ -220,25 +220,12 @@ const Featured = ({ getProductsBySubCategory }) => {
     const productState = useSelector((state) => state.products)
 
     const fetchSubCategory = (index) => {
-        switch (index) {
-            case 0:
-                getProductsBySubCategory(subCategory[index].toLowerCase())
-                break
-            case 1:
-                getProductsBySubCategory(subCategory[index].toLowerCase())
-                break
-            case 2:
-                getProductsBySubCategory(subCategory[index].toLowerCase())
-                break
-            case 3:
-                getProductsBySubCategory(subCategory[index].toLowerCase())
-                break
-        }
+        getProductsBySubCategory(subCategory[index].toLowerCase())
     }
 
     useEffect(() => {
-        fetchSubCategory(0)
-    }, [])
+        getProductsBySubCategory('trending')
+    }, [getProductsBySubCategory])
 
     return (
         <Flex
