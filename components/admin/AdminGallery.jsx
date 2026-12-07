@@ -5,7 +5,7 @@ import {
     AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
     Badge, Box, Button, Checkbox, Flex, HStack, IconButton, Image, Input, Select, SimpleGrid, Spinner, Stack, Switch, Text, Tooltip, VStack
 } from '@chakra-ui/react'
-import { ArrowLeft, ArrowRight, Plus, PushPin, Trash } from 'phosphor-react'
+import { ArrowLeft, ArrowRight, CloudArrowUp, Plus, PushPin, Trash } from 'phosphor-react'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -13,6 +13,9 @@ import { useAdminCategories } from './useAdminCategories'
 import { api } from '../../utils/api'
 import { WORKSHOP_LABEL } from '../../utils/gallery'
 import { uploadImage } from '../../utils/uploadImage'
+
+// Photos uploaded before 2026-12-07 sit on Vercel Blob, mostly as full-size camera files.
+const isOldBlobPhoto = (url) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(url || '')
 
 const AdminGallery = () => {
     const CATEGORIES = useAdminCategories()
@@ -24,6 +27,7 @@ const AdminGallery = () => {
     const [uploading, setUploading] = useState('')
     const [captions, setCaptions] = useState({})
     const [removing, setRemoving] = useState(null)
+    const [moving, setMoving] = useState('')
     const fileInput = useRef()
     const cancelRef = useRef()
 
@@ -68,6 +72,33 @@ const AdminGallery = () => {
             await run('new', 'POST', { photos: uploaded, category: uploadCategory || null, inHero: uploadInHero },
                 `${uploaded.length} photo${uploaded.length === 1 ? '' : 's'} added. Add a caption to each.`)
         }
+    }
+
+    // Moves old Blob photos to Supabase Storage, one at a time, in this browser: download,
+    // shrink (uploadImage does that), upload, then point the gallery entry at the new copy.
+    // The Blob originals are left in place as a backup.
+    const moveOldPhotos = async () => {
+        const old = photos.filter(p => isOldBlobPhoto(p.url))
+        let moved = 0
+        const failed = []
+        for (const [i, p] of old.entries()) {
+            setMoving(`Moving ${i + 1} of ${old.length}…`)
+            try {
+                const res = await fetch(p.url)
+                if (!res.ok) throw new Error(`download failed (${res.status})`)
+                const blob = await res.blob()
+                const name = decodeURIComponent(p.url.split('/').pop().split('?')[0]) || 'photo.jpg'
+                const url = await uploadImage(new File([blob], name, { type: blob.type || 'image/jpeg' }), 'gallery')
+                const { photos: next } = await api('/api/admin/gallery', { method: 'PATCH', body: { id: p.id, url } })
+                setPhotos(next)
+                moved++
+            } catch (e) {
+                failed.push(e.message)
+            }
+        }
+        setMoving('')
+        if (moved) toast.info(`${moved} photo${moved === 1 ? '' : 's'} moved to Supabase and made smaller.`)
+        if (failed.length) toast.error(`${failed.length} photo${failed.length === 1 ? '' : 's'} couldn’t be moved (${failed[0]}). Try again.`)
     }
 
     const saveCaption = (p) => {
@@ -115,6 +146,28 @@ const AdminGallery = () => {
                     The 8 newest also show on the home page under “Recent work”.
                 </Text>
             </Box>
+
+            {(() => {
+                const n = photos.filter(p => isOldBlobPhoto(p.url)).length
+                if (!n && !moving) return null
+                return (
+                    <Box borderWidth={1} borderColor={'border.strong'} rounded={'md'} padding={4} bg={'bg.subtle'}>
+                        <Text fontSize={'sm'} fontWeight={'semibold'}>
+                            {n} older photo{n === 1 ? ' is' : 's are'} stored on Vercel at full camera size
+                        </Text>
+                        <Text fontSize={'xs'} color={'text.secondary'} marginTop={1} marginBottom={3}>
+                            Large photos load slowly on phones, so some may look missing on the gallery.
+                            Moving them saves a smaller copy in Supabase. Captions, categories and order stay the same.
+                            Keep this page open until it finishes.
+                        </Text>
+                        <Button size={'sm'} leftIcon={<CloudArrowUp size={16} />} textTransform={'none'}
+                            isLoading={!!moving} loadingText={moving} isDisabled={!!busy || !!uploading}
+                            onClick={moveOldPhotos}>
+                            Move {n} photo{n === 1 ? '' : 's'} to Supabase
+                        </Button>
+                    </Box>
+                )
+            })()}
 
             <Text fontSize={'sm'} color={'text.secondary'}>
                 {photos.length} photo{photos.length === 1 ? '' : 's'} on <a href={'/gallery'} target={'_blank'} rel={'noreferrer'}><u>/gallery</u></a>,

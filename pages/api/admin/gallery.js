@@ -68,7 +68,13 @@ export default withUser(async (req, res) => {
             category = cat.value
         }
         const inHero = typeof b.inHero === 'boolean' ? b.inHero : p.in_hero
-        await sql`UPDATE gallery_photos SET caption = ${caption}, category = ${category}, in_hero = ${inHero} WHERE id = ${b.id}`
+        // Swap the photo file, e.g. an old full-size Blob photo for its smaller Supabase copy.
+        let url = p.url
+        if (b.url !== undefined) {
+            if (!isStoredImage(String(b.url))) return res.status(400).json({ error: 'Upload the photo first' })
+            url = String(b.url)
+        }
+        await sql`UPDATE gallery_photos SET url = ${url}, caption = ${caption}, category = ${category}, in_hero = ${inHero} WHERE id = ${b.id}`
         await refreshHome(res)
         return res.status(200).json({ photos: await list(sql) })
     }
