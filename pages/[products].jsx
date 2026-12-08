@@ -41,7 +41,7 @@ import 'react-toastify/dist/ReactToastify.min.css'
 
 import noProduct from '../public/no_product.png'
 import ProductItem from '../components/product/ProductItem'
-import { getProducts, getProductsByColor, getProductsByPrice, hasList } from '../store/productsReducer'
+import { countLabel, getProducts, getProductsByColor, getProductsByPrice, hasList } from '../store/productsReducer'
 import Image from 'next/image'
 import { titleFor, useCategories } from '../utils/categories'
 import Meta from '../components/meta/Meta';
@@ -246,7 +246,7 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const containerRef = useRef(null)
 
     const products = useSelector((state) => state.products)
-    const { isLoading, isFetching, isLoaded, error, data, lastVisible, endOfData, filter } = products
+    const { isLoading, isFetching, isLoaded, error, data, lastVisible, endOfData, filter, total } = products
     const listReady = hasList(products, path)
 
     // Coming back to this category (e.g. with Back) keeps the list already loaded, so the page
@@ -303,6 +303,11 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
                 </Breadcrumb>
 
             </Flex>
+
+            {listReady && Object.values(data).length > 0 &&
+                <Text alignSelf={'start'} fontSize={'sm'} color={'text.secondary'} marginTop={3}>
+                    {countLabel(Object.values(data).length, total)}
+                </Text>}
 
             {
                 isLoaded && Object.values(data).length === 0 &&

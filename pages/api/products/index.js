@@ -4,6 +4,7 @@ import { withErrors } from '../../../lib/auth'
 const PAGE_SIZE = 20
 
 // GET /api/products?category=&subcategory=&color=&minPrice=&maxPrice=&offset=
+// Newest first (cheapest first when filtering by price); `total` counts all matches.
 // GET /api/products?ids=a,b,c
 export default withErrors(async (req, res) => {
     if (req.method !== 'GET') return res.status(405).end()
@@ -26,7 +27,7 @@ export default withErrors(async (req, res) => {
     const byPrice = minPrice !== null || maxPrice !== null
 
     const rows = await sql`
-        SELECT * FROM products
+        SELECT *, COUNT(*) OVER () AS total_count FROM products
         WHERE NOT hidden
           AND (${category}::text IS NULL OR category = ${category})
           AND (${subcategory}::text IS NULL OR ${subcategory} = ANY(subcategory))
@@ -35,12 +36,15 @@ export default withErrors(async (req, res) => {
           AND (${maxPrice}::numeric IS NULL OR product_price <= ${maxPrice})
         ORDER BY
           CASE WHEN ${byPrice}::boolean THEN product_price END ASC,
-          created_at ASC, id ASC
+          created_at DESC, id DESC
         LIMIT ${PAGE_SIZE + 1} OFFSET ${offset}`
 
     const products = rows.slice(0, PAGE_SIZE).map(toProduct)
+    // Every matching product, not just this page (0 when past the end, since no row is returned).
+    const total = rows.length ? Number(rows[0].total_count) : offset
     return res.status(200).json({
         products,
+        total,
         nextOffset: offset + products.length,
         endOfData: rows.length <= PAGE_SIZE
     })

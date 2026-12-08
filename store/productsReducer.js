@@ -13,6 +13,7 @@ const dataState = {
     error: null,
     data: {},
     lastVisible: null,
+    total: null,
     endOfData: false,
     filter: {}
 }
@@ -40,15 +41,17 @@ export default productSlice.reducer
 
 const loadProducts = (action, params, prevData = {}) => {
     const { category, offset, ...filter } = params
-    return async (dispatch) => {
+    return async (dispatch, getState) => {
+        // "Load more" keeps showing the known total while the next page loads.
+        const keepTotal = Object.keys(prevData).length ? getState().products.total : null
         dispatch(action({
-            ...dataState, category, data: prevData, isFetching: true
+            ...dataState, category, data: prevData, total: keepTotal, isFetching: true
         }))
         const query = new URLSearchParams(
             Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== '')
         )
         try {
-            const { products, nextOffset, endOfData } = await api(`/api/products?${query}`)
+            const { products, nextOffset, endOfData, total } = await api(`/api/products?${query}`)
             const result = {}
             products.forEach(product => { result[product.pid] = product })
             dispatch(action({
@@ -59,6 +62,7 @@ const loadProducts = (action, params, prevData = {}) => {
                 isLoaded: true,
                 data: { ...prevData, ...result },
                 lastVisible: nextOffset,
+                total: total ?? null,
                 endOfData,
                 filter
             }))
@@ -73,6 +77,13 @@ const loadProducts = (action, params, prevData = {}) => {
             }))
         }
     }
+}
+
+// "Showing 20 of 486 pieces", or "486 pieces" once all are shown.
+export const countLabel = (shown, total) => {
+    const all = total ?? shown
+    const noun = all === 1 ? 'piece' : 'pieces'
+    return shown < all ? `Showing ${shown} of ${all} ${noun}` : `${all} ${noun}`
 }
 
 // True when the store already holds the first page (or more) of this list.

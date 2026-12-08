@@ -4,7 +4,7 @@ import { Box, Button, Flex, Grid, Select, Skeleton, Text, VStack } from '@chakra
 
 import Meta from '../components/meta/Meta'
 import ProductItem from '../components/product/ProductItem'
-import { getProducts, hasList } from '../store/productsReducer'
+import { countLabel, getProducts, hasList } from '../store/productsReducer'
 import { useCategories } from '../utils/categories'
 import { priceLabel } from '../utils/productOptions'
 
@@ -12,7 +12,7 @@ const ProductsPage = ({ getProducts }) => {
     const CATEGORIES = useCategories()
     const [category, setCategory] = useState('')
     const list = useSelector((state) => state.products)
-    const { isFetching, isLoaded, error, data, lastVisible, endOfData } = list
+    const { isFetching, isLoaded, error, data, lastVisible, endOfData, total } = list
     const products = Object.values(data || {})
     const listReady = hasList(list, category)
 
@@ -57,7 +57,7 @@ const ProductsPage = ({ getProducts }) => {
 
             <Flex justify="space-between" align="center" mt={10} mb={4}>
                 <Text color="text.secondary" fontSize="sm">
-                    {isLoaded && !isFetching ? `${products.length} ${products.length === 1 ? 'piece' : 'pieces'}` : 'Explore the collection'}
+                    {isLoaded || total != null ? countLabel(products.length, total) : 'Explore the collection'}
                 </Text>
             </Flex>
 
