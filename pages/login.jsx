@@ -11,6 +11,7 @@ import { motion } from 'framer-motion'
 import armchair from '../public/armchair.png'
 import { LoginValidation } from '../utils/validate'
 import Meta from '../components/meta/Meta'
+import { authHref, authReason, safeNext } from '../utils/authReturn'
 
 const imagePaneVariant = {
     fromTop: {
@@ -43,6 +44,9 @@ const Login = () => {
     const [errors, setErrors] = useState({})
     const router = useRouter()
     const dispatch = useDispatch()
+    // Where to go after signing in, and why the visitor was sent here (see utils/authReturn).
+    const next = safeNext(router.query.next)
+    const reason = authReason(router.query.reason)
 
     const handleShowClick = () => setShow(prev => !prev)
     const handleFormChange = (e) => {
@@ -57,7 +61,7 @@ const Login = () => {
 
         dispatch(login(email, password)).then(() => {
             setLoading(false)
-            router.push('/')
+            router.replace(next || '/')
         }).catch(err => {
             setLoading(false)
             setAuthErr(err.message)
@@ -67,7 +71,7 @@ const Login = () => {
     return (
         <Flex
             w={'full'}
-            h={'100vh'}
+            minH={{ base: 'auto', lg: '100vh' }}
             overflow={'hidden'}>
 
             <Flex
@@ -109,7 +113,7 @@ const Login = () => {
 
             <Flex
                 w={{base: '100%', lg: '40%'}}
-                h={'100vh'}
+                minH={{ base: 'auto', lg: '100vh' }}
                 justifyContent={'center'}
                 alignItems={'center'}>
 
@@ -127,12 +131,18 @@ const Login = () => {
                     animate={'toLeft'}>
 
                     <Text
+                        as={'h1'}
                         fontSize={{base: '3xl', lg: '4xl'}}
                         fontWeight={'extrabold'}
                         textAlign={'center'}
                         textColor={'text.primary'}>
                         Sign in
                     </Text>
+
+                    {reason &&
+                        <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'} marginTop={1}>
+                            Sign in {reason}.
+                        </Text>}
 
                     <VStack
                         width={'full'}
@@ -209,8 +219,9 @@ const Login = () => {
                             as={'button'}
                             type={'button'}
                             alignSelf={'flex-end'}
-                            marginTop={2}
-                            fontSize={'xs'}
+                            minH={'44px'}
+                            paddingX={1}
+                            fontSize={'sm'}
                             fontWeight={'medium'}
                             color={'accent.text'}
                             onClick={() => router.push(`/forgot-password${userData.email.trim() ? `?email=${encodeURIComponent(userData.email.trim())}` : ''}`)}>
@@ -243,17 +254,21 @@ const Login = () => {
 
                     <Text
                         fontWeight={'normal'}
-                        fontSize={'xs'}
-                        marginY={2}
+                        fontSize={'sm'}
+                        marginY={1}
                         textColor={'text.primary'}>
                         {"Don't have an account? "}
                         <Text
                             as={'button'}
+                            type={'button'}
+                            display={'inline-flex'}
+                            alignItems={'center'}
+                            minH={'44px'}
+                            paddingX={1}
                             color={'accent.text'}
-                            fontWeight={'medium'}
-                            variant={'ghost'}
-                            textTransform={'none'}
-                            onClick={() => { router.replace('/signup') }}>
+                            fontWeight={'bold'}
+                            textDecoration={'underline'}
+                            onClick={() => { router.replace(authHref('signup', { next, reason: router.query.reason })) }}>
                             Create Account
                         </Text>
                     </Text>

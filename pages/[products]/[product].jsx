@@ -20,6 +20,7 @@ import { getProduct } from '../../store/productReducer'
 import ShareProduct from '../../components/product/ShareProduct'
 import Meta from '../../components/meta/Meta'
 import { api } from '../../utils/api'
+import { authHref } from '../../utils/authReturn'
 import { contactLinks, useContent } from '../../utils/content'
 import { titleFor, useCategories } from '../../utils/categories'
 import { encodeMessengerRef } from '../../utils/messengerRef'
@@ -416,7 +417,7 @@ const ProductDetail =
 
         const handleAdd = async () => {
             if (hasNotAuth) {
-                router.push('/signup')
+                router.push(authHref('signup', { next: router.asPath, reason: 'cart' }))
                 return
             }
             setAdding(true)
@@ -605,7 +606,7 @@ const ProductDetail =
                                         leftIcon={wishlist?.includes(pid)
                                             ? <Box as={'span'} color={'danger.text'} display={'inline-flex'}><Heart size={18} weight={'fill'} /></Box>
                                             : <Heart size={18} weight={'bold'} />}
-                                        onClick={() => (hasNotAuth ? router.push('/signup') : addToWishlist(pid, wishlist))}>
+                                        onClick={() => (hasNotAuth ? router.push(authHref('signup', { next: router.asPath, reason: 'wishlist' })) : addToWishlist(pid, wishlist))}>
                                         {wishlist?.includes(pid) ? 'Saved' : 'Save'}
                                     </Button>
                                     <ShareProduct title={product.productName} image={product.images?.[0]} price={peso(price)} />

@@ -13,6 +13,7 @@ import { useRouter } from 'next/router'
 
 import emptyCart from '../public/empty_cart.png'
 import Meta from '../components/meta/Meta'
+import { authHref } from '../utils/authReturn'
 
 const CartItem = ({ item, cart, onDelete }) => {
 
@@ -207,6 +208,8 @@ const Cart = () => {
     const router = useRouter()
     const cart = useSelector((state) => state.session.profile.cart)
     const sessionLoaded = useSelector((state) => state.session.profile.isLoaded)
+    // Only signed-in customers have a cart, so visitors are asked to sign in instead.
+    const signedOut = useSelector((state) => state.session.profile.isEmpty)
     const delivery = useDelivery()
     const fee = deliveryFee(cart?.totalPrice || 0, delivery)
     const [product, setProduct] = useState([])
@@ -249,24 +252,43 @@ const Cart = () => {
                             />
                         </Circle>
                         <Text
+                            as={'h1'}
                             fontWeight={'medium'}
                             fontSize={'md'}
                             textColor={'text.primary'}>
-                            Your shopping cart is empty!
+                            {signedOut ? 'Log in to see your cart' : 'Your shopping cart is empty!'}
                         </Text>
                         <Text
                             fontWeight={'normal'}
                             fontSize={'sm'}
                             textColor={'text.primary'}
-                            textAlign={'center'}>
-                            Discover our best offers by exploring our categories
+                            textAlign={'center'}
+                            paddingX={4}>
+                            {signedOut
+                                ? 'Sign in or create an account to add pieces to your cart and order.'
+                                : 'Discover our best offers by exploring our categories'}
                         </Text>
-                        <Button
-                            variant={'solid'}
-                            marginTop={10}
-                            onClick={() => router.replace('/')}>
-                            Continue shopping
-                        </Button>
+                        {signedOut ?
+                            <VStack spacing={2} marginTop={8} width={'full'} maxW={'280px'}>
+                                <Button variant={'solid'} width={'full'}
+                                    onClick={() => router.push(authHref('login', { next: '/cart', reason: 'cart' }))}>
+                                    Sign in
+                                </Button>
+                                <Button variant={'secondary'} width={'full'}
+                                    onClick={() => router.push(authHref('signup', { next: '/cart', reason: 'cart' }))}>
+                                    Create account
+                                </Button>
+                                <Button variant={'quiet'} width={'full'} onClick={() => router.push('/')}>
+                                    Continue shopping
+                                </Button>
+                            </VStack>
+                            :
+                            <Button
+                                variant={'solid'}
+                                marginTop={10}
+                                onClick={() => router.replace('/')}>
+                                Continue shopping
+                            </Button>}
                     </VStack>
                     :
                     <Flex

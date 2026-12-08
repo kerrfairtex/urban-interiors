@@ -5,6 +5,7 @@ import { useRouter } from 'next/router'
 import { Heart, Trash } from 'phosphor-react'
 import { connect, useSelector } from 'react-redux'
 import ShareProduct from './ShareProduct'
+import { authHref } from '../../utils/authReturn'
 import { addToWishlist, deleteFromWishlist } from '../../store/wishlistReducer'
 
 const ProductItem = ({ productId, productTitle, productImg, productPrice, productCategory, addToWishlist, deleteFromWishlist }) => {
@@ -90,7 +91,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
                             onClick={(e) => {
                                 e.stopPropagation()
                                 if (hasNotAuth)
-                                    router.push('/signup')
+                                    router.push(authHref('signup', { next: router.asPath, reason: 'wishlist' }))
                                 else addToWishlist(productId, wishlist)
                             }}
                             _hover={{

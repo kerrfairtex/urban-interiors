@@ -5,13 +5,16 @@ import Meta from './meta/Meta'
 import Navbar from './nav/Navbar'
 import FreeDeliveryNotice from './FreeDeliveryNotice'
 import AnnouncementBar from './AnnouncementBar'
+import AuthTopBar from './auth/AuthTopBar'
 
 const Layout = ({ children }) => {
     const router = useRouter()
+    const authPage = router.route === '/login' || router.route === '/signup'
     return (
         <>
             <AnnouncementBar />
-            {(router.route !== '/login' && router.route !== '/signup') &&
+            {authPage && <AuthTopBar />}
+            {!authPage &&
                 <Box
                     as={'header'}
                     position={'sticky'}
@@ -30,7 +33,7 @@ const Layout = ({ children }) => {
                 {children}
             </Box>
 
-            {(router.route !== '/login' && router.route !== '/signup') &&
+            {!authPage &&
                 <Box
                     as={'footer'}>
                     <Footer />

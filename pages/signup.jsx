@@ -12,6 +12,7 @@ import { motion } from 'framer-motion'
 import sofa from '../public/sofa.png'
 import { SignupValidation } from '../utils/validate'
 import Meta from '../components/meta/Meta'
+import { authHref, authReason, safeNext } from '../utils/authReturn'
 
 const imagePaneVariant = {
     fromTop: {
@@ -45,6 +46,9 @@ const Login = () => {
     const [errors, setErrors] = useState({})
     const router = useRouter()
     const dispatch = useDispatch()
+    // Where to go after signing in, and why the visitor was sent here (see utils/authReturn).
+    const next = safeNext(router.query.next)
+    const reason = authReason(router.query.reason)
 
     const handleFormChange = (e) => {
         const { name, value } = e.target
@@ -60,7 +64,7 @@ const Login = () => {
         dispatch(signup(fullname, email, password))
             .then(() => {
                 setLoading(false)
-                router.push('/')
+                router.replace(next || '/')
             })
             .catch((err) => {
                 setLoading(false)
@@ -71,7 +75,7 @@ const Login = () => {
     return (
         <Flex
             w={'full'}
-            h={'100vh'}
+            minH={{ base: 'auto', lg: '100vh' }}
             overflow={'hidden'}>
 
             <Flex
@@ -111,7 +115,7 @@ const Login = () => {
 
             <Flex
                 w={{base: '100%', lg: '40%'}}
-                h={'100vh'}
+                minH={{ base: 'auto', lg: '100vh' }}
                 justifyContent={'center'}
                 alignItems={'center'}>
 
@@ -130,12 +134,18 @@ const Login = () => {
                     <Meta title={'Signup | Ka Elton Furniture'} />
 
                     <Text
+                        as={'h1'}
                         fontSize={{base: '3xl', lg: '4xl'}}
                         fontWeight={'extrabold'}
                         textAlign={'center'}
                         textColor={'text.primary'}>
                         Create Account
                     </Text>
+
+                    {reason &&
+                        <Text fontSize={'sm'} color={'text.secondary'} textAlign={'center'} marginTop={1}>
+                            Create an account {reason}.
+                        </Text>}
 
                     <Text
                         textColor={'danger.text'}
@@ -285,17 +295,21 @@ const Login = () => {
 
                     <Text
                         fontWeight={'normal'}
-                        fontSize={'xs'}
-                        marginY={2}
+                        fontSize={'sm'}
+                        marginY={1}
                         textColor={'text.primary'}>
                         {"Already have an account? "}
                         <Text
                             as={'button'}
+                            type={'button'}
+                            display={'inline-flex'}
+                            alignItems={'center'}
+                            minH={'44px'}
+                            paddingX={1}
                             color={'accent.text'}
-                            fontWeight={'medium'}
-                            variant={'ghost'}
-                            textTransform={'none'}
-                            onClick={() => router.replace('/login')}>
+                            fontWeight={'bold'}
+                            textDecoration={'underline'}
+                            onClick={() => router.replace(authHref('login', { next, reason: router.query.reason }))}>
                             Login
                         </Text>
                     </Text>

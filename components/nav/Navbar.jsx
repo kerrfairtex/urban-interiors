@@ -10,6 +10,7 @@ import { signOut } from '../../store/logoutReducer'
 import { searchProducts } from '../../store/searchReducer'
 import ThemeToggle from './ThemeToggle'
 import { useCategories } from '../../utils/categories'
+import { authHref } from '../../utils/authReturn'
 
 const Navbar = ({ search }) => {
     const CATEGORIES = useCategories()
@@ -72,8 +73,8 @@ const Navbar = ({ search }) => {
                     <Input
                         ref={inputRef}
                         placeholder={'Search entire store here'}
-                        fontSize={'sm'}
-                        _placeholder={{ fontSize: 'sm' }}
+                        fontSize={{ base: 'md', md: 'sm' }}
+                        _placeholder={{ fontSize: { base: 'md', md: 'sm' } }}
                         focusBorderColor={'accent.solid'}
                         variant={'filled'}
                         value={searchTerm}
@@ -174,14 +175,14 @@ const Navbar = ({ search }) => {
                                 <Button
                                     variant={'ghost'}
                                     paddingX={2}
-                                    onClick={() => router.push('/login')}>
+                                    onClick={() => router.push(authHref('login', { next: router.asPath }))}>
                                     Log in
                                 </Button>
                                 <Button
                                     variant={'secondary'}
                                     size={'sm'}
                                     height={10}
-                                    onClick={() => router.push('/signup')}>
+                                    onClick={() => router.push(authHref('signup', { next: router.asPath }))}>
                                     Sign up
                                 </Button>
                             </HStack>
@@ -301,7 +302,7 @@ const Navbar = ({ search }) => {
                                         <Button
                                             w={'100%'}
                                             mt={8}
-                                            onClick={() => router.push('/signup')}>
+                                            onClick={() => router.push(authHref('signup', { next: router.asPath }))}>
                                             Sign up
                                         </Button>
                                         <Button
@@ -309,7 +310,7 @@ const Navbar = ({ search }) => {
                                             w={'100%'}
                                             py={6}
                                             fontSize={'md'}
-                                            onClick={() => router.push('/login')}>
+                                            onClick={() => router.push(authHref('login', { next: router.asPath }))}>
                                             Log in
                                         </Button>
                                     </VStack>
@@ -496,8 +497,8 @@ const Navbar = ({ search }) => {
                 <Input
                     ref={inputRef}
                     placeholder={'Search entire store here'}
-                    fontSize={'sm'}
-                    _placeholder={{ fontSize: 'sm' }}
+                    fontSize={{ base: 'md', md: 'sm' }}
+                    _placeholder={{ fontSize: { base: 'md', md: 'sm' } }}
                     focusBorderColor={'accent.solid'}
                     variant={'filled'}
                     value={searchTerm}
