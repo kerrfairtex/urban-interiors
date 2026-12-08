@@ -226,6 +226,33 @@ const OptionGroup = ({ group, value, onChange }) => (
     </Box>
 )
 
+// Options with only one choice (e.g. "As shown" on photo-album pieces) are listed as plain
+// text: a button that can't be changed only makes the page longer.
+const FixedOptions = ({ groups }) => groups.length > 0 && (
+    <VStack as={'dl'} w={'full'} alignItems={'start'} spacing={1.5}>
+        {groups.map(group => {
+            const choice = group.choices[0]
+            return (
+                <Box key={group.key} fontSize={'sm'}>
+                    <HStack spacing={2} alignItems={'center'}>
+                        <Text as={'dt'} fontWeight={'bold'} color={'text.primary'}>{group.label}:</Text>
+                        <HStack as={'dd'} spacing={1.5} color={'text.body'}>
+                            {choice.swatch &&
+                                <Box boxSize={'14px'} rounded={'full'} bgColor={choice.swatch} borderWidth={1} borderColor={'blackAlpha.400'} _dark={{ borderColor: 'whiteAlpha.500' }} />}
+                            <Text as={'span'}>{choice.name}</Text>
+                            {Number(choice.price) !== 0 &&
+                                <Text as={'span'} fontSize={'xs'} color={'text.secondary'}>
+                                    {choice.price > 0 ? `+${peso(choice.price)}` : `−${peso(-choice.price)}`}
+                                </Text>}
+                        </HStack>
+                    </HStack>
+                    {choice.note && <Text fontSize={'xs'} color={'text.secondary'} mt={0.5}>{choice.note}</Text>}
+                </Box>
+            )
+        })}
+    </VStack>
+)
+
 const chosenNote = (group, value) => group.choices.find(c => c.name === value)?.note
 
 const SpecRow = ({ label, children }) => (
@@ -491,9 +518,10 @@ const ProductDetail =
                             {product.desc &&
                                 <Text color={'text.body'} lineHeight={1.7} maxWidth={'60ch'} whiteSpace={'pre-line'}>{product.desc}</Text>}
 
-                            {groups.map(group => (
+                            {groups.filter(g => g.choices.length > 1).map(group => (
                                 <OptionGroup key={group.key} group={group} value={sel[group.key]} onChange={onPick} />
                             ))}
+                            <FixedOptions groups={groups.filter(g => g.choices.length === 1)} />
 
                             <Box w={'full'} bg={'bg.pine'} rounded={'sm'} paddingX={{ base: 4, md: 5 }} paddingTop={4} paddingBottom={2}>
                                 <Text as={'h2'} fontSize={'xl'} color={'text.primary'} mb={1}>Size and wood</Text>
