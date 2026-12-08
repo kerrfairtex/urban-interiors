@@ -22,7 +22,7 @@ const ProductItem = ({ productId, productTitle, productImg, productPrice, produc
             cursor={'pointer'}
             onClick={(e) => {
                 localStorage.setItem('PRODUCT_REF', productId)
-                router.push(`${catPath}/${productId}`)
+                router.push(`/${catPath}/${productId}`)
             }}>
 
             <ShareProduct

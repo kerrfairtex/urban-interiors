@@ -4,18 +4,22 @@ import { Box, Button, Flex, Grid, Select, Skeleton, Text, VStack } from '@chakra
 
 import Meta from '../components/meta/Meta'
 import ProductItem from '../components/product/ProductItem'
-import { getProducts } from '../store/productsReducer'
+import { getProducts, hasList } from '../store/productsReducer'
 import { useCategories } from '../utils/categories'
 import { priceLabel } from '../utils/productOptions'
 
 const ProductsPage = ({ getProducts }) => {
     const CATEGORIES = useCategories()
     const [category, setCategory] = useState('')
-    const { isFetching, isLoaded, error, data, lastVisible, endOfData } = useSelector((state) => state.products)
+    const list = useSelector((state) => state.products)
+    const { isFetching, isLoaded, error, data, lastVisible, endOfData } = list
     const products = Object.values(data || {})
+    const listReady = hasList(list, category)
 
+    // Coming back (e.g. with Back) keeps the list already loaded, so the page returns to the same spot.
     useEffect(() => {
-        getProducts(category, {}, null)
+        if (!listReady) getProducts(category, {}, null)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [category, getProducts])
 
     return (

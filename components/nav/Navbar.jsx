@@ -128,7 +128,7 @@ const Navbar = ({ search }) => {
                                                 setSearchTerm('')
                                                 setShowHint(false)
                                                 localStorage.setItem('PRODUCT_REF', p.pid)
-                                                router.push(`${p.category}/${p.pid}`)
+                                                router.push(`/${p.category}/${p.pid}`)
                                             }}>
                                             <Flex
                                                 px={3}
@@ -552,7 +552,7 @@ const Navbar = ({ search }) => {
                                             setSearchTerm('')
                                             setShowHint(false)
                                             localStorage.setItem('PRODUCT_REF', p.pid)
-                                            router.push(`${p.category}/${p.pid}`)
+                                            router.push(`/${p.category}/${p.pid}`)
                                         }}>
                                         <Flex
                                             px={3}

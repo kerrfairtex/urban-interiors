@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // With Back/Forward, return to where the visitor was on the page instead of the top.
+  experimental: { scrollRestoration: true },
   images: {
     // Serve the original files instead of Vercel's image optimizer. The Hobby plan's
     // optimizer quota ran out on 2026-12-07 and it then answers 402 for any photo it

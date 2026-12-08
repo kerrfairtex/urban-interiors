@@ -2,8 +2,11 @@ import { createSlice } from "@reduxjs/toolkit";
 import { api } from "../utils/api";
 
 // `lastVisible` is the offset of the next page to load; `filter` is the active colour/price
-// filter, so "Load more" keeps loading matching products only.
+// filter, so "Load more" keeps loading matching products only. `category` is the list the
+// data belongs to, so a page coming back into view (e.g. the phone's Back button) can show the
+// list it already has, with every "Load more" page, instead of loading it again from the top.
 const dataState = {
+    category: null,
     isLoading: true,
     isFetching: false,
     isLoaded: false,
@@ -39,7 +42,7 @@ const loadProducts = (action, params, prevData = {}) => {
     const { category, offset, ...filter } = params
     return async (dispatch) => {
         dispatch(action({
-            ...dataState, data: prevData, isFetching: true
+            ...dataState, category, data: prevData, isFetching: true
         }))
         const query = new URLSearchParams(
             Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== '')
@@ -50,6 +53,7 @@ const loadProducts = (action, params, prevData = {}) => {
             products.forEach(product => { result[product.pid] = product })
             dispatch(action({
                 ...dataState,
+                category,
                 isLoading: false,
                 isFetching: false,
                 isLoaded: true,
@@ -61,6 +65,7 @@ const loadProducts = (action, params, prevData = {}) => {
         } catch (e) {
             dispatch(action({
                 ...dataState,
+                category,
                 isLoading: false,
                 isFetching: false,
                 error: e.message,
@@ -69,6 +74,9 @@ const loadProducts = (action, params, prevData = {}) => {
         }
     }
 }
+
+// True when the store already holds the first page (or more) of this list.
+export const hasList = (state, category) => state.isLoaded && !state.error && state.category === (category || '')
 
 export const getProducts = (path, prevData, lastVisible, filter = {}) =>
     loadProducts(fetchProducts, { category: path, ...filter, offset: lastVisible || 0 }, prevData || {})
