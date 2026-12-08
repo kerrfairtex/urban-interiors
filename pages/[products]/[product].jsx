@@ -210,7 +210,8 @@ const OptionGroup = ({ group, value, onChange }) => (
                             leftIcon={choice.swatch ? (
                                 <Box boxSize={'18px'} rounded={'full'} bgColor={choice.swatch} borderWidth={1} borderColor={'blackAlpha.400'} _dark={{ borderColor: 'whiteAlpha.500' }} />
                             ) : undefined}>
-                            <Text as={'span'} textTransform={'capitalize'}>{choice.name}</Text>
+                            {/* First letter only: names like "Double 140 x 190 cm" keep their own spelling ("cm", "x"). */}
+                            <Text as={'span'} display={'inline-block'} sx={{ '&::first-letter': { textTransform: 'uppercase' } }}>{choice.name}</Text>
                             {Number(choice.price) !== 0 &&
                                 <Text as={'span'} ml={1} fontSize={'xs'} textColor={'text.secondary'}>
                                     {choice.price > 0 ? `+${peso(choice.price)}` : `−${peso(-choice.price)}`}
