@@ -396,6 +396,7 @@ const ProductDetail =
         const size = product && chosen(product, sel, 'size')
         const stain = product && chosen(product, sel, 'stain')
         const finish = product && chosen(product, sel, 'finish')
+        const woodType = product && chosen(product, sel, 'woodType')
         const color = product && chosen(product, sel, 'color')
         const model3d = details.model ? {
             model: details.model,
@@ -531,7 +532,7 @@ const ProductDetail =
                                         <SpecRow label={'Depth'}>{dims.depth} cm ({(dims.depth / 2.54).toFixed(0)} in)</SpecRow>
                                         <SpecRow label={'Height'}>{dims.height} cm ({(dims.height / 2.54).toFixed(0)} in)</SpecRow>
                                         <SpecRow label={'Weight'}>{dims.weight ? `approx. ${dims.weight} kg` : 'Ask us'}</SpecRow>
-                                        <SpecRow label={'Wood species'}>{details.wood?.species || 'Ask us'}</SpecRow>
+                                        <SpecRow label={'Wood species'}>{woodType?.name || details.wood?.species || 'Ask us'}</SpecRow>
                                         {finish && <SpecRow label={'Finish'}>{finish.name}{finish.note ? ` — ${finish.note}` : ''}</SpecRow>}
                                         {details.wood?.construction?.length > 0 &&
                                             <SpecRow label={'Construction'}>

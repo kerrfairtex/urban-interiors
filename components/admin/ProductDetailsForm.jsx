@@ -11,6 +11,7 @@ export const emptyDetails = () => ({
     wood: { species: '', construction: '' },
     size: [],
     variant: [],
+    woodType: [],
     stain: [
         { name: 'Natural', swatch: '#C8955C', price: 0 },
         { name: 'Walnut', swatch: '#6B4226', price: 1500 }
@@ -40,6 +41,7 @@ export const detailsFromProduct = (saved) => {
         },
         size: rows(d.size),
         variant: rows(d.variant),
+        woodType: rows(d.woodType),
         stain: rows(d.stain),
         finish: rows(d.finish)
     }
@@ -67,6 +69,7 @@ export const detailsForSave = (d) => {
         },
         size: rows(d.size, ['width', 'depth', 'height', 'weight', 'seats']),
         variant: rows(d.variant, ['seats', 'bench']),
+        woodType: rows(d.woodType, []),
         stain: rows(d.stain, []),
         finish: rows(d.finish, [])
     }
@@ -183,6 +186,14 @@ const ProductDetailsForm = ({ details, setDetails, viewFiles, setViewFiles, view
                 onChange={rows => set('variant', rows)}
                 template={{ name: '', price: 0, seats: '', bench: '' }}
                 fields={[{ key: 'seats', label: 'Seats' }, { key: 'bench', label: 'Benches' }]}
+            />
+            <ChoiceRows
+                title={'Wood choices'}
+                hint={'The first one is the standard wood. Price is added to (or taken from) the base price.'}
+                rows={details.woodType}
+                onChange={rows => set('woodType', rows)}
+                template={{ name: '', price: 0, note: '' }}
+                fields={[{ key: 'note', label: 'Short note', type: 'text', w: 200 }]}
             />
             <ChoiceRows
                 title={'Stains'}

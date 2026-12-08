@@ -6,6 +6,7 @@
 export const OPTION_GROUPS = [
     { key: 'size', label: 'Size' },
     { key: 'variant', label: 'Design variant' },
+    { key: 'woodType', label: 'Wood' },
     { key: 'stain', label: 'Wood stain' },
     { key: 'finish', label: 'Finish' },
     { key: 'color', label: 'Color' }
@@ -154,6 +155,7 @@ export const sanitizeDetails = (raw, isAllowedImage) => {
         },
         size: choiceList(d.size, ['width', 'depth', 'height', 'weight', 'seats']),
         variant: choiceList(d.variant, ['seats', 'bench']),
+        woodType: choiceList(d.woodType),
         stain: choiceList(d.stain),
         finish: choiceList(d.finish)
     }
