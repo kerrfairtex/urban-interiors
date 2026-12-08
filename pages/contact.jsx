@@ -17,7 +17,7 @@ const Channel = ({ icon, title, detail, href, external }) => (
     <Flex as={'a'} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
         gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'bg.surface'}
         transition={'all .3s'} _hover={{ borderColor: 'accent.solid', boxShadow: 'sm' }}>
-        <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+        <Flex boxSize={12} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
             <Icon as={icon} boxSize={6} weight={'duotone'} />
         </Flex>
         <Box>
@@ -83,7 +83,7 @@ const Contact = () => {
                         <Channel icon={At} title={'Email us'} detail={biz.email} href={`mailto:${biz.email}`} />}
                     {biz.hours &&
                         <Flex gap={4} alignItems={'center'} padding={4} borderWidth={1} rounded={'lg'} bg={'bg.surface'}>
-                            <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                            <Flex boxSize={12} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
                                 <Icon as={Clock} boxSize={6} weight={'duotone'} />
                             </Flex>
                             <Box>
@@ -94,7 +94,7 @@ const Contact = () => {
 
                     <Box borderWidth={1} rounded={'lg'} bg={'bg.surface'} overflow={'hidden'} marginTop={3}>
                         <HStack padding={4} spacing={4} alignItems={'start'}>
-                            <Flex boxSize={11} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
+                            <Flex boxSize={12} rounded={'full'} bg={'accent.subtle'} color={'accent.text'} alignItems={'center'} justifyContent={'center'} flexShrink={0}>
                                 <Icon as={MapPinLine} boxSize={6} weight={'duotone'} />
                             </Flex>
                             <Box flex={1}>

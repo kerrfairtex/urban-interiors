@@ -570,7 +570,7 @@ const ProductDetail =
                                 <Grid w={'full'} gridTemplateColumns={'repeat(2, minmax(0, 1fr))'} gap={2} paddingTop={1}>
                                     <Button
                                         variant={'quiet'}
-                                        height={11}
+                                        height={12}
                                         paddingX={3}
                                         aria-pressed={!!wishlist?.includes(pid)}
                                         leftIcon={wishlist?.includes(pid)
@@ -580,10 +580,10 @@ const ProductDetail =
                                         {wishlist?.includes(pid) ? 'Saved' : 'Save'}
                                     </Button>
                                     <ShareProduct title={product.productName} image={product.images?.[0]} price={peso(price)} />
-                                    <Button variant={'quiet'} height={11} paddingX={3} leftIcon={<ChatCircleText size={18} weight={'bold'} />} onClick={inquiry.onOpen}>
+                                    <Button variant={'quiet'} height={12} paddingX={3} leftIcon={<ChatCircleText size={18} weight={'bold'} />} onClick={inquiry.onOpen}>
                                         Send inquiry
                                     </Button>
-                                    <Button as={'a'} href={biz.tel} variant={'quiet'} height={11} paddingX={3} leftIcon={<Phone size={18} weight={'bold'} />}>
+                                    <Button as={'a'} href={biz.tel} variant={'quiet'} height={12} paddingX={3} leftIcon={<Phone size={18} weight={'bold'} />}>
                                         Call us
                                     </Button>
                                 </Grid>
