@@ -79,8 +79,9 @@ export const decreaseQuantity = (productId) => {
 
 export const deleteFromCart = (productId) => {
     return async (dispatch) => {
-        if (await updateCart(dispatch, { action: 'remove', productId }))
-            dispatch(deleteItemFromCart({ info: 'DELETE' }))
+        const ok = await updateCart(dispatch, { action: 'remove', productId })
+        if (ok) dispatch(deleteItemFromCart({ info: 'DELETE' }))
+        return ok === true
     }
 }
 

@@ -13,7 +13,7 @@ import { useRouter } from 'next/router'
 import Meta from '../components/meta/Meta'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
-import { describeSelection } from '../utils/productOptions'
+import { describeSelection, peso } from '../utils/productOptions'
 import OrderTimeline from '../components/order/OrderTimeline'
 import { CANCEL_REASONS, CUSTOMER_CANCELLABLE } from '../utils/orderTracking'
 import { useRequireLogin } from '../utils/useRequireLogin'
@@ -90,7 +90,7 @@ const OrderItem = ({ order }) => {
                             fontSize={'sm'}
                             textAlign={'start'}
                             textColor={'text.primary'}>
-                            {`₱${new Intl.NumberFormat().format(order.price)}`}
+                            {peso(order.price)}
                         </Text>
                     </VStack>
                 </Flex>
@@ -249,7 +249,7 @@ const OrderLayout = ({ order, onCancel }) => {
                 />
                 <InfoText
                     subtitle={'Total Amount'}
-                    info={`₱${new Intl.NumberFormat().format(order.totalPrice)}`}
+                    info={peso(order.totalPrice)}
                     color={'text.primary'}
                 />
                 <Box minWidth={{ lg: '260px' }}>
@@ -334,6 +334,29 @@ const Orders = ({ getOrders, cancel }) => {
     }, [signedIn, getOrders])
 
     if (!signedIn) return null // wait until we know who is signed in
+
+    if (error && !isFetching)
+        return (
+            <VStack
+                width={'full'}
+                height={'60vh'}
+                justifyContent={'center'}
+                alignItems={'center'}
+                spacing={3}
+                paddingX={6}
+                textAlign={'center'}>
+                <Meta title={'Orders | Ka Elton Furniture'} />
+                <Text fontWeight={'medium'} fontSize={'md'} textColor={'text.primary'}>
+                    We couldn&apos;t load your orders.
+                </Text>
+                <Text fontSize={'sm'} textColor={'text.secondary'}>
+                    Check your connection and try again.
+                </Text>
+                <Button variant={'solid'} marginTop={4} onClick={() => getOrders()}>
+                    Try again
+                </Button>
+            </VStack>
+        )
 
     if (isLoaded && data?.length === 0)
         return (

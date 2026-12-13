@@ -16,17 +16,24 @@ import { Router } from 'next/router'
 import Head from 'next/head'
 import { ContentContext } from '../utils/content'
 import NProgress from 'nprogress'
+import { useEffect } from 'react'
 
 function MyApp({ Component, pageProps }) {
-  NProgress.configure({ showSpinner: true });
-
-  Router.events.on('routeChangeStart', () => {
-    NProgress.start()
-  });
-
-  Router.events.on('routeChangeComplete', () => {
-    NProgress.done();
-  });
+  // Top loading bar while moving between pages. Set up once (not on every render), and
+  // also stopped when a page change is cancelled or fails, so it never stays stuck.
+  useEffect(() => {
+    NProgress.configure({ showSpinner: true })
+    const start = () => NProgress.start()
+    const done = () => NProgress.done()
+    Router.events.on('routeChangeStart', start)
+    Router.events.on('routeChangeComplete', done)
+    Router.events.on('routeChangeError', done)
+    return () => {
+      Router.events.off('routeChangeStart', start)
+      Router.events.off('routeChangeComplete', done)
+      Router.events.off('routeChangeError', done)
+    }
+  }, [])
 
   return (
     <>

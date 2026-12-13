@@ -45,7 +45,7 @@ import { countLabel, getProducts, getProductsByColor, getProductsByPrice, hasLis
 import Image from 'next/image'
 import { titleFor, useCategories } from '../utils/categories'
 import Meta from '../components/meta/Meta';
-import { priceLabel } from '../utils/productOptions'
+import { priceLabel, peso } from '../utils/productOptions'
 
 const LoadingSkeleton = () => {
     return (
@@ -192,14 +192,14 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
                                     textColor={'text.primary'}
                                     fontSize={'xs'}
                                     fontWeight={'medium'}>
-                                    {`₱${new Intl.NumberFormat().format(priceRange[0])}`}
+                                    {peso(priceRange[0])}
                                 </Text>
 
                                 <Text
                                     textColor={'text.primary'}
                                     fontSize={'xs'}
                                     fontWeight={'medium'}>
-                                    {`₱${new Intl.NumberFormat().format(priceRange[1])}`}
+                                    {peso(priceRange[1])}
                                 </Text>
                             </Flex>
 

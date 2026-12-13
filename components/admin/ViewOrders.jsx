@@ -8,6 +8,7 @@ import { connect, useSelector } from "react-redux"
 import { retrieveAllOrders, updateOrderStatus } from "../../store/orderReducer"
 import { CANCELLED, ORDER_STATUSES, ORDER_STEPS } from "../../utils/orderTracking"
 import OrderTimeline from "../order/OrderTimeline"
+import { peso } from '../../utils/productOptions'
 
 const statusLabel = (status) => {
     const step = ORDER_STEPS.find(s => s.status === status)
@@ -117,7 +118,7 @@ const ViewOrders = ({ getAllOrders, updateOrder }) => {
                                         <Td>{item.email}</Td>
                                         <Td>{item.phone}</Td>
                                         <Td>{new Date(item.date).toDateString().replace(' ', ', ')}</Td>
-                                        <Td>{`₱${new Intl.NumberFormat().format(item.totalPrice)}`}</Td>
+                                        <Td>{peso(item.totalPrice)}</Td>
                                         <Td>
                                             <Text color={item.status === CANCELLED ? 'red.500' : 'accent.text'} fontWeight={'medium'}>
                                                 {item.status}

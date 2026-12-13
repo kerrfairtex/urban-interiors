@@ -11,7 +11,7 @@ import NextLink from 'next/link'
 
 import { fetchProductsByIds } from '../utils/api'
 import { deliveryFee, feeLabel, freeAreaFor, listAreas, useDelivery } from '../utils/delivery'
-import { describeSelection } from '../utils/productOptions'
+import { describeSelection, peso } from '../utils/productOptions'
 import Meta from '../components/meta/Meta'
 import { addOrder } from '../store/orderReducer'
 import { useRequireLogin } from '../utils/useRequireLogin'
@@ -62,7 +62,7 @@ const CartItem = ({ item }) => {
                         fontSize={'sm'}
                         textAlign={'start'}
                         textColor={'text.primary'}>
-                        {`₱${new Intl.NumberFormat().format(item.productPrice)}`}
+                        {peso(item.productPrice)}
                     </Text>
 
                 </VStack>
@@ -119,9 +119,10 @@ const Checkout = () => {
 
     useEffect(() => {
         if (!signedIn) return
+        let current = true
         const items = cart ? cart.items : {}
         fetchProductsByIds(Object.keys(items))
-            .then(products => setProduct(products
+            .then(products => current && setProduct(products
                 .filter(p => items[p.pid])
                 .map(p => ({
                     ...p,
@@ -131,7 +132,8 @@ const Checkout = () => {
                     colorName: items[p.pid].color?.name,
                     colorValue: items[p.pid].color?.value
                 }))))
-            .catch(() => setProduct([]))
+            .catch(() => { if (current) setProduct([]) })
+        return () => { current = false }
     }, [cart, signedIn])
 
     // No online payment: the order is recorded as Pending and the store follows up with the customer.
@@ -430,7 +432,7 @@ const Checkout = () => {
                             fontWeight={'normal'}
                             textColor={'text.primary'}
                             fontSize={'sm'}>
-                            {`₱${new Intl.NumberFormat().format(cart?.totalPrice)}`}
+                            {peso(cart?.totalPrice)}
                         </Text>
                     </Flex>
                     <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'.1px'} />
@@ -467,7 +469,7 @@ const Checkout = () => {
                         <Text
                             fontWeight={'medium'}
                             textColor={'text.primary'}>
-                            {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
+                            {delivery ? `${peso((cart?.totalPrice || 0) + fee)}` : '…'}
                         </Text>
                     </Flex>
 

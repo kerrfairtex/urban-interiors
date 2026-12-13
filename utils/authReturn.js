@@ -6,8 +6,15 @@
 export const safeNext = (value) => {
     const next = Array.isArray(value) ? value[0] : value
     if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return null
-    if (/^\/(login|signup)(\/|\?|$)/.test(next)) return null
-    return next
+    // Browsers drop tabs/newlines and treat "\" like "/" when reading an address, so
+    // "/<tab>/evil.example" would become "//evil.example". Parse it the same way the
+    // browser does and only keep it if it stays on this site.
+    let url
+    try { url = new URL(next, 'http://same.site') } catch { return null }
+    if (url.origin !== 'http://same.site') return null
+    const clean = url.pathname + url.search + url.hash
+    if (clean.startsWith('//') || /^\/(login|signup)(\/|\?|$)/.test(clean)) return null
+    return clean
 }
 
 // Why the visitor is asked to sign in, shown above the form.

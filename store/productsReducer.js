@@ -36,9 +36,14 @@ export const { fetchProducts, filterProductsByPrice }
 
 export default productSlice.reducer
 
+// Each list request gets a number; only the newest one may write to the store. Otherwise a
+// slow answer for the previous category (or filter) could arrive last and replace the list.
+let latestRequest = 0
+
 const loadProducts = (action, params, prevData = {}) => {
     const { category, offset, ...filter } = params
     return async (dispatch, getState) => {
+        const request = ++latestRequest
         // "Load more" keeps showing the known total while the next page loads.
         const keepTotal = Object.keys(prevData).length ? getState().products.total : null
         dispatch(action({
@@ -49,6 +54,7 @@ const loadProducts = (action, params, prevData = {}) => {
         )
         try {
             const { products, nextOffset, endOfData, total } = await api(`/api/products?${query}`)
+            if (request !== latestRequest) return
             const result = {}
             products.forEach(product => { result[product.pid] = product })
             dispatch(action({
@@ -64,6 +70,7 @@ const loadProducts = (action, params, prevData = {}) => {
                 filter
             }))
         } catch (e) {
+            if (request !== latestRequest) return
             dispatch(action({
                 ...dataState,
                 category,

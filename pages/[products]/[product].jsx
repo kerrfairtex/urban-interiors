@@ -35,17 +35,16 @@ const Product3D = dynamic(() => import('../../components/product/Product3D'), {
 
 // "Message us" button. With NEXT_PUBLIC_MESSENGER_PAGE set (the Facebook Page username,
 // once the Page bot is set up), m.me opens the Page chat and the bot posts the product
-// card itself. Without it, the chat opens with the owner's profile and the button copies
-// the message for the customer to paste.
+// card itself. Without it, the chat opens with the Facebook page set in admin Settings
+// (the same one Contact and the footer use) and the button copies the message to paste.
 const MESSENGER_BOT_PAGE = process.env.NEXT_PUBLIC_MESSENGER_PAGE || ''
-const MESSENGER_PAGE = MESSENGER_BOT_PAGE || 'kerrkerr711'
 // m.me ignores prefilled text on most phones, so the button also copies the message
 // (with the product link, which Messenger previews with the photo) for the customer to paste.
 const messengerText = (product, selection, price) => {
     const url = typeof window !== 'undefined' ? window.location.href.split('#')[0] : ''
     return `Hi! I'm interested in the ${product.productName} (${describeSelection(selection)}) - ${peso(price)}. Is it available?\n${url}`
 }
-const messengerLink = (text) => `https://m.me/${MESSENGER_PAGE}?text=${encodeURIComponent(text)}`
+const messengerLink = (base, text) => `${base}?text=${encodeURIComponent(text)}`
 const copyText = (text) => {
     if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text)
     const area = document.createElement('textarea')
@@ -580,7 +579,7 @@ const ProductDetail =
                                     as={'a'}
                                     href={MESSENGER_BOT_PAGE
                                         ? `https://m.me/${MESSENGER_BOT_PAGE}?ref=${encodeMessengerRef(pid, sel)}`
-                                        : messengerLink(messengerText(product, sel, price))}
+                                        : messengerLink(biz.messengerLink, messengerText(product, sel, price))}
                                     onClick={() => {
                                         if (MESSENGER_BOT_PAGE) return
                                         // Runs in the tap itself, so the browser allows the copy; the link then opens Messenger.
@@ -705,8 +704,8 @@ export const getServerSideProps = async ({ params, req }) => {
         // Same product under the wrong category (old link, or category changed): send to the right address.
         if (product.category && product.category !== params.products)
             return { redirect: { destination: `/${encodeURIComponent(product.category)}/${params.product}`, permanent: true } }
-        const host = req.headers['x-forwarded-host'] || req.headers.host
-        const site = `https://${host}`
+        const { siteUrl } = await import('../../lib/site')
+        const site = siteUrl(req)
         const image = (product.images || [])[0] || ''
         const url = `${site}/${params.products}/${params.product}`
         const { getContent } = await import('../../lib/settings')

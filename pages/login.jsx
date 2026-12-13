@@ -144,6 +144,17 @@ const Login = () => {
                             Sign in {reason}.
                         </Text>}
 
+                    {authErr &&
+                        <Text
+                            role={'alert'}
+                            textColor={'danger.text'}
+                            fontWeight={'light'}
+                            fontSize={'sm'}
+                            textAlign={'center'}
+                            marginTop={2}>
+                            {authErr}
+                        </Text>}
+
                     <VStack
                         width={'full'}
                         alignItems={'start'}

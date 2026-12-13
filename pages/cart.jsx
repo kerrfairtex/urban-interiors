@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProductsByIds } from '../utils/api'
 import { deliveryFee, feeLabel, listAreas, useDelivery } from '../utils/delivery'
-import { describeSelection } from '../utils/productOptions'
+import { describeSelection, peso } from '../utils/productOptions'
 import { Minus, Plus, Trash } from 'phosphor-react'
 import { increaseQuantity, decreaseQuantity, deleteFromCart } from '../store/cartReducer'
 import { ToastContainer } from 'react-toastify'
@@ -74,7 +74,7 @@ const CartItem = ({ item, cart, onDelete }) => {
                         fontSize={'md'}
                         textAlign={'start'}
                         textColor={'text.primary'}>
-                        {`₱${new Intl.NumberFormat().format(cartProduct?.unitPrice ?? item.productPrice)}`}
+                        {peso(cartProduct?.unitPrice ?? item.productPrice)}
                     </Text>
 
                 </VStack>
@@ -132,8 +132,9 @@ const CartItem = ({ item, cart, onDelete }) => {
                     variant={'ghost'}
                     p={0}
                     onClick={() => {
-                        dispatch(deleteFromCart(item.pid, item.productPrice, cartProduct.quantity, cart))
-                        onDelete(item.pid)
+                        // Take it off the list only once the server has removed it, so the list and totals agree.
+                        dispatch(deleteFromCart(item.pid))
+                            .then(removed => { if (removed) onDelete(item.pid) })
                     }}
                     icon={<Trash size={20} color={'#E53E3E'} />}
                 />
@@ -193,8 +194,9 @@ const CartItem = ({ item, cart, onDelete }) => {
                     variant={'ghost'}
                     p={0}
                     onClick={() => {
-                        dispatch(deleteFromCart(item.pid, item.productPrice, cartProduct.quantity, cart))
-                        onDelete(item.pid)
+                        // Take it off the list only once the server has removed it, so the list and totals agree.
+                        dispatch(deleteFromCart(item.pid))
+                            .then(removed => { if (removed) onDelete(item.pid) })
                     }}
                     icon={<Trash size={20} color={'#E53E3E'} />}
                 />
@@ -215,10 +217,14 @@ const Cart = () => {
     const [product, setProduct] = useState([])
 
     useEffect(() => {
-        const productIds = Object.keys(cart ? cart.items : {})
-        fetchProductsByIds(productIds)
-            .then(products => setProduct(products))
-            .catch(() => setProduct([]))
+        // Ignore answers that arrive after the cart has changed again (out of order on slow
+        // connections), and keep only pieces still in the cart, so every row has its cart line.
+        let current = true
+        const items = cart ? cart.items : {}
+        fetchProductsByIds(Object.keys(items))
+            .then(products => { if (current) setProduct(products.filter(p => items[p.pid])) })
+            .catch(() => { if (current) setProduct([]) })
+        return () => { current = false }
     }, [cart])
 
     function deleteItem(id) {
@@ -380,7 +386,7 @@ const Cart = () => {
                                 <Text
                                     fontWeight={'normal'}
                                     textColor={'text.primary'}>
-                                    {`₱${new Intl.NumberFormat().format(cart?.totalPrice)}`}
+                                    {peso(cart?.totalPrice)}
                                 </Text>
                             </Flex>
                             <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
@@ -407,7 +413,7 @@ const Cart = () => {
                                 </Text>}
                             {delivery?.freeOver && fee > 0 &&
                                 <Text fontSize={'xs'} color={'text.secondary'} alignSelf={'start'} paddingBottom={2}>
-                                    Add {`₱${new Intl.NumberFormat().format(delivery.freeOver - (cart?.totalPrice || 0))}`} more for free delivery.
+                                    Add {peso(delivery.freeOver - (cart?.totalPrice || 0))} more for free delivery.
                                 </Text>}
                             <Divider orientation={'horizontal'} bgColor={'bg.emphasis'} height={'1px'} />
                             <Flex
@@ -424,7 +430,7 @@ const Cart = () => {
                                 <Text
                                     fontWeight={'medium'}
                                     textColor={'text.primary'}>
-                                    {delivery ? `₱${new Intl.NumberFormat().format((cart?.totalPrice || 0) + fee)}` : '…'}
+                                    {delivery ? `${peso((cart?.totalPrice || 0) + fee)}` : '…'}
                                 </Text>
                             </Flex>
 
