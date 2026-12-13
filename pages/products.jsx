@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import { connect, useSelector } from 'react-redux'
 import { Box, Button, Flex, Grid, Select, Skeleton, Text, VStack } from '@chakra-ui/react'
 
@@ -8,34 +9,46 @@ import { countLabel, getProducts, hasList } from '../store/productsReducer'
 import { useCategories } from '../utils/categories'
 import { priceLabel } from '../utils/productOptions'
 
+// Collections linked from the top of every page (?tag=...), each a product tag set in admin.
+const COLLECTIONS = {
+    'popular': { subcategory: 'trending', title: 'Popular', text: 'The pieces our customers order most.' },
+    'our-picks': { subcategory: 'featured', title: 'Our picks', text: 'Favourites chosen by our workshop.' },
+    'on-sale': { subcategory: 'on sale', title: 'On sale', text: 'Solid wood furniture at a lower price, while it lasts.' },
+    'new-arrivals': { subcategory: 'new arrival', title: 'New arrivals', text: 'The newest designs from our workshop in Ronda.' }
+}
+
 const ProductsPage = ({ getProducts }) => {
     const CATEGORIES = useCategories()
+    const router = useRouter()
+    const collection = COLLECTIONS[router.query.tag] || null
+    const subcategory = collection ? collection.subcategory : ''
     const [category, setCategory] = useState('')
     const list = useSelector((state) => state.products)
     const { isFetching, isLoaded, error, data, lastVisible, endOfData, total } = list
     const products = Object.values(data || {})
-    const listReady = hasList(list, category)
+    const listReady = hasList(list, category, subcategory)
 
     // Coming back (e.g. with Back) keeps the list already loaded, so the page returns to the same spot.
+    // Waits for the address to be read, so a collection link doesn't load the full list first.
     useEffect(() => {
-        if (!listReady) getProducts(category, {}, null)
+        if (router.isReady && !listReady) getProducts(category, {}, null, subcategory)
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [category, getProducts])
+    }, [router.isReady, category, subcategory, getProducts])
 
     return (
         <Box as="section" bg="bg.subtle" minH="70vh" px={{ base: 5, md: 10, lg: 16 }} py={{ base: 10, md: 14 }}>
             <Meta
-                title="Shop Furniture | Ka Elton Furniture"
-                description="Explore handcrafted furniture for every room, made for the way you live."
+                title={collection ? `${collection.title} | Ka Elton Furniture` : 'Shop Furniture | Ka Elton Furniture'}
+                description={collection ? collection.text : 'Explore handcrafted furniture for every room, made for the way you live.'}
             />
 
             <Flex direction={{ base: 'column', md: 'row' }} align={{ base: 'stretch', md: 'end' }} justify="space-between" gap={6}>
                 <Box>
                     <Text as="h1" color="text.primary" fontSize={{ base: '3xl', md: '5xl' }} fontWeight="semibold" letterSpacing="-0.015em">
-                        Shop all furniture
+                        {collection ? collection.title : 'Shop all furniture'}
                     </Text>
                     <Text color="text.secondary" fontSize={{ base: 'sm', md: 'md' }} mt={3} maxW="xl">
-                        Beds, tables, cabinets and doors in solid wood, made to order in Ronda.
+                        {collection ? collection.text : 'Beds, tables, cabinets and doors in solid wood, made to order in Ronda.'}
                     </Text>
                 </Box>
 
@@ -74,7 +87,9 @@ const ProductsPage = ({ getProducts }) => {
                     ))}
                 </Grid>
             ) : products.length === 0 ? (
-                <Text color="text.secondary" py={16}>No products found in this category yet.</Text>
+                <Text color="text.secondary" py={16}>
+                    {collection ? `Nothing in ${collection.title} ${category ? 'in this category ' : ''}right now.` : 'No products found in this category yet.'}
+                </Text>
             ) : (
                 <>
                     <Grid templateColumns={{ base: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' }} gap={{ base: 4, md: 6 }}>
@@ -96,7 +111,7 @@ const ProductsPage = ({ getProducts }) => {
                                 variant="outline"
                                 borderColor="border.strong"
                                 isLoading={isFetching}
-                                onClick={() => getProducts(category, data, lastVisible)}
+                                onClick={() => getProducts(category, data, lastVisible, subcategory)}
                                 _hover={{ borderColor: 'accent.solid', color: 'accent.text' }}
                             >
                                 Load more
@@ -110,7 +125,8 @@ const ProductsPage = ({ getProducts }) => {
 }
 
 const mapDispatchToProps = (dispatch) => ({
-    getProducts: (category, data, lastVisible) => dispatch(getProducts(category, data, lastVisible))
+    getProducts: (category, data, lastVisible, subcategory) =>
+        dispatch(getProducts(category, data, lastVisible, subcategory ? { subcategory } : {}))
 })
 
 export default connect(null, mapDispatchToProps)(ProductsPage)

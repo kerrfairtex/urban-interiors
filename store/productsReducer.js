@@ -86,8 +86,9 @@ export const countLabel = (shown, total) => {
     return shown < all ? `Showing ${shown} of ${all} ${noun}` : `${all} ${noun}`
 }
 
-// True when the store already holds the first page (or more) of this list.
-export const hasList = (state, category) => state.isLoaded && !state.error && state.category === (category || '')
+// True when the store already holds the first page (or more) of this list (and collection tag).
+export const hasList = (state, category, subcategory) => state.isLoaded && !state.error
+    && state.category === (category || '') && (state.filter?.subcategory || '') === (subcategory || '')
 
 export const getProducts = (path, prevData, lastVisible, filter = {}) =>
     loadProducts(fetchProducts, { category: path, ...filter, offset: lastVisible || 0 }, prevData || {})

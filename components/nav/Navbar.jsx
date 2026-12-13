@@ -12,6 +12,19 @@ import ThemeToggle from './ThemeToggle'
 import { useCategories } from '../../utils/categories'
 import { authHref } from '../../utils/authReturn'
 
+// The row under the logo: shop collections, so visitors see them without scrolling.
+// `tag` matches the ?tag= the shop page reads (pages/products.jsx).
+const TOP_LINKS = [
+    { href: '/products', label: 'Shop' },
+    { href: '/products?tag=popular', label: 'Popular', tag: 'popular' },
+    { href: '/products?tag=our-picks', label: 'Our picks', tag: 'our-picks' },
+    { href: '/products?tag=on-sale', label: 'On sale', tag: 'on-sale' },
+    { href: '/products?tag=new-arrivals', label: 'New arrivals', tag: 'new-arrivals' }
+]
+
+// Pages about the shop, in the menu (☰).
+const MENU_PAGES = [['/about', 'About'], ['/gallery', 'Gallery'], ['/contact', 'Contact']]
+
 const Navbar = ({ search }) => {
     const CATEGORIES = useCategories()
     const router = useRouter()
@@ -25,6 +38,24 @@ const Navbar = ({ search }) => {
     const [showHint, setShowHint] = useState(false)
     const { isLoading, isFetching, isLoaded, error, data }
         = useSelector((state) => state.search)
+
+    // Close the menu when a link in it opens another page.
+    useEffect(() => {
+        router.events.on('routeChangeStart', onClose)
+        return () => router.events.off('routeChangeStart', onClose)
+    }, [router.events, onClose])
+
+    const pageLinks = (
+        <VStack alignItems={'start'} w={'full'} spacing={3} pt={2}>
+            {MENU_PAGES.map(([href, label]) => (
+                <Link key={href} as={NextLink} href={href} fontWeight={'medium'}
+                    color={router.pathname === href ? 'accent.text' : 'text.primary'}
+                    aria-current={router.pathname === href ? 'page' : undefined}>
+                    {label}
+                </Link>
+            ))}
+        </VStack>
+    )
 
     return (
         <Flex
@@ -274,6 +305,27 @@ const Navbar = ({ search }) => {
                             </Circle>
                         }
                     </Box>
+
+                    <IconButton
+                        ref={menuRef}
+                        aria-label={'Open menu'}
+                        bg={'bg.muted'}
+                        color={'text.primary'}
+                        variant={'ghost'}
+                        icon={
+                            <Tooltip
+                                hasArrow
+                                label={'Menu'}
+                                placement={'bottom'}
+                                textColor={'white'}
+                                bgColor={'bg.inverse'}>
+                                <List size={24} weight={'regular'} alt={''} />
+                            </Tooltip>
+                        }
+                        _hover={{
+                            color: 'accent.text'
+                        }}
+                        onClick={onOpen} />
                 </HStack>
 
                 <Drawer
@@ -313,6 +365,8 @@ const Navbar = ({ search }) => {
                                             onClick={() => router.push(authHref('login', { next: router.asPath }))}>
                                             Log in
                                         </Button>
+                                        <Divider pt={4} />
+                                        {pageLinks}
                                     </VStack>
                                     :
                                     <VStack>
@@ -419,6 +473,10 @@ const Navbar = ({ search }) => {
                                                 </AccordionPanel>
                                             </AccordionItem>
                                         </Accordion>
+
+                                        <Box w={'full'} px={4} pt={2}>
+                                            {pageLinks}
+                                        </Box>
                                     </VStack>
                             }
                         </DrawerBody>
@@ -470,20 +528,23 @@ const Navbar = ({ search }) => {
                 </Box>
             </Flex>
 
-            {/* Main pages: a row under the logo; scrolls sideways on small screens. */}
+            {/* Shop collections: a row under the logo; scrolls sideways on small screens. */}
             <HStack as={'ul'} listStyleType={'none'} spacing={{ base: 5, md: 7 }} mt={{ base: 3, lg: 4 }} overflowX={'auto'}
-                fontSize={'sm'} fontWeight={'bold'} whiteSpace={'nowrap'} aria-label={'Main pages'}>
-                {[['/products', 'Shop'], ['/gallery', 'Gallery'], ['/about', 'About'], ['/contact', 'Contact']].map(([href, label]) => (
-                    <Box as={'li'} key={href}>
-                        <Link as={NextLink} href={href} paddingY={1} display={'inline-block'}
-                            color={router.pathname === href ? 'accent.text' : 'text.secondary'}
-                            borderBottomWidth={2} borderColor={router.pathname === href ? 'accent.solid' : 'transparent'}
-                            aria-current={router.pathname === href ? 'page' : undefined}
-                            _hover={{ color: 'accent.text', textDecoration: 'none' }}>
-                            {label}
-                        </Link>
-                    </Box>
-                ))}
+                fontSize={'sm'} fontWeight={'bold'} whiteSpace={'nowrap'} aria-label={'Shop collections'}>
+                {TOP_LINKS.map(({ href, label, tag }) => {
+                    const current = router.pathname === '/products' && (router.query.tag || undefined) === tag
+                    return (
+                        <Box as={'li'} key={href}>
+                            <Link as={NextLink} href={href} paddingY={1} display={'inline-block'}
+                                color={current ? 'accent.text' : 'text.secondary'}
+                                borderBottomWidth={2} borderColor={current ? 'accent.solid' : 'transparent'}
+                                aria-current={current ? 'page' : undefined}
+                                _hover={{ color: 'accent.text', textDecoration: 'none' }}>
+                                {label}
+                            </Link>
+                        </Box>
+                    )
+                })}
             </HStack>
 
             <InputGroup
