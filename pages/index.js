@@ -1,6 +1,5 @@
 import { Box } from "@chakra-ui/react";
 import Category from "../components/cat/Category";
-import Featured from "../components/featured/Featured";
 import Hero from "../components/hero/Hero";
 import RecentWork from "../components/home/RecentWork";
 
@@ -11,7 +10,6 @@ export default function Home({ recentWork = [], heroPhotos = [] }) {
       <Hero photos={heroPhotos} />
       <Category />
       <RecentWork photos={recentWork} />
-      <Featured />
     </Box>
   )
 }

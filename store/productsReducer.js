@@ -27,14 +27,11 @@ export const productSlice = createSlice({
         },
         filterProductsByPrice(state, action) {
             return action.payload
-        },
-        filterProductsBySubCategory(state, action) {
-            return action.payload
         }
     }
 })
 
-export const { fetchProducts, filterProductsByPrice, filterProductsBySubCategory }
+export const { fetchProducts, filterProductsByPrice }
     = productSlice.actions
 
 export default productSlice.reducer
@@ -99,6 +96,3 @@ export const getProductsByColor = (path, color) =>
 
 export const getProductsByPrice = (path, minPrice, maxPrice) =>
     loadProducts(filterProductsByPrice, { category: path, minPrice, maxPrice, offset: 0 })
-
-export const getProductsBySubCategory = (subCategory) =>
-    loadProducts(filterProductsBySubCategory, { subcategory: subCategory })
