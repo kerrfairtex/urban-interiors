@@ -39,7 +39,7 @@ const Section = ({ title, children, action }) => (
     </Box>
 )
 
-const TopList = ({ rows, unit, empty }) => (
+const TopList = ({ rows, unit, units = `${unit}s`, empty }) => (
     rows.length === 0
         ? <Text fontSize={'sm'} color={'text.muted'}>{empty}</Text>
         : <VStack as={'ol'} alignItems={'stretch'} spacing={2} listStyleType={'none'}>
@@ -48,7 +48,7 @@ const TopList = ({ rows, unit, empty }) => (
                     {r.pid && r.category
                         ? <Link href={`/${r.category}/${r.pid}`} isExternal noOfLines={1}>{i + 1}. {r.name}</Link>
                         : <Text noOfLines={1}>{i + 1}. {r.name}</Text>}
-                    <Text color={'text.secondary'} flexShrink={0}>{r.count} {unit}{r.count === 1 ? '' : 's'}</Text>
+                    <Text color={'text.secondary'} flexShrink={0}>{r.count} {r.count === 1 ? unit : units}</Text>
                 </Flex>
             ))}
         </VStack>
@@ -63,7 +63,9 @@ const activityText = (a) => {
     return <>Inquiry from {a.who} about <b>{a.product}</b>{a.amount ? ` · ${peso(a.amount)}` : ''}</>
 }
 
-const Dashboard = ({ onOpenTab }) => {
+// active: whether the Dashboard tab is showing. It reloads each time you come back to it,
+// so changes made in the other tabs (e.g. confirming an order) show up.
+const Dashboard = ({ onOpenTab, active = true }) => {
     const [stats, setStats] = useState(null)
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
@@ -76,7 +78,7 @@ const Dashboard = ({ onOpenTab }) => {
             .catch(e => setError(e.message))
             .finally(() => setLoading(false))
     }
-    useEffect(load, [])
+    useEffect(() => { if (active) load() }, [active])
 
     if (!stats) {
         return (
@@ -130,12 +132,12 @@ const Dashboard = ({ onOpenTab }) => {
 
             <Grid templateColumns={{ base: '1fr', lg: '1fr 1fr' }} gap={3}>
                 <DailyBars title={'Orders per day'} data={stats.daily} valueKey={'orders'} unit={'order'} />
-                <DailyBars title={'Inquiries per day'} data={stats.daily} valueKey={'inquiries'} unit={'inquiry'} />
+                <DailyBars title={'Inquiries per day'} data={stats.daily} valueKey={'inquiries'} unit={'inquiry'} units={'inquiries'} />
             </Grid>
 
             <Grid templateColumns={{ base: '1fr', lg: '1fr 1fr' }} gap={3}>
                 <Section title={'Most asked about (last 90 days)'}>
-                    <TopList rows={stats.topAsked} unit={'inquiry'} empty={'No inquiries yet.'} />
+                    <TopList rows={stats.topAsked} unit={'inquiry'} units={'inquiries'} empty={'No inquiries yet.'} />
                 </Section>
                 <Section title={'Most ordered (last 90 days)'}>
                     <TopList rows={stats.topOrdered} unit={'piece'} empty={'No orders yet.'} />

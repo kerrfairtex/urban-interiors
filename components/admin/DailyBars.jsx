@@ -17,7 +17,9 @@ const barPath = (x, y, w, h, r) => {
     return `M${x},${y + h} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + w - rr} Q${x + w},${y} ${x + w},${y + rr} V${y + h} Z`
 }
 
-const DailyBars = ({ title, data, valueKey, unit }) => {
+// unit is singular ("order"); units is the plural when it isn't just unit + "s" ("inquiries").
+const DailyBars = ({ title, data, valueKey, unit, units = `${unit}s` }) => {
+    const label = (n) => (n === 1 ? unit : units)
     const [active, setActive] = useState(null)
     const [showTable, setShowTable] = useState(false)
     const values = data.map(d => d[valueKey])
@@ -36,7 +38,7 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
         <Box borderWidth={1} rounded={'md'} padding={4} position={'relative'}>
             <Text fontSize={'sm'} fontWeight={'semibold'}>{title}</Text>
             <Text fontSize={'xs'} color={'text.secondary'} marginBottom={2}>
-                {total} {unit}{total === 1 ? '' : 's'} in the last {data.length} days · busiest day {peak || '—'}
+                {total} {label(total)} in the last {data.length} days · busiest day {peak || '—'}
             </Text>
 
             <Box position={'relative'} onMouseLeave={() => setActive(null)}>
@@ -75,7 +77,7 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
                         left={`${((PAD.left + active * step + step / 2) / W) * 100}%`}
                         transform={`translateX(${active > data.length * 0.7 ? '-100%' : active < data.length * 0.3 ? '0' : '-50%'})`}
                         bg={'gray.800'} color={'white'} fontSize={'xs'} paddingX={2} paddingY={1} rounded={'md'} whiteSpace={'nowrap'}>
-                        {dayLabel(a.day, true)} · <b>{a[valueKey]}</b> {unit}{a[valueKey] === 1 ? '' : 's'}
+                        {dayLabel(a.day, true)} · <b>{a[valueKey]}</b> {label(a[valueKey])}
                     </Box>}
             </Box>
 
@@ -86,7 +88,7 @@ const DailyBars = ({ title, data, valueKey, unit }) => {
             {showTable &&
                 <Box maxHeight={'220px'} overflowY={'auto'} marginTop={2}>
                     <Table size={'sm'}>
-                        <Thead><Tr><Th>Day</Th><Th isNumeric>{unit}s</Th></Tr></Thead>
+                        <Thead><Tr><Th>Day</Th><Th isNumeric>{units}</Th></Tr></Thead>
                         <Tbody>
                             {[...data].reverse().map(d => (
                                 <Tr key={d.day}><Td>{dayLabel(d.day, true)}</Td><Td isNumeric>{d[valueKey]}</Td></Tr>

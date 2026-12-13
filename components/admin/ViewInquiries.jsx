@@ -8,10 +8,15 @@ const COLORS = { New: 'orange', Replied: 'blue', Closed: 'gray' }
 
 const ViewInquiries = () => {
     const [inquiries, setInquiries] = useState(null)
+    const [failed, setFailed] = useState(false)
 
-    const load = () => api('/api/admin/inquiries')
-        .then(r => setInquiries(r.inquiries))
-        .catch(e => { toast.error(e.message); setInquiries([]) })
+    const load = () => {
+        setFailed(false)
+        setInquiries(null)
+        return api('/api/admin/inquiries')
+            .then(r => setInquiries(r.inquiries))
+            .catch(() => setFailed(true))
+    }
 
     useEffect(() => { load() }, [])
 
@@ -24,6 +29,12 @@ const ViewInquiries = () => {
         }
     }
 
+    if (failed) return (
+        <Stack alignItems={'center'} spacing={3} paddingY={10}>
+            <Text color={'danger.text'} fontSize={'sm'}>Couldn&apos;t load the inquiries. Check your connection and try again.</Text>
+            <Button size={'sm'} onClick={load}>Try again</Button>
+        </Stack>
+    )
     if (!inquiries) return <Spinner />
     if (!inquiries.length) return <Text>No inquiries yet.</Text>
 

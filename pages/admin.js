@@ -64,7 +64,7 @@ const Admin = () => {
 				</TabList>
 				<TabPanels>
 					<TabPanel>
-						<Dashboard onOpenTab={(name) => setTab(TABS.indexOf(name))} />
+						<Dashboard active={tab === 0} onOpenTab={(name) => setTab(TABS.indexOf(name))} />
 					</TabPanel>
 					<TabPanel>
 						<AdminProducts />
