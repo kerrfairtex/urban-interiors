@@ -15,7 +15,7 @@ import Meta from "../components/meta/Meta";
 import ViewOrders from "../components/admin/ViewOrders";
 import ViewInquiries from "../components/admin/ViewInquiries";
 import AdminLogin, { AdminSessionPending, NoAdminAccess } from "../components/admin/AdminLogin";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 const Admin = () => {
@@ -25,10 +25,14 @@ const Admin = () => {
 	const [tab, setTab] = useState(0)
 	// Wide screens: tabs share the row. Narrower: natural widths, and the row scrolls sideways.
 	const fitted = useBreakpointValue({ base: false, xl: true })
+	// The server always renders "checking", but the browser may already hold a saved session.
+	// Render "checking" first here too, so the page matches the server's HTML, then switch.
+	const [mounted, setMounted] = useState(false)
+	useEffect(() => setMounted(true), [])
 
 	// Signed out: the admin sign-in (no sign-up). Signed-in customers: "Admins only".
 	// The API also rejects non-admins; this just keeps the page hidden from them.
-	if (!profile.isLoaded) return <AdminSessionPending failed={!!profile.checkFailed} />
+	if (!mounted || !profile.isLoaded) return <AdminSessionPending failed={mounted && !!profile.checkFailed} />
 	if (profile.isEmpty) return <AdminLogin />
 	if (!isAdmin) return <NoAdminAccess email={profile.email} />
 
