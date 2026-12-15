@@ -364,6 +364,17 @@ const ProductDetail =
         const inquiry = useDisclosure()
         const [selection, setSelection] = useState({})
         const [adding, setAdding] = useState(false)
+        // Whether the cart button in the page is on screen; if not, phones get a fixed copy.
+        // Starts true, so the server's HTML and the first render have no fixed copy.
+        const cartButtonRef = useRef(null)
+        const [cartButtonInView, setCartButtonInView] = useState(true)
+        useEffect(() => {
+            const el = cartButtonRef.current
+            if (!el || typeof IntersectionObserver === 'undefined') return
+            const io = new IntersectionObserver(([entry]) => setCartButtonInView(entry.isIntersecting || entry.boundingClientRect.top < 0))
+            io.observe(el)
+            return () => io.disconnect()
+        }, [product?.pid])
 
         useEffect(() => {
             if (pid) getProduct(pid)
@@ -424,6 +435,22 @@ const ProductDetail =
             await addToCart(pid, sel, cart)
             setAdding(false)
         }
+
+        const cartButton = cartProduct && sameAsCart ?
+            <Button w={'full'} size={'lg'} leftIcon={<ShoppingCart size={20} weight={'bold'} />} onClick={() => router.push('/cart')}>
+                Go to cart
+            </Button>
+            :
+            <Button w={'full'} size={'lg'} isLoading={adding} onClick={handleAdd}>
+                {/* Price at the end, so it's in view next to the button after scrolling the options */}
+                <Flex as={'span'} w={'full'} justifyContent={'space-between'} alignItems={'center'} gap={3}>
+                    <Flex as={'span'} alignItems={'center'} gap={2}>
+                        <ShoppingCart size={20} weight={'bold'} aria-hidden />
+                        {cartProduct ? 'Update cart' : 'Add to cart'}
+                    </Flex>
+                    <Text as={'span'} sx={{ fontVariantNumeric: 'tabular-nums' }}>{peso(price)}</Text>
+                </Flex>
+            </Button>
 
         const missingViews = VIEW_SLOTS.filter(v => v.key !== 'detail' && !details.views?.[v.key]).length > 0
 
@@ -559,26 +586,16 @@ const ProductDetail =
                                         </HStack>
                                     </HStack>}
 
-                                {/* Phones: stays in reach just above the tab bar while scrolling the options. */}
-                                <Box w={'full'} position={{ base: 'sticky', lg: 'static' }} zIndex={'docked'}
-                                    bottom={'calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px)'}
-                                    rounded={'md'} boxShadow={{ base: '0 6px 20px rgba(43, 29, 20, 0.18)', lg: 'none' }}>
-                                {cartProduct && sameAsCart ?
-                                    <Button w={'full'} size={'lg'} leftIcon={<ShoppingCart size={20} weight={'bold'} />} onClick={() => router.push('/cart')}>
-                                        Go to cart
-                                    </Button>
-                                    :
-                                    <Button w={'full'} size={'lg'} isLoading={adding} onClick={handleAdd}>
-                                        {/* Price at the end, so it's in view next to the button after scrolling the options */}
-                                        <Flex as={'span'} w={'full'} justifyContent={'space-between'} alignItems={'center'} gap={3}>
-                                            <Flex as={'span'} alignItems={'center'} gap={2}>
-                                                <ShoppingCart size={20} weight={'bold'} aria-hidden />
-                                                {cartProduct ? 'Update cart' : 'Add to cart'}
-                                            </Flex>
-                                            <Text as={'span'} sx={{ fontVariantNumeric: 'tabular-nums' }}>{peso(price)}</Text>
-                                        </Flex>
-                                    </Button>}
-                                </Box>
+                                <Box ref={cartButtonRef} w={'full'}>{cartButton}</Box>
+
+                                {/* Phones: the same button, fixed just above the tab bar while the one
+                                    above is out of view (e.g. while scrolling the options). */}
+                                {!cartButtonInView &&
+                                    <Box display={{ base: 'block', lg: 'none' }} position={'fixed'} zIndex={'sticky'}
+                                        left={4} right={4} bottom={'calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px)'}
+                                        rounded={'md'} boxShadow={'0 8px 24px rgba(43, 29, 20, 0.22)'}>
+                                        {cartButton}
+                                    </Box>}
 
                                 <Button
                                     as={'a'}
