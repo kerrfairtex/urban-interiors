@@ -1,5 +1,6 @@
 import { db, isUuid, toProduct } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
+import { productPaths, refreshPages } from '../../../lib/refreshPages'
 import { isStoredImage } from '../../../lib/storage'
 import { AddProductValidation } from '../../../utils/validate'
 import { sanitizeDetails } from '../../../utils/productOptions'
@@ -65,6 +66,7 @@ export default withUser(async (req, res) => {
                     ${product.width}, ${product.length}, ${product.height},
                     ${product.images}, ${product.desc}, ${JSON.stringify(product.details)}::jsonb, ${product.hidden})
             RETURNING *`
+        await refreshPages(res, productPaths(rows[0]))
         return res.status(201).json({ product: toProduct(rows[0]) })
     }
 
@@ -78,6 +80,7 @@ export default withUser(async (req, res) => {
             const rows = await sql`UPDATE products SET hidden = ${!!req.body.hidden}, updated_at = now()
                                    WHERE id = ${id} RETURNING *`
             if (!rows.length) return res.status(404).json({ error: 'Product not found' })
+            await refreshPages(res, productPaths(rows[0]))
             return res.status(200).json({ product: toProduct(rows[0]) })
         }
         // Swapping one photo for another stored copy (e.g. an old Blob photo for its smaller
@@ -97,6 +100,7 @@ export default withUser(async (req, res) => {
             const details = row.details?.views ? { ...row.details, views } : row.details
             const rows = await sql`UPDATE products SET images = ${images}, details = ${JSON.stringify(details || {})}::jsonb
                                    WHERE id = ${id} RETURNING *`
+            await refreshPages(res, productPaths(rows[0]))
             return res.status(200).json({ product: toProduct(rows[0]) })
         }
         // A full edit. Existing orders keep the price they were placed at; carts reprice automatically.
@@ -115,14 +119,17 @@ export default withUser(async (req, res) => {
                 updated_at = now()
             WHERE id = ${id}
             RETURNING *`
+        // Its old category's list too, if it moved.
+        await refreshPages(res, [...productPaths(rows[0]), ...productPaths(current[0])])
         return res.status(200).json({ product: toProduct(rows[0]) })
     }
 
     // Removes the product for good. Past orders keep their own copy of the item;
     // inquiries keep the product name. Uploaded photos stay in Blob storage.
     if (req.method === 'DELETE') {
-        const rows = await sql`DELETE FROM products WHERE id = ${id} RETURNING id`
+        const rows = await sql`DELETE FROM products WHERE id = ${id} RETURNING id, category`
         if (!rows.length) return res.status(404).json({ error: 'Product not found' })
+        await refreshPages(res, productPaths(rows[0]))
         return res.status(200).json({ ok: true })
     }
 

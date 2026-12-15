@@ -1,6 +1,7 @@
 import { db } from '../../../lib/db'
 import { withUser } from '../../../lib/auth'
 import { isStoredImage } from '../../../lib/storage'
+import { refreshPages } from '../../../lib/refreshPages'
 import { RESERVED_SLUGS, slugify } from '../../../utils/categories'
 
 
@@ -34,6 +35,7 @@ export default withUser(async (req, res) => {
             VALUES (${slug}, ${title}, ${image}, (SELECT COALESCE(max(position), -1) + 1 FROM categories))
             ON CONFLICT (slug) DO NOTHING RETURNING slug`
         if (!rows.length) return res.status(409).json({ error: 'A category with that name already exists' })
+        await refreshPages(res, [`/${slug}`])
         return res.status(201).json({ categories: await list(sql) })
     }
 
@@ -65,6 +67,8 @@ export default withUser(async (req, res) => {
         }
         const hidden = b.hidden !== undefined ? !!b.hidden : c.hidden
         await sql`UPDATE categories SET title = ${title}, image = ${image}, hidden = ${hidden} WHERE slug = ${slug}`
+        // Its page shows the title, and turns into "Page not found" while hidden.
+        await refreshPages(res, [`/${slug}`, '/gallery'])
         return res.status(200).json({ categories: await list(sql) })
     }
 
@@ -77,6 +81,7 @@ export default withUser(async (req, res) => {
             })
         }
         await sql`DELETE FROM categories WHERE slug = ${slug}`
+        await refreshPages(res, [`/${slug}`])
         return res.status(200).json({ categories: await list(sql) })
     }
 

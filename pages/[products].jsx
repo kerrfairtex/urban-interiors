@@ -34,14 +34,14 @@ import {
 import { useRouter } from 'next/router'
 import { CaretRight, FunnelSimple } from 'phosphor-react'
 import { useEffect, useRef, useState } from 'react'
-import { connect, useSelector } from 'react-redux'
+import { connect, useDispatch, useSelector } from 'react-redux'
 import Link from 'next/link'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.min.css'
 
 import noProduct from '../public/no_product.png'
 import ProductItem from '../components/product/ProductItem'
-import { countLabel, getProducts, getProductsByColor, getProductsByPrice, hasList } from '../store/productsReducer'
+import { countLabel, fetchProducts as setProductList, getProducts, getProductsByColor, getProductsByPrice, hasList, listFromPage } from '../store/productsReducer'
 import Image from 'next/image'
 import { titleFor, useCategories } from '../utils/categories'
 import Meta from '../components/meta/Meta';
@@ -235,7 +235,7 @@ const FilterDrawer = ({ isOpen, onClose, btnRef, cat, lastVisible, fetchProducts
 // Chakra's RangeSlider takes one label per thumb.
 const PRICE_THUMB_LABELS = ['Minimum price', 'Maximum price']
 
-const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
+const Products = ({ initialList, getProducts, getProductsByColor, getProductsByPrice }) => {
     const router = useRouter()
     const categories = useCategories()
     const categoryTitle = (slug) => titleFor(categories, slug)
@@ -245,14 +245,26 @@ const Products = ({ getProducts, getProductsByColor, getProductsByPrice }) => {
     const buttonDrawerRef = useRef()
     const containerRef = useRef(null)
 
-    const products = useSelector((state) => state.products)
+    const dispatch = useDispatch()
+    const stored = useSelector((state) => state.products)
+    const storeReady = hasList(stored, path)
+    // The first page of this category comes built into the page, so its photos start loading
+    // with the HTML. Until the store holds this list, show that page; the store then takes it
+    // over, and "Load more" and the filters carry on from there as before.
+    // Once the store holds anything for this category (this list, a filter, "Load more", or an
+    // error), it is what's shown.
+    const builtIn = initialList && initialList.category === path ? listFromPage(initialList) : null
+    const storeHasCategory = stored.category === path && (stored.isLoaded || stored.isFetching || !!stored.error)
+    const products = storeHasCategory || !builtIn ? stored : builtIn
     const { isLoading, isFetching, isLoaded, error, data, lastVisible, endOfData, filter, total } = products
-    const listReady = hasList(products, path)
+    const listReady = storeHasCategory ? storeReady : !!builtIn
 
     // Coming back to this category (e.g. with Back) keeps the list already loaded, so the page
     // is as long as before and the browser can return to the same spot.
     useEffect(() => {
-        if (!listReady) getProducts(path, {}, null)
+        if (storeReady) return
+        if (builtIn) dispatch(setProductList(builtIn))
+        else getProducts(path, {}, null)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [path, getProducts])
 
@@ -438,18 +450,37 @@ export const matchDispatchToProps = dispatch => {
     }
 }
 
-// Unknown addresses (typos, removed pages, old links) get a real "Page not found"
-// instead of an empty category page. On a database error, fall back to the page.
-export const getServerSideProps = async ({ params }) => {
+// Built ahead of time for every visible category, and refreshed at most every minute (and
+// right after admin edits to its products or the category), so no visitor waits for a build.
+// The first page of products is built in, so their photos start loading with the page.
+// Unknown or hidden addresses (typos, removed pages, old links) get a real "Page not found".
+export const getStaticPaths = async () => {
     try {
         const { db } = await import('../lib/db')
         const sql = await db()
-        const rows = await sql`SELECT 1 FROM categories WHERE slug = ${String(params.products)} AND NOT hidden`
-        if (!rows.length) return { notFound: true }
+        const rows = await sql`SELECT slug FROM categories WHERE NOT hidden`
+        return { paths: rows.map(r => ({ params: { products: r.slug } })), fallback: 'blocking' }
     } catch (e) {
-        console.error(e)
+        // No database during this build (e.g. on a local machine): each page is built on its first visit.
+        console.error('Category list failed during build:', e.message)
+        return { paths: [], fallback: 'blocking' }
     }
-    return { props: {} }
+}
+
+// If a refresh fails (e.g. the database is unreachable), the error is thrown on purpose:
+// Next.js then keeps serving the last good page instead of a broken one.
+export const getStaticProps = async ({ params }) => {
+    const slug = String(params.products)
+    const { db } = await import('../lib/db')
+    const { listProducts } = await import('../lib/productList')
+    const sql = await db()
+    const rows = await sql`SELECT 1 FROM categories WHERE slug = ${slug} AND NOT hidden`
+    if (!rows.length) return { notFound: true, revalidate: 60 }
+    const page = await listProducts(sql, { category: slug })
+    return {
+        props: { initialList: JSON.parse(JSON.stringify({ category: slug, ...page })) },
+        revalidate: 60
+    }
 }
 
 export default connect(null, matchDispatchToProps)(Products)

@@ -691,42 +691,57 @@ const productJsonLd = (product, { site, url, categoryTitle }) => {
     return JSON.stringify([product_, crumbs]).replace(/</g, '\\u003c')
 }
 
-// Link-preview tags for Messenger/Facebook. The page itself renders in the browser,
-// so the product is loaded here too and _app writes the og: tags into the HTML.
-export const getServerSideProps = async ({ params, req }) => {
+// Built ahead of time for every visible product, and refreshed at most every minute (and
+// right after the product is edited in admin), so no visitor waits for a build. The page shows
+// this copy at once and also re-reads the product in the browser. The product is loaded here
+// for the link-preview tags (Messenger/Facebook), which _app writes into the HTML.
+export const getStaticPaths = async () => {
     try {
-        const { db, isUuid, toProduct } = await import('../../lib/db')
-        if (!isUuid(params.product)) return { notFound: true }
+        const { db } = await import('../../lib/db')
         const sql = await db()
-        const rows = await sql`SELECT * FROM products WHERE id = ${params.product} AND NOT hidden`
-        if (!rows.length) return { notFound: true }
-        const product = toProduct(rows[0])
-        // Same product under the wrong category (old link, or category changed): send to the right address.
-        if (product.category && product.category !== params.products)
-            return { redirect: { destination: `/${encodeURIComponent(product.category)}/${params.product}`, permanent: true } }
-        const { siteUrl } = await import('../../lib/site')
-        const site = siteUrl(req)
-        const image = (product.images || [])[0] || ''
-        const url = `${site}/${params.products}/${params.product}`
-        const { getContent } = await import('../../lib/settings')
-        return {
-            props: {
-                content: await getContent(sql),
-                initialProduct: JSON.parse(JSON.stringify(product)),
-                jsonLd: productJsonLd(product, {
-                    site, url, categoryTitle: (await sql`SELECT title FROM categories WHERE slug = ${product.category}`)[0]?.title
-                }),
-                og: {
-                    title: `${product.productName} - ${priceLabel(product)}`,
-                    description: (product.desc || '').slice(0, 200),
-                    image: !image ? '' : /^https?:\/\//.test(image) ? image : `${site}${image}`,
-                    url
-                }
-            }
-        }
+        const rows = await sql`SELECT p.id, p.category FROM products p WHERE NOT p.hidden`
+        return { paths: rows.map(r => ({ params: { products: r.category, product: r.id } })), fallback: 'blocking' }
     } catch (e) {
-        console.error(e)
-        return { props: {} }
+        // No database during this build (e.g. on a local machine): each page is built on its first visit.
+        console.error('Product list failed during build:', e.message)
+        return { paths: [], fallback: 'blocking' }
+    }
+}
+
+// If a refresh fails (e.g. the database is unreachable), the error is thrown on purpose:
+// Next.js then keeps serving the last good page instead of a broken one.
+export const getStaticProps = async ({ params }) => {
+    const { db, isUuid, toProduct } = await import('../../lib/db')
+    if (!isUuid(params.product)) return { notFound: true }
+    const sql = await db()
+    const rows = await sql`SELECT * FROM products WHERE id = ${params.product} AND NOT hidden`
+    if (!rows.length) return { notFound: true, revalidate: 60 }
+    const product = toProduct(rows[0])
+    // Same product under the wrong category (old link, or category changed): send to the right address.
+    if (product.category && product.category !== params.products)
+        return { redirect: { destination: `/${encodeURIComponent(product.category)}/${params.product}`, permanent: true }, revalidate: 60 }
+    const { builtSiteUrl } = await import('../../lib/site')
+    const site = builtSiteUrl()
+    const image = (product.images || [])[0] || ''
+    const url = `${site}/${params.products}/${params.product}`
+    const { getContent } = await import('../../lib/settings')
+    const [content, categoryRows] = await Promise.all([
+        getContent(sql),
+        sql`SELECT title FROM categories WHERE slug = ${product.category}`
+    ])
+    return {
+        props: {
+            content,
+            initialProduct: JSON.parse(JSON.stringify(product)),
+            jsonLd: productJsonLd(product, { site, url, categoryTitle: categoryRows[0]?.title }),
+            og: {
+                title: `${product.productName} - ${priceLabel(product)}`,
+                description: (product.desc || '').slice(0, 200),
+                image: !image ? '' : /^https?:\/\//.test(image) ? image : `${site}${image}`,
+                url
+            }
+        },
+        revalidate: 60
     }
 }
 

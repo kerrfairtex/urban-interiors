@@ -92,6 +92,21 @@ const loadProducts = (action, params, prevData = {}) => {
     }
 }
 
+// The store's shape for a first page of products built into a page ({ category, products,
+// total, nextOffset, endOfData }, as listProducts returns it), unfiltered.
+export const listFromPage = ({ category, products, total, nextOffset, endOfData }) => ({
+    ...dataState,
+    category,
+    isLoading: false,
+    isFetching: false,
+    isLoaded: true,
+    data: Object.fromEntries(products.map(p => [p.pid, p])),
+    lastVisible: nextOffset,
+    total: total ?? null,
+    endOfData,
+    filter: {}
+})
+
 // "Showing 20 of 486 pieces", or "486 pieces" once all are shown.
 export const countLabel = (shown, total) => {
     const all = total ?? shown
