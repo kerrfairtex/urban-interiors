@@ -14,9 +14,12 @@ const checkCategory = async (sql, slug) => {
     return rows.length ? { value: String(slug) } : { error: 'Choose a category from the list' }
 }
 
-// The home page shows the newest photos ("Recent work") and the banner photos: rebuild it after a change.
+// The gallery page, and the home page's newest photos ("Recent work") and banner, are built
+// ahead of time: rebuild both after a change so it shows right away.
 const refreshHome = async (res) => {
-    try { await res.revalidate('/') } catch (e) { console.error('Revalidate / failed:', e.message) }
+    const pages = ['/', '/gallery']
+    const results = await Promise.allSettled(pages.map(p => res.revalidate(p)))
+    results.forEach((r, i) => r.status === 'rejected' && console.error(`Revalidate ${pages[i]} failed:`, r.reason?.message))
 }
 
 // Admin: gallery photos - add (uploaded to storage first), edit caption and category,

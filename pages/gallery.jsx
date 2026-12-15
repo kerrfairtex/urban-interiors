@@ -133,27 +133,34 @@ const Gallery = ({ photos = [], categories = {} }) => {
     )
 }
 
-export const getServerSideProps = async ({ res }) => {
+// Built ahead of time and refreshed at most every minute (and right after admin gallery edits),
+// so no visitor waits for the page to be built. If a refresh fails (e.g. the database is
+// unreachable), the error is thrown on purpose: Next.js then keeps serving the last good page
+// instead of caching an empty gallery. Only during a build (no page to keep yet, or no
+// database on a local machine) does it fall back to an empty page, refreshed within a minute.
+export const getStaticProps = async () => {
+    let photos, cats, content
     try {
         const { db } = await import('../lib/db')
         const { getContent } = await import('../lib/settings')
         const sql = await db()
-        const [photos, cats, content] = await Promise.all([
+        ;[photos, cats, content] = await Promise.all([
             sql`SELECT id, url, caption, category FROM gallery_photos ORDER BY position, created_at`,
             sql`SELECT slug, title, hidden FROM categories ORDER BY position, title`,
             getContent(sql)
         ])
-        res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600')
-        return {
-            props: {
-                content,
-                photos,
-                categories: Object.fromEntries(cats.map(c => [c.slug, { title: c.title, hidden: c.hidden }]))
-            }
-        }
     } catch (e) {
-        console.error(e)
-        return { props: { photos: [], categories: {} } }
+        if (process.env.NEXT_PHASE !== 'phase-production-build') throw e
+        console.error('Gallery load failed during build:', e.message)
+        return { props: { photos: [], categories: {} }, revalidate: 60 }
+    }
+    return {
+        props: {
+            content,
+            photos,
+            categories: Object.fromEntries(cats.map(c => [c.slug, { title: c.title, hidden: c.hidden }]))
+        },
+        revalidate: 60
     }
 }
 

@@ -26,7 +26,7 @@ export default withUser(async (req, res) => {
         const { content, error } = cleanContent(req.body.content, { strict: true })
         if (error) return res.status(400).json({ error })
         await setSetting(sql, 'content', content)
-        const pages = ['/', '/about', '/contact']
+        const pages = ['/', '/about', '/contact', '/gallery']
         const results = await Promise.allSettled(pages.map(p => res.revalidate(p)))
         results.forEach((r, i) => r.status === 'rejected' && console.error(`Revalidate ${pages[i]} failed:`, r.reason?.message))
         return res.status(200).json({ content })
