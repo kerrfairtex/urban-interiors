@@ -691,22 +691,13 @@ const productJsonLd = (product, { site, url, categoryTitle }) => {
     return JSON.stringify([product_, crumbs]).replace(/</g, '\\u003c')
 }
 
-// Built ahead of time for every visible product, and refreshed at most every minute (and
-// right after the product is edited in admin), so no visitor waits for a build. The page shows
-// this copy at once and also re-reads the product in the browser. The product is loaded here
-// for the link-preview tags (Messenger/Facebook), which _app writes into the HTML.
-export const getStaticPaths = async () => {
-    try {
-        const { db } = await import('../../lib/db')
-        const sql = await db()
-        const rows = await sql`SELECT p.id, p.category FROM products p WHERE NOT p.hidden`
-        return { paths: rows.map(r => ({ params: { products: r.category, product: r.id } })), fallback: 'blocking' }
-    } catch (e) {
-        // No database during this build (e.g. on a local machine): each page is built on its first visit.
-        console.error('Product list failed during build:', e.message)
-        return { paths: [], fallback: 'blocking' }
-    }
-}
+// Each product page is built on its first visit (not during deploys: the build runs far from
+// the database, so ~500 pages added minutes to every deploy), then kept and refreshed at most
+// every minute (and right after the product is edited in admin), so later visitors never wait
+// for a build. The page shows this copy at once and also re-reads the product in the browser.
+// The product is loaded here for the link-preview tags (Messenger/Facebook), which _app
+// writes into the HTML.
+export const getStaticPaths = async () => ({ paths: [], fallback: 'blocking' })
 
 // If a refresh fails (e.g. the database is unreachable), the error is thrown on purpose:
 // Next.js then keeps serving the last good page instead of a broken one.
