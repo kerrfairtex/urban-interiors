@@ -46,7 +46,9 @@ const CategoryItem = ({ catImg, cover, catTitle, slug }) => (
                 justifyContent={'center'}
                 sx={{ aspectRatio: '4 / 3' }}>
                 {cover
-                    ? <ChakraImage src={cover} alt={''} position={'absolute'} inset={0} boxSize={'full'} objectFit={'cover'}
+                    // Below the banner, so it loads only when scrolled near (some old covers are 1 MB+).
+                    ? <ChakraImage src={cover} alt={''} loading={'lazy'} decoding={'async'}
+                        position={'absolute'} inset={0} boxSize={'full'} objectFit={'cover'}
                         transition={'transform .5s ease'} _groupHover={{ transform: 'scale(1.04)' }}
                         sx={{ '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
                     : catImg && <Image src={catImg} alt={''} width={72} className={'line-icon'} />}

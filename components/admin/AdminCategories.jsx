@@ -4,7 +4,7 @@ import {
     AlertDialog, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay,
     Badge, Box, Button, Flex, FormControl, FormHelperText, HStack, IconButton, Image, Input, Spinner, Text, Tooltip, VStack
 } from '@chakra-ui/react'
-import { ArrowDown, ArrowUp, Check, ImageSquare, PencilSimple, Plus, X } from 'phosphor-react'
+import { ArrowDown, ArrowUp, Check, CloudArrowUp, ImageSquare, PencilSimple, Plus, X } from 'phosphor-react'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -12,6 +12,7 @@ import { setAdminCategories } from './useAdminCategories'
 import { api } from '../../utils/api'
 import { refreshCategories, RESERVED_SLUGS, slugify } from '../../utils/categories'
 import { uploadImage } from '../../utils/uploadImage'
+import { copyToSupabase, isPhotoToMove } from '../../utils/moveOldPhoto'
 
 const AdminCategories = () => {
     const [categories, setCategories] = useState(null)
@@ -21,6 +22,7 @@ const AdminCategories = () => {
     const [busy, setBusy] = useState(null)
     const [renaming, setRenaming] = useState(null) // { slug, title }
     const [deleting, setDeleting] = useState(null)
+    const [moving, setMoving] = useState('') // progress text while moving old cover photos
     const cancelRef = useRef()
     const fileInputs = useRef({})
 
@@ -77,6 +79,29 @@ const AdminCategories = () => {
         }
     }
 
+    // Moves old Blob cover photos to Supabase Storage, one at a time, in this browser: download,
+    // shrink (uploadImage does that), upload, then point the category at the new copy.
+    // The Blob originals are left in place as a backup.
+    const moveOldCovers = async () => {
+        const old = categories.filter(c => isPhotoToMove(c.image))
+        let moved = 0
+        const failed = []
+        for (const [i, c] of old.entries()) {
+            setMoving(`Moving ${i + 1} of ${old.length}…`)
+            try {
+                const url = await copyToSupabase(c.image, `categories/${c.slug}`)
+                const { categories: next } = await api('/api/admin/categories', { method: 'PATCH', body: { slug: c.slug, image: url } })
+                apply(next)
+                moved++
+            } catch (e) {
+                failed.push(e.message)
+            }
+        }
+        setMoving('')
+        if (moved) toast.info(`${moved} cover photo${moved === 1 ? '' : 's'} moved to Supabase and made smaller.`)
+        if (failed.length) toast.error(`${failed.length} cover photo${failed.length === 1 ? '' : 's'} couldn’t be moved (${failed[0]}). Try again.`)
+    }
+
     const newSlug = slugify(newTitle)
     const slugTaken = newSlug && (RESERVED_SLUGS.includes(newSlug) || (categories || []).some(c => c.slug === newSlug))
 
@@ -109,6 +134,28 @@ const AdminCategories = () => {
                     </FormHelperText>
                 </FormControl>
             </Box>
+
+            {(() => {
+                const n = categories.filter(c => isPhotoToMove(c.image)).length
+                if (!n) return null
+                return (
+                    <Box borderWidth={1} rounded={'md'} padding={4} bg={'bg.muted'}>
+                        <Text fontSize={'sm'} fontWeight={'semibold'}>
+                            {n} cover photo{n === 1 ? ' is' : 's are'} not in Supabase yet
+                        </Text>
+                        <Text fontSize={'xs'} color={'text.secondary'} marginTop={1} marginBottom={3}>
+                            Older covers are large files (over 1 MB each) and slow the homepage down on phones.
+                            Moving them saves a smaller copy in Supabase; the photos look the same.
+                            Keep this page open until it finishes.
+                        </Text>
+                        <Button size={'sm'} leftIcon={<CloudArrowUp size={16} />} textTransform={'none'}
+                            isLoading={!!moving} loadingText={moving} isDisabled={!!busy}
+                            onClick={moveOldCovers}>
+                            Move {n} cover photo{n === 1 ? '' : 's'} to Supabase
+                        </Button>
+                    </Box>
+                )
+            })()}
 
             <Text fontSize={'sm'} color={'text.secondary'}>
                 The order below is the order in the menu, on the homepage and in the shop filter.
