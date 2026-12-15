@@ -115,7 +115,7 @@ const Contact = () => {
                 <Box bg={'bg.surface'} borderWidth={1} rounded={'lg'} padding={{ base: 5, md: 8 }}>
                     {sent
                         ? <VStack spacing={3} paddingY={10} textAlign={'center'}>
-                            <Icon as={CheckCircle} boxSize={12} color={'green.500'} weight={'fill'} />
+                            <Icon as={CheckCircle} boxSize={12} color={'accent.text'} weight={'fill'} />
                             <Text fontWeight={'semibold'} fontSize={'lg'}>Message sent. Salamat!</Text>
                             <Text fontSize={'sm'} color={'text.secondary'} maxWidth={'sm'}>
                                 We’ll reply by phone or email. For a faster answer, call or message us on Messenger.

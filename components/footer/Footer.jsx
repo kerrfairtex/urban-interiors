@@ -5,7 +5,7 @@ import { At, Clock, FacebookLogo, InstagramLogo, MapPinLine, Phone, TiktokLogo }
 import { useSelector } from 'react-redux';
 import { contactLinks, useContent } from '../../utils/content';
 
-// Footer link: light text on the umber band, palm green with an underline on hover.
+// Footer link: light text on the umber band, silver with an underline on hover.
 const FooterLink = ({ href, children }) => (
     <Text
         as={Link}

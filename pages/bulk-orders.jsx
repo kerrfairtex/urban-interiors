@@ -109,7 +109,7 @@ const BulkOrders = ({ catalog = [] }) => {
 
             {sentRef
                 ? <VStack spacing={3} marginTop={10} bg={'bg.surface'} borderWidth={1} rounded={'lg'} paddingY={12} paddingX={6} textAlign={'center'}>
-                    <Icon as={CheckCircle} boxSize={12} color={'green.500'} weight={'fill'} />
+                    <Icon as={CheckCircle} boxSize={12} color={'accent.text'} weight={'fill'} />
                     <Text fontWeight={'semibold'} fontSize={'lg'}>Request sent. Salamat!</Text>
                     {sentRef !== 'sent' && <Text fontSize={'sm'}>Your request number: <b>{sentRef}</b></Text>}
                     <Text fontSize={'sm'} color={'text.secondary'} maxWidth={'md'}>

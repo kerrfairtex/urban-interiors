@@ -24,10 +24,10 @@ html[data-theme='dark'] {
   color-scheme: dark;
 }
 
-/* Page-change bar: palm green instead of the library's blue. */
-#nprogress .bar { background: #1E5B3C; height: 3px; }
-#nprogress .peg { box-shadow: 0 0 10px #1E5B3C, 0 0 5px #1E5B3C; }
-#nprogress .spinner-icon { border-top-color: #1E5B3C; border-left-color: #1E5B3C; }
+/* Page-change bar: steel instead of the library's blue. */
+#nprogress .bar { background: #555C66; height: 3px; }
+#nprogress .peg { box-shadow: 0 0 10px #555C66, 0 0 5px #555C66; }
+#nprogress .spinner-icon { border-top-color: #555C66; border-left-color: #555C66; }
 
 /* The installed app and phones: the bottom tab bar's height (components/nav/TabBar.jsx), no
    grey flash when tapping, and no accidental text selection on the tab bar. */

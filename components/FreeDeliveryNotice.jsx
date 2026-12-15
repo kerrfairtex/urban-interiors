@@ -49,9 +49,9 @@ const fade = keyframes`
 `
 
 // Fixed colours (not theme variables), so the truck looks the same in light and dark mode
-// and can't lose its paint if the theme changes. Palm-green box, pine lettering, umber cab.
-const BOX = '#1E5B3C'
-const LETTERING = '#F3EADB'
+// and can't lose its paint if the theme changes. Silver box, umber lettering, umber cab.
+const BOX = '#C9CDD3'
+const LETTERING = '#2B1D14'
 const DARK = '#2B1D14'
 
 const Wheel = ({ cx, moving }) => (

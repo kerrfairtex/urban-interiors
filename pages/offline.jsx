@@ -16,7 +16,7 @@ const Offline = () => (
             This page needs a connection. Pages you’ve opened before still work, and your cart is
             saved for when you’re back online.
         </Text>
-        <Button colorScheme={'brand'} textTransform={'none'} onClick={() => window.location.reload()}>
+        <Button textTransform={'none'} onClick={() => window.location.reload()}>
             Try again
         </Button>
     </VStack>

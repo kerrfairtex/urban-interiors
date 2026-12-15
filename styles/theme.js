@@ -11,7 +11,7 @@ const config = {
 // fixed colours, so they work in both modes.
 //
 // The palette comes from the Ronda workshop itself: planed pine and shavings for the
-// light surfaces, varnish umber for text, and the green of the palms around the yard
+// light surfaces, varnish umber for text, and the brushed silver of the tools and hardware
 // for anything you can press. Dark mode is the shade under the corrugated roof.
 const semanticTokens = {
     colors: {
@@ -32,13 +32,19 @@ const semanticTokens = {
         'text.muted': { default: '#86725F', _dark: '#A8987F' },
         'text.onInverse': { default: '#F3EADB', _dark: '#F3EADB' },
         'text.onInverseMuted': { default: '#C7B8A2', _dark: '#A8987F' },
-        // Palm green: buttons, links, focus rings, the selected tab.
+        // Silver for buttons (with umber text on them); a darker steel where the accent must
+        // read on its own or carry white text: links, focus rings, the selected tab, badges,
+        // the order timeline.
+        'accent.button': { default: '#D3D7DD', _dark: '#C9CDD3' },
+        'accent.buttonHover': { default: '#C2C7CE', _dark: '#B5BAC2' },
+        'accent.buttonBorder': { default: '#AEB4BC', _dark: '#AEB4BC' },
+        'accent.onButton': { default: '#2B1D14', _dark: '#2B1D14' },
         'accent.solid': { default: 'brand.600', _dark: 'brand.500' },
         'accent.solidHover': { default: 'brand.700', _dark: 'brand.400' },
         'accent.text': { default: 'brand.600', _dark: 'brand.200' },
         'accent.onInverse': { default: 'brand.200', _dark: 'brand.200' },
-        'accent.subtle': { default: 'brand.50', _dark: 'rgba(124, 198, 154, 0.14)' },
-        'success.text': { default: 'green.700', _dark: 'green.300' },
+        'accent.subtle': { default: 'brand.50', _dark: 'rgba(205, 209, 215, 0.12)' },
+        'success.text': { default: 'brand.700', _dark: 'brand.200' },
         'danger.text': { default: 'red.600', _dark: 'red.300' },
         'danger.subtle': { default: 'red.50', _dark: 'rgba(245, 101, 101, 0.12)' },
         'danger.border': { default: 'red.200', _dark: 'red.800' },
@@ -83,19 +89,19 @@ export const theme = extendTheme({
         '2xl': '12px'
     },
     colors: {
-        // Palm green. 600 is the brand colour on light surfaces (white text on it passes AA);
-        // 200 is for text on the dark footer and in dark mode.
+        // Silver to steel. 200 is the silver itself (also text on the dark footer and in dark
+        // mode); 500 and 600 are steel, dark enough for white text (AA) and for links on white.
         brand: {
-            50: '#EAF3EC',
-            100: '#CFE5D6',
-            200: '#9FD0B0',
-            300: '#6FB78A',
-            400: '#4A9A6A',
-            500: '#2F7A52',
-            600: '#1E5B3C',
-            700: '#164A30',
-            800: '#103924',
-            900: '#0A2718'
+            50: '#F4F5F7',
+            100: '#E6E8EC',
+            200: '#CDD1D7',
+            300: '#B0B6BE',
+            400: '#8E959F',
+            500: '#6B737E',
+            600: '#555C66',
+            700: '#434950',
+            800: '#31363C',
+            900: '#212428'
         }
     },
     components: {
@@ -114,16 +120,20 @@ export const theme = extendTheme({
                     if (colorScheme && colorScheme !== 'gray') return base.components.Button.variants.solid(props)
                     return {
                         fontSize: size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md',
-                        bg: 'accent.solid',
-                        color: 'white',
+                        // Brushed silver: a light sheen at the top, umber lettering.
+                        bg: 'accent.button',
+                        bgImage: 'linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 60%)',
+                        color: 'accent.onButton',
+                        border: '1px solid',
+                        borderColor: 'accent.buttonBorder',
                         paddingX: size === 'xs' ? 2 : size === 'sm' ? 3 : 8,
                         paddingY: size === 'xs' || size === 'sm' ? undefined : 6,
                         textAlign: 'center',
                         _hover: {
-                            bg: 'accent.solidHover',
-                            _disabled: { bg: 'accent.solid' }
+                            bg: 'accent.buttonHover',
+                            _disabled: { bg: 'accent.button' }
                         },
-                        _active: { bg: 'accent.solidHover', transform: 'translateY(1px)' }
+                        _active: { bg: 'accent.buttonHover', transform: 'translateY(1px)' }
                     }
                 },
                 // Quieter companion to solid: an umber outline.
