@@ -215,6 +215,10 @@ const Cart = () => {
     const delivery = useDelivery()
     const fee = deliveryFee(cart?.totalPrice || 0, delivery)
     const [product, setProduct] = useState([])
+    // The server always renders the spinner, but the browser may already hold a saved session.
+    // Show the spinner first here too, so the page matches the server's HTML, then switch.
+    const [mounted, setMounted] = useState(false)
+    useEffect(() => setMounted(true), [])
 
     useEffect(() => {
         // Ignore answers that arrive after the cart has changed again (out of order on slow
@@ -233,7 +237,7 @@ const Cart = () => {
     }
 
     // The saved cart is restored in the browser; don't flash "empty" before that.
-    if (!sessionLoaded) return <VStack width={'full'} height={'60vh'} justifyContent={'center'}><Spinner /></VStack>
+    if (!mounted || !sessionLoaded) return <VStack width={'full'} height={'60vh'} justifyContent={'center'}><Spinner /></VStack>
 
     return (
         <>
