@@ -67,7 +67,7 @@ const OrderTimeline = ({ status, events = [], compact = false, customerView = tr
                                 <Text
                                     fontSize={'sm'}
                                     fontWeight={isCurrent ? 'bold' : 'medium'}
-                                    color={done ? 'black' : 'gray.500'}>
+                                    color={done ? 'text.primary' : 'text.muted'}>
                                     {step.label}
                                     {done && reachedAt[step.status] &&
                                         <Text as={'span'} fontWeight={'normal'} color={'text.muted'} fontSize={'xs'} marginStart={2}>
