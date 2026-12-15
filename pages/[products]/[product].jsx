@@ -559,6 +559,10 @@ const ProductDetail =
                                         </HStack>
                                     </HStack>}
 
+                                {/* Phones: stays in reach just above the tab bar while scrolling the options. */}
+                                <Box w={'full'} position={{ base: 'sticky', lg: 'static' }} zIndex={'docked'}
+                                    bottom={'calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px)'}
+                                    rounded={'md'} boxShadow={{ base: '0 6px 20px rgba(43, 29, 20, 0.18)', lg: 'none' }}>
                                 {cartProduct && sameAsCart ?
                                     <Button w={'full'} size={'lg'} leftIcon={<ShoppingCart size={20} weight={'bold'} />} onClick={() => router.push('/cart')}>
                                         Go to cart
@@ -574,6 +578,7 @@ const ProductDetail =
                                             <Text as={'span'} sx={{ fontVariantNumeric: 'tabular-nums' }}>{peso(price)}</Text>
                                         </Flex>
                                     </Button>}
+                                </Box>
 
                                 <Button
                                     as={'a'}

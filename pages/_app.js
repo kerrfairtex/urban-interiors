@@ -17,6 +17,7 @@ import Head from 'next/head'
 import { ContentContext } from '../utils/content'
 import NProgress from 'nprogress'
 import { useEffect } from 'react'
+import { initInstallPrompt } from '../utils/installApp'
 
 function MyApp({ Component, pageProps }) {
   // Top loading bar while moving between pages. Set up once (not on every render), and
@@ -32,6 +33,15 @@ function MyApp({ Component, pageProps }) {
       Router.events.off('routeChangeStart', start)
       Router.events.off('routeChangeComplete', done)
       Router.events.off('routeChangeError', done)
+    }
+  }, [])
+
+  // The installable app: the service worker (public/sw.js) and the install offer for the menu.
+  // Only on the live build, so local development always loads fresh files.
+  useEffect(() => {
+    initInstallPrompt()
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(e => console.error('Service worker:', e.message))
     }
   }, [])
 

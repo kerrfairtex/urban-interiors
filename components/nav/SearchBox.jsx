@@ -12,7 +12,7 @@ import { searchProducts } from '../../store/searchReducer'
 // How long to wait after the last key before searching.
 const TYPING_PAUSE_MS = 400
 
-const SearchBox = ({ buttonProps, ...groupProps }) => {
+const SearchBox = ({ buttonProps, autoFocus, ...groupProps }) => {
     const router = useRouter()
     const dispatch = useDispatch()
     const [term, setTerm] = useState('')
@@ -51,6 +51,7 @@ const SearchBox = ({ buttonProps, ...groupProps }) => {
             </InputLeftElement>
             <Input
                 placeholder={'Search entire store here'}
+                autoFocus={autoFocus}
                 fontSize={{ base: 'md', md: 'sm' }}
                 _placeholder={{ fontSize: { base: 'md', md: 'sm' } }}
                 focusBorderColor={'accent.solid'}

@@ -1,12 +1,14 @@
-import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Avatar, Box, Button, Circle, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Flex, HStack, IconButton, Link, Select, Text, Tooltip, useDisclosure, VStack } from '@chakra-ui/react'
+import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Avatar, Box, Button, Circle, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Flex, HStack, IconButton, Link, Select, Text, Tooltip, useBreakpointValue, useDisclosure, VStack } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
-import { AngularLogo, List, ShoppingCart, SignOut, User } from 'phosphor-react'
-import { useEffect, useRef } from 'react'
+import { AngularLogo, CaretLeft, List, MagnifyingGlass, ShoppingCart, SignOut, User, X } from 'phosphor-react'
+import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { signOut } from '../../store/logoutReducer'
 
 import SearchBox from './SearchBox'
+import TabBar from './TabBar'
+import InstallApp from './InstallApp'
 import ThemeToggle from './ThemeToggle'
 import { useCategories } from '../../utils/categories'
 import { authHref } from '../../utils/authReturn'
@@ -24,6 +26,20 @@ const TOP_LINKS = [
 // Pages about the shop, in the menu (☰).
 const MENU_PAGES = [['/about', 'About'], ['/gallery', 'Gallery'], ['/contact', 'Contact']]
 
+// Phones: pages reached from the bottom tab bar have no back arrow; the rest do.
+const TAB_ROOTS = ['/', '/products', '/wishlist', '/cart', '/admin', '/offline']
+
+// Where the back arrow goes when the visitor arrived straight on this page (a shared link),
+// so there's no earlier page in the app to return to.
+const parentOf = (router) => {
+    if (router.pathname === '/[products]/[product]') return `/${router.query.products}`
+    if (router.pathname === '/[products]') return '/products'
+    return '/'
+}
+
+// Set after the first move between pages, so the back arrow knows it can go back.
+let movedInApp = false
+
 const Navbar = () => {
     const CATEGORIES = useCategories()
     const router = useRouter()
@@ -32,12 +48,24 @@ const Navbar = () => {
     const dispatch = useDispatch()
     const { isOpen, onOpen, onClose } = useDisclosure()
     const menuRef = useRef()
+    const [searchOpen, setSearchOpen] = useState(false)
+    // Phones: the menu slides up from the bottom like an app's sheet. Wide screens: from the right.
+    const menuPlacement = useBreakpointValue({ base: 'bottom', lg: 'right' }) || 'right'
+    const showBack = !TAB_ROOTS.includes(router.pathname)
 
-    // Close the menu when a link in it opens another page.
+    // Close the menu and the phone search when a link opens another page.
     useEffect(() => {
-        router.events.on('routeChangeStart', onClose)
-        return () => router.events.off('routeChangeStart', onClose)
+        const closeAll = () => { onClose(); setSearchOpen(false) }
+        const moved = () => { movedInApp = true }
+        router.events.on('routeChangeStart', closeAll)
+        router.events.on('routeChangeComplete', moved)
+        return () => {
+            router.events.off('routeChangeStart', closeAll)
+            router.events.off('routeChangeComplete', moved)
+        }
     }, [router.events, onClose])
+
+    const goBack = () => (movedInApp ? router.back() : router.push(parentOf(router)))
 
     const pageLinks = (
         <VStack alignItems={'start'} w={'full'} spacing={3} pt={2}>
@@ -48,6 +76,7 @@ const Navbar = () => {
                     {label}
                 </Link>
             ))}
+            <Box w={'full'} pt={3}><InstallApp /></Box>
         </VStack>
     )
 
@@ -63,7 +92,19 @@ const Navbar = () => {
                 justifyContent={'space-between'}
                 alignItems={'center'}>
 
+                {showBack &&
+                    <IconButton
+                        aria-label={'Back'}
+                        variant={'ghost'}
+                        color={'text.primary'}
+                        marginStart={-3}
+                        marginEnd={1}
+                        display={{ base: 'inline-flex', lg: 'none' }}
+                        icon={<CaretLeft size={24} weight={'bold'} />}
+                        onClick={goBack} />}
+
                 <HStack
+                    flex={{ base: 1, lg: 'initial' }}
                     spacing={{ base: 2, md: 3 }}
                     alignItems={'center'}
                     flexShrink={0}
@@ -227,11 +268,18 @@ const Navbar = () => {
 
                 <Drawer
                     isOpen={isOpen}
-                    placement={'right'}
+                    placement={menuPlacement}
                     onClose={onClose}
                     finalFocusRef={menuRef}>
                     <DrawerOverlay />
-                    <DrawerContent>
+                    <DrawerContent
+                        {...(menuPlacement === 'bottom' ? {
+                            borderTopRadius: '2xl',
+                            maxHeight: '88vh',
+                            paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)'
+                        } : {})}>
+                        {menuPlacement === 'bottom' &&
+                            <Box alignSelf={'center'} width={10} height={1} rounded={'full'} bg={'border.strong'} marginTop={2} aria-hidden />}
                         <DrawerCloseButton />
                         <DrawerHeader fontFamily={'heading'} fontWeight={700}>Ka Elton Furniture</DrawerHeader>
 
@@ -380,48 +428,18 @@ const Navbar = () => {
                     </DrawerContent>
                 </Drawer>
 
-                {/* Mobile: light/dark switch and the menu button */}
-                <Box
-                    position={'relative'}
-                    alignItems={'center'}
-                    gap={2}
-                    display={{ base: 'flex', lg: 'none' }}>
-                    <ThemeToggle size={'sm'} />
+                {/* Phones and tablets: search and the light/dark switch. Cart, saved pieces and the
+                    menu are in the tab bar along the bottom. */}
+                <HStack spacing={1} display={{ base: 'flex', lg: 'none' }}>
                     <IconButton
-                        aria-label={'Open menu'}
-                        color={'text.primary'}
+                        aria-label={searchOpen ? 'Close search' : 'Search'}
+                        aria-expanded={searchOpen}
                         variant={'ghost'}
-                        justifyContent={'end'}
-                        icon={
-                            <Tooltip
-                                hasArrow
-                                label={'Menu'}
-                                placement={'bottom'}
-                                textColor={'white'}
-                                bgColor={'bg.inverse'}>
-                                <List size={28} weight={'regular'} alt={''} />
-                            </Tooltip>
-                        }
-                        onClick={() => onOpen()} />
-
-                    {
-                        cart && cart.totalItems > 0 &&
-                        <Circle
-                            size='20px'
-                            bg='accent.solid'
-                            color='white'
-                            position={'absolute'}
-                            top={0}
-                            right={-1}>
-
-                            <Text
-                                fontSize={'xs'}
-                                fontWeight={'medium'}>
-                                {cart ? cart.totalItems : 0}
-                            </Text>
-                        </Circle>
-                    }
-                </Box>
+                        color={'text.primary'}
+                        icon={searchOpen ? <X size={22} /> : <MagnifyingGlass size={22} />}
+                        onClick={() => setSearchOpen(o => !o)} />
+                    <ThemeToggle size={'md'} bg={'transparent'} />
+                </HStack>
             </Flex>
 
             {/* Shop collections: a row under the logo; scrolls sideways on small screens. */}
@@ -443,11 +461,15 @@ const Navbar = () => {
                 })}
             </HStack>
 
-            <SearchBox
-                width={'full'}
-                mt={4}
-                display={{ base: 'block', lg: 'none' }}
-                buttonProps={{ wrapper: { mr: '1.3rem' }, button: { paddingX: 10 } }} />
+            {searchOpen &&
+                <SearchBox
+                    width={'full'}
+                    mt={3}
+                    autoFocus
+                    display={{ base: 'block', lg: 'none' }}
+                    buttonProps={{ wrapper: { mr: '1.3rem' }, button: { paddingX: 10 } }} />}
+
+            <TabBar onAccount={onOpen} accountOpen={isOpen} />
         </Flex>
     )
 }

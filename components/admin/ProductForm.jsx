@@ -269,7 +269,7 @@ const ProductForm = ({ product, onSaved, onCancel }) => {
                 setViews={setViews}
             />
 
-            <Box position={'sticky'} bottom={0} bg={'bg.surface'} borderTopWidth={1} paddingY={3} zIndex={1}>
+            <Box position={'sticky'} bottom={{ base: 'calc(var(--tabbar-height) + env(safe-area-inset-bottom))', lg: 0 }} bg={'bg.surface'} borderTopWidth={1} paddingY={3} zIndex={1}>
                 {error && <Text color={'danger.text'} fontSize={'sm'} marginBottom={2} role={'alert'}>{error}</Text>}
                 <HStack>
                     <Button onClick={save} isLoading={!!saving} loadingText={saving} textTransform={'none'} paddingX={8}>

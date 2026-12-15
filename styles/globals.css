@@ -28,3 +28,9 @@ html[data-theme='dark'] {
 #nprogress .bar { background: #1E5B3C; height: 3px; }
 #nprogress .peg { box-shadow: 0 0 10px #1E5B3C, 0 0 5px #1E5B3C; }
 #nprogress .spinner-icon { border-top-color: #1E5B3C; border-left-color: #1E5B3C; }
+
+/* The installed app and phones: the bottom tab bar's height (components/nav/TabBar.jsx), no
+   grey flash when tapping, and no accidental text selection on the tab bar. */
+:root { --tabbar-height: 58px; }
+html { -webkit-tap-highlight-color: transparent; }
+nav[aria-label='App'] { -webkit-user-select: none; user-select: none; }

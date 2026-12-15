@@ -118,7 +118,9 @@ const FreeDeliveryNotice = () => {
     const sub = promo.sub || promo.text.replace(/^Enjoy free delivery /, '').replace(/\.$/, '')
 
     return (
-        <Box position={'fixed'} left={0} right={0} bottom={{ base: 3, md: 5 }} zIndex={'toast'} pointerEvents={'none'}
+        <Box position={'fixed'} left={0} right={0} zIndex={'toast'} pointerEvents={'none'}
+            // Phones: drives just above the tab bar. Wide screens: along the bottom edge.
+            bottom={{ base: 'calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 8px)', lg: 5 }}
             overflow={'hidden'} height={{ base: '108px', md: '142px' }}>
             <Box
                 as={Link}

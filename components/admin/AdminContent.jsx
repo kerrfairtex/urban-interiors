@@ -100,7 +100,7 @@ const AdminContent = () => {
                 </Box>
             ))}
 
-            <Flex position={'sticky'} bottom={0} bg={'bg.surface'} paddingY={3} borderTopWidth={1} gap={3} alignItems={'center'} flexWrap={'wrap'} zIndex={1}>
+            <Flex position={'sticky'} bottom={{ base: 'calc(var(--tabbar-height) + env(safe-area-inset-bottom))', lg: 0 }} bg={'bg.surface'} paddingY={3} borderTopWidth={1} gap={3} alignItems={'center'} flexWrap={'wrap'} zIndex={1}>
                 <Button type={'submit'} isLoading={saving} isDisabled={!changed} textTransform={'none'}>Save site content</Button>
                 {changed && <Button variant={'ghost'} textTransform={'none'} onClick={() => { setDraft(saved); setSaveError('') }}>Undo changes</Button>}
                 {saveError
