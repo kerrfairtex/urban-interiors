@@ -3,7 +3,7 @@ import storage from 'redux-persist/lib/storage'
 import persistReducer from 'redux-persist/lib/persistReducer';
 import persistStore from 'redux-persist/lib/persistStore';
 
-import sessionReducer, { refreshSession } from './sessionReducer';
+import sessionReducer, { refreshSession, signedOut } from './sessionReducer';
 import productsReducer from './productsReducer';
 import productReducer from './productReducer';
 import cartReducer from './cartReducer';
@@ -26,10 +26,13 @@ const combinedReducers = combineReducers({
     search: searchReducer
 })
 
+// Logging out empties every slice, and leaves the session signed out (not "still checking",
+// which would keep pages waiting). _persist is kept so the signed-out session is saved
+// and later logins in the same tab are remembered.
 const rootReducer = (state, action) => {
     if (action.type === 'app/logout') {
-        state = undefined
-        storage.removeItem('persist:session')
+        const session = state?.session
+        state = { session: { ...signedOut, version: (session?.version || 0) + 1, _persist: session?._persist } }
     }
     return combinedReducers(state, action)
 }

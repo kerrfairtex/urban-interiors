@@ -55,7 +55,7 @@ export const AdminSessionPending = ({ failed }) => {
 // Signed in, but not an admin.
 export const NoAdminAccess = ({ email }) => {
     const dispatch = useDispatch()
-    const leave = async () => { await dispatch(signOut()); dispatch(setProfile(null)) }
+    const leave = () => dispatch(signOut())
     return (
         <Card>
             <Heading title={'Admins only'} sub={`${email || 'This account'} doesn’t have admin access.`} />

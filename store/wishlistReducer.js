@@ -11,18 +11,12 @@ const wishlistSlice = createSlice({
     },
     reducers: {
         addItemToWishlist(state, action) {
-            if (action.payload.info === 'ADD')
-                toast.success('Item has been added to wishlist')
-            else if (action.payload.info === 'FAIL')
-                toast.info('Item already exists in wishlist')
             return {
                 info: action.payload.info,
                 wishlist: action.payload.items
             }
         },
         removeItemFromWishlist(state, action) {
-            if (action.payload.info === 'DELETE')
-                toast.info('Item has been removed from wishlist')
             return {
                 info: action.payload.info,
                 wishlist: action.payload.items
@@ -37,6 +31,7 @@ export default wishlistSlice.reducer
 export const addToWishlist = (productId, wishlist = []) => {
     return async (dispatch) => {
         if (wishlist.includes(productId)) {
+            toast.info('Item already exists in wishlist')
             dispatch(addItemToWishlist({ info: 'FAIL', items: wishlist }))
             return
         }
@@ -45,9 +40,13 @@ export const addToWishlist = (productId, wishlist = []) => {
                 method: 'POST', body: { action: 'add', productId }
             })
             dispatch(setWishlist(items))
+            toast.success('Item has been added to wishlist')
             dispatch(addItemToWishlist({ info: 'ADD', items }))
         } catch (e) {
-            if (e.status === 409) dispatch(addItemToWishlist({ info: 'FAIL', items: wishlist }))
+            if (e.status === 409) {
+                toast.info('Item already exists in wishlist')
+                dispatch(addItemToWishlist({ info: 'FAIL', items: wishlist }))
+            }
             else toast.error(e.message)
         }
     }
@@ -60,6 +59,7 @@ export const deleteFromWishlist = (productId) => {
                 method: 'POST', body: { action: 'remove', productId }
             })
             dispatch(setWishlist(items))
+            toast.info('Item has been removed from wishlist')
             dispatch(removeItemFromWishlist({ info: 'DELETE', items }))
         } catch (e) {
             toast.error(e.message)

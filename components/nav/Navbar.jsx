@@ -1,13 +1,12 @@
-import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Avatar, Box, Button, Circle, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Flex, HStack, IconButton, Input, InputGroup, InputLeftElement, InputRightElement, Link, Select, Spinner, Text, Tooltip, useDisclosure, VStack } from '@chakra-ui/react'
+import { Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Avatar, Box, Button, Circle, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Flex, HStack, IconButton, Link, Select, Text, Tooltip, useDisclosure, VStack } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
-import Image from 'next/image'
-import { AngularLogo, List, MagnifyingGlass, ShoppingCart, SignOut, User } from 'phosphor-react'
-import { useEffect, useRef, useState } from 'react'
-import { connect, useDispatch, useSelector } from 'react-redux'
+import { AngularLogo, List, ShoppingCart, SignOut, User } from 'phosphor-react'
+import { useEffect, useRef } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { signOut } from '../../store/logoutReducer'
 
-import { searchProducts } from '../../store/searchReducer'
+import SearchBox from './SearchBox'
 import ThemeToggle from './ThemeToggle'
 import { useCategories } from '../../utils/categories'
 import { authHref } from '../../utils/authReturn'
@@ -25,7 +24,7 @@ const TOP_LINKS = [
 // Pages about the shop, in the menu (☰).
 const MENU_PAGES = [['/about', 'About'], ['/gallery', 'Gallery'], ['/contact', 'Contact']]
 
-const Navbar = ({ search }) => {
+const Navbar = () => {
     const CATEGORIES = useCategories()
     const router = useRouter()
     const auth = useSelector(state => state.session.profile)
@@ -33,11 +32,6 @@ const Navbar = ({ search }) => {
     const dispatch = useDispatch()
     const { isOpen, onOpen, onClose } = useDisclosure()
     const menuRef = useRef()
-    const inputRef = useRef(null)
-    const [searchTerm, setSearchTerm] = useState('')
-    const [showHint, setShowHint] = useState(false)
-    const { isLoading, isFetching, isLoaded, error, data }
-        = useSelector((state) => state.search)
 
     // Close the menu when a link in it opens another page.
     useEffect(() => {
@@ -89,112 +83,15 @@ const Navbar = ({ search }) => {
                     </Text>
                 </HStack>
 
-                <InputGroup
-                    size={'lg'}
+                <SearchBox
                     width={'40%'}
                     m={'auto'}
                     position={'absolute'}
                     top={3}
                     left={0}
                     right={0}
-                    display={{ base: 'none', lg: 'block' }}>
-                    <InputLeftElement>
-                        <MagnifyingGlass size={20} weight={'regular'} />
-                    </InputLeftElement>
-                    <Input
-                        ref={inputRef}
-                        placeholder={'Search entire store here'}
-                        fontSize={{ base: 'md', md: 'sm' }}
-                        _placeholder={{ fontSize: { base: 'md', md: 'sm' } }}
-                        focusBorderColor={'accent.solid'}
-                        variant={'filled'}
-                        value={searchTerm}
-                        onFocus={(e) => setShowHint(true)}
-                        onBlur={(e) => {
-                            // !!!!!!! HACK !!!!!!!!!
-                            setTimeout(() => {
-                                setShowHint(false)
-                            }, 60)
-                        }}
-                        onChange={(e) => {
-                            setSearchTerm((prevTerm) => {
-                                const newSearchTerm = e.target.value
-                                if (prevTerm.trim() !== newSearchTerm.trim() && newSearchTerm.length > 1) {
-                                    setTimeout(() => {
-                                        search(newSearchTerm.toLowerCase().trim())
-                                    }, 900)
-                                }
-                                return newSearchTerm
-                            })
-                        }}
-                    />
-                    <InputRightElement mr={'1.8rem'}>
-                        <Button size={'sm'} paddingX={12} paddingY={'5'} fontSize={'md'}
-                            onClick={() => search(searchTerm.toLowerCase().trim())}>
-                            Search
-                        </Button>
-                    </InputRightElement>
-
-                    {
-                        showHint &&
-                        <Box
-                            bg={'bg.emphasis'}
-                            rounded={'md'}
-                            maxH={'70vh'}>
-                            {
-                                isFetching ?
-                                    <Flex
-                                        px={3}
-                                        py={2}
-                                        justifyContent={'center'}
-                                        alignItems={'center'}>
-                                        <Spinner />
-                                    </Flex>
-                                    :
-                                    data?.map((p, i) => (
-                                        <Flex
-                                            key={p.pid}
-                                            flexDirection={'column'}
-                                            _hover={{ cursor: 'pointer' }}
-                                            onClick={() => {
-                                                setSearchTerm('')
-                                                setShowHint(false)
-                                                localStorage.setItem('PRODUCT_REF', p.pid)
-                                                router.push(`/${p.category}/${p.pid}`)
-                                            }}>
-                                            <Flex
-                                                px={3}
-                                                py={2}
-                                                alignItems={'center'}
-                                                w={'full'}>
-                                                <Box
-                                                    boxSize={'50px'}
-                                                    rounded={'lg'}
-                                                    position={'relative'}
-                                                    overflow={'hidden'}
-                                                    mr={3}>
-                                                    <Image
-                                                        src={p.images[0]}
-                                                        alt={''}
-                                                        fill
-                                                    />
-                                                </Box>
-                                                <Text
-                                                    fontWeight={'normal'}
-                                                    fontSize={'sm'}>
-                                                    {p.productName}
-                                                </Text>
-                                            </Flex>
-                                            {/* {
-                                            data?.length - 1 !== i &&
-                                            <Divider height={'1px'} bgColor={'gray.400'} orientation={'horizontal'} />
-                                        } */}
-                                        </Flex>
-                                    ))
-                            }
-                        </Box>
-                    }
-                </InputGroup>
+                    display={{ base: 'none', lg: 'block' }}
+                    buttonProps={{ wrapper: { mr: '1.8rem' }, button: { paddingX: 12, fontSize: 'md' } }} />
 
                 <HStack
                     justifyContent={'center'}
@@ -464,9 +361,8 @@ const Navbar = ({ search }) => {
                                                         borderWidth={'1px'}
                                                         borderColor={'border.default'}
                                                         leftIcon={<SignOut size={22} />}
-                                                        onClick={() => {
-                                                            dispatch(signOut())
-                                                            router.replace('/')
+                                                        onClick={async () => {
+                                                            if (await dispatch(signOut())) router.replace('/')
                                                         }}>
                                                         Log out
                                                     </Button>
@@ -547,117 +443,13 @@ const Navbar = ({ search }) => {
                 })}
             </HStack>
 
-            <InputGroup
-                size={'lg'}
+            <SearchBox
                 width={'full'}
                 mt={4}
-                display={{ base: 'block', lg: 'none' }}>
-                <InputLeftElement>
-                    <MagnifyingGlass size={20} weight={'regular'} />
-                </InputLeftElement>
-                <Input
-                    ref={inputRef}
-                    placeholder={'Search entire store here'}
-                    fontSize={{ base: 'md', md: 'sm' }}
-                    _placeholder={{ fontSize: { base: 'md', md: 'sm' } }}
-                    focusBorderColor={'accent.solid'}
-                    variant={'filled'}
-                    value={searchTerm}
-                    onFocus={(e) => setShowHint(true)}
-                    onBlur={(e) => {
-                        // !!!!!!! HACK !!!!!!!!!
-                        setTimeout(() => {
-                            setShowHint(false)
-                        }, 60)
-                    }}
-                    onChange={(e) => {
-                        setSearchTerm((prevTerm) => {
-                            const newSearchTerm = e.target.value
-                            if (prevTerm.trim() !== newSearchTerm.trim() && newSearchTerm.length > 1) {
-                                setTimeout(() => {
-                                    search(newSearchTerm.toLowerCase().trim())
-                                }, 900)
-                            }
-                            return newSearchTerm
-                        })
-                    }}
-                />
-                <InputRightElement mr={'1.3rem'}>
-                    <Button size={'sm'} paddingX={10} paddingY={'5'}
-                        onClick={() => search(searchTerm.toLowerCase().trim())}>
-                        Search
-                    </Button>
-                </InputRightElement>
-
-                {
-                    showHint &&
-                    <Box
-                        bg={'bg.emphasis'}
-                        rounded={'md'}
-                        maxH={'70vh'}>
-                        {
-                            isFetching ?
-                                <Flex
-                                    px={3}
-                                    py={2}
-                                    justifyContent={'center'}
-                                    alignItems={'center'}>
-                                    <Spinner />
-                                </Flex>
-                                :
-                                data?.map((p, i) => (
-                                    <Flex
-                                        key={p.pid}
-                                        flexDirection={'column'}
-                                        _hover={{ cursor: 'pointer' }}
-                                        onClick={() => {
-                                            setSearchTerm('')
-                                            setShowHint(false)
-                                            localStorage.setItem('PRODUCT_REF', p.pid)
-                                            router.push(`/${p.category}/${p.pid}`)
-                                        }}>
-                                        <Flex
-                                            px={3}
-                                            py={2}
-                                            alignItems={'center'}
-                                            w={'full'}>
-                                            <Box
-                                                boxSize={'50px'}
-                                                rounded={'lg'}
-                                                position={'relative'}
-                                                overflow={'hidden'}
-                                                mr={3}>
-                                                <Image
-                                                    src={p.images[0]}
-                                                    alt={''}
-                                                    fill
-                                                />
-                                            </Box>
-                                            <Text
-                                                fontWeight={'normal'}
-                                                fontSize={'sm'}>
-                                                {p.productName}
-                                            </Text>
-                                        </Flex>
-                                        {/* {
-                                            data?.length - 1 !== i &&
-                                            <Divider height={'1px'} bgColor={'gray.400'} orientation={'horizontal'} />
-                                        } */}
-                                    </Flex>
-                                ))
-                        }
-                    </Box>
-                }
-            </InputGroup>
+                display={{ base: 'block', lg: 'none' }}
+                buttonProps={{ wrapper: { mr: '1.3rem' }, button: { paddingX: 10 } }} />
         </Flex>
     )
 }
 
-
-export const matchDispatchToProps = dispatch => {
-    return {
-        search: (query) => dispatch(searchProducts(query))
-    }
-}
-
-export default connect(null, matchDispatchToProps)(Navbar)
+export default Navbar

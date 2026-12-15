@@ -11,12 +11,6 @@ export const cartSlice = createSlice({
     },
     reducers: {
         addItemToCart(state, action) {
-            if (action.payload.info === 'ADD')
-                toast.success('Item has been added to Cart')
-            else if (action.payload.info === 'UPDATE')
-                toast.success('Cart updated to your new selection')
-            else if (action.payload.info === 'FAIL')
-                toast.info('Item already exists in Cart')
             return { ...state, info: action.payload.info }
         },
         increaseItemQuantity(state, action) {
@@ -26,8 +20,6 @@ export const cartSlice = createSlice({
             return state
         },
         deleteItemFromCart(state, action) {
-            if (action.payload.info === 'DELETE')
-                toast.info('Item has been deleted from Cart')
             return { ...state, info: action.payload.info }
         },
         clearCart(state, action) {
@@ -59,7 +51,10 @@ export const addToCart = (productId, options, cart) => {
     return async (dispatch) => {
         const existed = !!cart?.items?.[productId]
         const result = await updateCart(dispatch, { action: 'add', productId, options })
-        if (result === true) dispatch(addItemToCart({ info: existed ? 'UPDATE' : 'ADD' }))
+        if (result === true) {
+            toast.success(existed ? 'Cart updated to your new selection' : 'Item has been added to Cart')
+            dispatch(addItemToCart({ info: existed ? 'UPDATE' : 'ADD' }))
+        } else if (result === 'FAIL') toast.info('Item already exists in Cart')
     }
 }
 
@@ -80,7 +75,10 @@ export const decreaseQuantity = (productId) => {
 export const deleteFromCart = (productId) => {
     return async (dispatch) => {
         const ok = await updateCart(dispatch, { action: 'remove', productId })
-        if (ok) dispatch(deleteItemFromCart({ info: 'DELETE' }))
+        if (ok === true) {
+            toast.info('Item has been deleted from Cart')
+            dispatch(deleteItemFromCart({ info: 'DELETE' }))
+        }
         return ok === true
     }
 }

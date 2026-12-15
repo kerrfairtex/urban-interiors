@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { toast } from "react-toastify";
 import { api } from "../utils/api";
 
 // `lastVisible` is the offset of the next page to load; `filter` is the active colour/price
@@ -44,8 +45,10 @@ const loadProducts = (action, params, prevData = {}) => {
     const { category, offset, ...filter } = params
     return async (dispatch, getState) => {
         const request = ++latestRequest
+        const loadingMore = Object.keys(prevData).length > 0
+        const before = getState().products
         // "Load more" keeps showing the known total while the next page loads.
-        const keepTotal = Object.keys(prevData).length ? getState().products.total : null
+        const keepTotal = loadingMore ? before.total : null
         dispatch(action({
             ...dataState, category, data: prevData, total: keepTotal, isFetching: true
         }))
@@ -71,6 +74,12 @@ const loadProducts = (action, params, prevData = {}) => {
             }))
         } catch (e) {
             if (request !== latestRequest) return
+            // A failed "Load more" keeps the pieces already shown, so the shopper can try again.
+            if (loadingMore) {
+                toast.error('Couldn\'t load more pieces. Check your connection and try again.')
+                dispatch(action({ ...before, data: prevData, isLoading: false, isFetching: false }))
+                return
+            }
             dispatch(action({
                 ...dataState,
                 category,
@@ -90,9 +99,12 @@ export const countLabel = (shown, total) => {
     return shown < all ? `Showing ${shown} of ${all} ${noun}` : `${all} ${noun}`
 }
 
-// True when the store already holds the first page (or more) of this list (and collection tag).
+// True when the store already holds the first page (or more) of this list (and collection tag),
+// unfiltered: a colour or price filter from an earlier visit doesn't count as the whole list.
+const FILTER_KEYS = ['color', 'minPrice', 'maxPrice']
 export const hasList = (state, category, subcategory) => state.isLoaded && !state.error
     && state.category === (category || '') && (state.filter?.subcategory || '') === (subcategory || '')
+    && FILTER_KEYS.every(k => state.filter?.[k] === undefined || state.filter?.[k] === null || state.filter?.[k] === '')
 
 export const getProducts = (path, prevData, lastVisible, filter = {}) =>
     loadProducts(fetchProducts, { category: path, ...filter, offset: lastVisible || 0 }, prevData || {})
