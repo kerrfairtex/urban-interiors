@@ -374,7 +374,7 @@ const ProductDetail =
             const io = new IntersectionObserver(([entry]) => setCartButtonInView(entry.isIntersecting || entry.boundingClientRect.top < 0))
             io.observe(el)
             return () => io.disconnect()
-        }, [product?.pid])
+        }, [pid])
 
         useEffect(() => {
             if (pid) getProduct(pid)
